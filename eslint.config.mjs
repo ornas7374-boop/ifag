@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // أدوات المهارات المثبّتة من مستودعات خارجية — ليست كود المشروع
     ".agents/**",
     ".claude/**",
+    // standalone static site (vendored minified libs)
+    "coffee-site/**",
   ]),
 ]);
 

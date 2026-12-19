@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>43 Coffee Co. — Ground to order, poured slow</title>
+<meta name="description" content="Single-origin coffee, ground to order and poured slow.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hopper-empty.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="loader" aria-hidden="true"><span>43</span></div>
+
+<header class="hdr">
+  <a class="logo" href="#top" aria-label="43 Coffee Co. home"><b>43</b><span>COFFEE CO.</span></a>
+  <nav class="pill" aria-label="Main">
+    <a href="#brew" data-go="0.13">Brew</a>
+    <a href="#brew" data-go="1">Menu</a>
+    <a href="#brew" data-go="0.43">New</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="order" href="#brew" data-go="1">Order <i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i></a>
+</header>
+
+<ol class="dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+
+<main id="top">
+<section class="brew" id="brew">
+  <div class="stage">
+    <!-- backgrounds -->
+    <div class="bg-base"></div>
+    <div class="lyr counter"><img src="assets/img/counter.webp" alt=""></div>
+    <div class="lyr surface"><img src="assets/img/surface.webp" alt=""></div>
+    <div class="lyr menu-bg">
+      <img class="mb" src="assets/img/menu-bg.webp" alt="">
+      <img class="o espresso" src="assets/img/espresso.webp" alt="Espresso in a white cup">
+      <img class="leafmul" src="assets/img/menu-shadow.webp" alt="">
+    </div>
+
+    <!-- HERO text -->
+    <div class="t t-hero">
+      <h1 class="big"><span class="w-order">ORDER</span><span class="w-coffee">COFFEE<em class="script">Welcome</em></span></h1>
+      <div class="hero-foot">
+        <p>Single-origin coffee, ground to order and <br>poured slow.</p>
+        <a class="btn" href="#brew" data-go="1">Order now</a>
+      </div>
+      <span class="scroll-hint">Scroll to brew</span>
+    </div>
+
+    <!-- GRIND text -->
+    <div class="t t-side t-grind">
+      <p class="kicker"><b>01</b><i></i>The grind</p>
+      <h2 class="head"><span class="ln"><span>PRECISION</span></span><span class="ln"><span>BURRS</span></span><em class="script">freshly</em></h2>
+      <p class="body">Whole beans tumble through 64&nbsp;mm conical steel burrs and are ground seconds before they meet water — sweeter, cleaner, nothing stale.</p>
+    </div>
+
+    <!-- grinder rig -->
+    <div class="rig rig-grind">
+      <img class="o hopper-empty" src="assets/img/hopper-empty.webp" alt="Glass bean hopper">
+      <img class="o hopper-full" src="assets/img/hopper-full.webp" alt="">
+      <i class="mk mk-mouth"></i>
+      <img class="o burr" src="assets/img/burr.webp" alt="Conical steel burr">
+      <i class="mk mk-burr"></i>
+      <img class="o half-l" src="assets/img/half-l.webp" alt="">
+      <img class="o half-r" src="assets/img/half-r.webp" alt="">
+      <img class="o grinder" src="assets/img/grinder.webp" alt="Grinder body">
+    </div>
+
+    <!-- BLOOM text -->
+    <div class="t t-side t-bloom">
+      <p class="kicker"><b>02</b><i></i>The bloom</p>
+      <h2 class="head"><span class="ln"><span>SLOW</span></span><span class="ln"><span>POUR</span></span><em class="script">ritual</em></h2>
+      <dl class="stats">
+        <div><dt>Water</dt><dd data-k="temp">92°C</dd></div>
+        <div><dt>Dose</dt><dd data-k="dose">18g</dd></div>
+        <div><dt>Time</dt><dd data-k="time">3:30</dd></div>
+      </dl>
+    </div>
+
+    <!-- pour rig -->
+    <div class="rig rig-pour">
+      <i class="stream water"></i>
+      <img class="o dripper" src="assets/img/dripper.webp" alt="Ceramic dripper on a glass carafe">
+      <i class="mk mk-filter"></i>
+      <img class="o carafe" src="assets/img/carafe-drip.webp" alt="">
+      <i class="mk mk-tip2"></i>
+      <div class="kettle"><img src="assets/img/kettle.webp" alt="Gooseneck kettle"><i class="mk mk-spout"></i></div>
+    </div>
+
+    <!-- DROP text -->
+    <div class="t t-drop">
+      <p class="kicker"><b>03</b><i></i>Extraction</p>
+      <h2 class="drop-head"><span>EVERY</span><span>DROP</span></h2>
+    </div>
+    <i class="stream drip"></i>
+    <i class="mk mk-impact"></i>
+
+    <canvas class="fx" aria-hidden="true"></canvas>
+
+    <!-- MENU -->
+    <div class="t t-menu">
+      <p class="kicker"><b>04</b><i></i>The menu</p>
+      <h2 class="menu-head"><span class="ln"><span>PICK YOUR</span></span><em class="script">ritual</em></h2>
+    </div>
+    <ul class="cards">
+      <li><img src="assets/img/hopper-full.webp" alt=""><b>House Blend</b><span>250g · medium</span><div><strong>$14.00</strong><button type="button">Add</button></div></li>
+      <li><img src="assets/img/burr.webp" alt=""><b>Burr Grinder</b><span>64 mm conical</span><div><strong>$189.00</strong><button type="button">Add</button></div></li>
+      <li><img src="assets/img/kettle.webp" alt=""><b>Gooseneck Kettle</b><span>0.9 L matte</span><div><strong>$79.00</strong><button type="button">Add</button></div></li>
+      <li><img src="assets/img/dripper.webp" alt=""><b>Pour-over Set</b><span>Ceramic + glass</span><div><strong>$42.00</strong><button type="button">Add</button></div></li>
+      <li><img src="assets/img/espresso.webp" alt=""><b>Espresso</b><span>Double shot</span><div><strong>$4.50</strong><button type="button">Add</button></div></li>
+      <li><img src="assets/img/bag.webp" alt=""><b>Single Origin</b><span>Ethiopia · 250g</span><div><strong>$18.00</strong><button type="button">Add</button></div></li>
+    </ul>
+  </div>
+</section>
+
+<footer class="visit" id="visit">
+  <div>
+    <p class="kicker light"><b>05</b><i></i>Visit</p>
+    <h2>43 COFFEE CO.<em class="script">see you soon</em></h2>
+  </div>
+  <dl>
+    <div><dt>Address</dt><dd>43 Roastery Lane</dd></div>
+    <div><dt>Hours</dt><dd>Daily · 7:00 – 18:00</dd></div>
+    <div><dt>Say hello</dt><dd>hello@43coffee.co</dd></div>
+  </dl>
+</footer>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
