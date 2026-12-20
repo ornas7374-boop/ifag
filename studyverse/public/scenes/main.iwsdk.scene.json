@@ -1,0 +1,772 @@
+{
+  "version": "iwsdk.scene.v1",
+  "units": "meters",
+  "components": {
+    "com.iwsdk.components.IBLGradient": {
+      "sky": [
+        0.78,
+        0.8,
+        0.86,
+        1
+      ],
+      "equator": [
+        0.82,
+        0.76,
+        0.68,
+        1
+      ],
+      "ground": [
+        0.42,
+        0.33,
+        0.25,
+        1
+      ],
+      "intensity": 0.55
+    }
+  },
+  "environment": {
+    "toneMapping": "aces",
+    "exposure": 1.05,
+    "shadows": true,
+    "shadowMapType": "pcf"
+  },
+  "resources": {},
+  "nodes": [
+    {
+      "id": "study-room-shell",
+      "name": "Study Room",
+      "framingRole": "support",
+      "content": {
+        "type": "asset",
+        "asset": "study-room-shell",
+        "receiveShadow": true
+      },
+      "components": {
+        "LocomotionEnvironment": {}
+      }
+    },
+    {
+      "id": "floor-collider",
+      "name": "Floor Collider",
+      "transform": {
+        "position": [
+          0,
+          -0.02,
+          -0.05
+        ]
+      },
+      "components": {
+        "PhysicsBody": {
+          "state": "STATIC"
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            5,
+            0.04,
+            4.5
+          ],
+          "friction": 0.8
+        }
+      }
+    },
+    {
+      "id": "study-desk",
+      "name": "Study Desk",
+      "content": {
+        "type": "asset",
+        "asset": "study-desk",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          -0.8
+        ]
+      }
+    },
+    {
+      "id": "desk-collider",
+      "name": "Desk Collider",
+      "transform": {
+        "position": [
+          0,
+          0.7425,
+          -0.8
+        ]
+      },
+      "components": {
+        "PhysicsBody": {
+          "state": "STATIC"
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            1.5,
+            0.035,
+            0.72
+          ],
+          "friction": 0.8
+        }
+      }
+    },
+    {
+      "id": "study-chair",
+      "name": "Study Chair",
+      "content": {
+        "type": "asset",
+        "asset": "study-chair",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          0.98,
+          0,
+          -0.32
+        ],
+        "rotationDeg": [
+          0,
+          -68,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bookshelf",
+      "name": "Bookshelf",
+      "content": {
+        "type": "asset",
+        "asset": "bookshelf",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          -2.33,
+          0,
+          -1.15
+        ],
+        "rotationDeg": [
+          0,
+          90,
+          0
+        ]
+      }
+    },
+    {
+      "id": "floor-plant",
+      "name": "Floor Plant",
+      "content": {
+        "type": "asset",
+        "asset": "floor-plant",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          1.95,
+          0,
+          -1.85
+        ]
+      }
+    },
+    {
+      "id": "desk-lamp",
+      "name": "Desk Lamp",
+      "content": {
+        "type": "asset",
+        "asset": "desk-lamp",
+        "castShadow": true
+      },
+      "transform": {
+        "position": [
+          -0.6,
+          0.76,
+          -1.0
+        ],
+        "rotationDeg": [
+          0,
+          200,
+          0
+        ]
+      },
+      "children": [
+        {
+          "id": "desk-lamp-light",
+          "name": "Lamp Light",
+          "transform": {
+            "position": [
+              0.2,
+              0.33,
+              0
+            ]
+          },
+          "components": {
+            "PointLight": {
+              "color": [
+                1,
+                0.78,
+                0.52,
+                1
+              ],
+              "intensity": 0.9,
+              "distance": 3,
+              "decay": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall-clock",
+      "name": "Wall Clock",
+      "content": {
+        "type": "asset",
+        "asset": "wall-clock"
+      },
+      "transform": {
+        "position": [
+          -1.78,
+          1.92,
+          -2.29
+        ]
+      },
+      "components": {
+        "WallClock": {}
+      }
+    },
+    {
+      "id": "book-red",
+      "name": "Book (red)",
+      "content": {
+        "type": "asset",
+        "asset": "book-red",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          -0.3,
+          0.777,
+          -0.97
+        ],
+        "rotationDeg": [
+          0,
+          8,
+          0
+        ]
+      },
+      "components": {
+        "OneHandGrabbable": {
+          "rotate": true,
+          "translate": true
+        },
+        "StudyProp": {
+          "label": "Organic Chemistry"
+        },
+        "PhysicsBody": {
+          "state": "DYNAMIC",
+          "linearDamping": 0.1,
+          "angularDamping": 0.4
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.17,
+            0.034,
+            0.235
+          ],
+          "friction": 0.7,
+          "restitution": 0.05,
+          "density": 0.6
+        }
+      }
+    },
+    {
+      "id": "book-blue",
+      "name": "Book (blue)",
+      "content": {
+        "type": "asset",
+        "asset": "book-blue",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          -0.3,
+          0.812,
+          -0.97
+        ],
+        "rotationDeg": [
+          0,
+          -5,
+          0
+        ]
+      },
+      "components": {
+        "OneHandGrabbable": {
+          "rotate": true,
+          "translate": true
+        },
+        "StudyProp": {
+          "label": "Linear Algebra"
+        },
+        "PhysicsBody": {
+          "state": "DYNAMIC",
+          "linearDamping": 0.1,
+          "angularDamping": 0.4
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.17,
+            0.034,
+            0.235
+          ],
+          "friction": 0.7,
+          "restitution": 0.05,
+          "density": 0.6
+        }
+      }
+    },
+    {
+      "id": "book-sand",
+      "name": "Book (sand)",
+      "content": {
+        "type": "asset",
+        "asset": "book-sand",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          -0.31,
+          0.847,
+          -0.96
+        ],
+        "rotationDeg": [
+          0,
+          14,
+          0
+        ]
+      },
+      "components": {
+        "OneHandGrabbable": {
+          "rotate": true,
+          "translate": true
+        },
+        "StudyProp": {
+          "label": "World History"
+        },
+        "PhysicsBody": {
+          "state": "DYNAMIC",
+          "linearDamping": 0.1,
+          "angularDamping": 0.4
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.17,
+            0.034,
+            0.235
+          ],
+          "friction": 0.7,
+          "restitution": 0.05,
+          "density": 0.6
+        }
+      }
+    },
+    {
+      "id": "notebook",
+      "name": "Notebook",
+      "content": {
+        "type": "asset",
+        "asset": "notebook",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          0.0,
+          0.768,
+          -0.6
+        ],
+        "rotationDeg": [
+          0,
+          0,
+          0
+        ]
+      },
+      "components": {
+        "OneHandGrabbable": {
+          "rotate": true,
+          "translate": true
+        },
+        "StudyProp": {
+          "label": "Notebook"
+        },
+        "PhysicsBody": {
+          "state": "DYNAMIC",
+          "linearDamping": 0.1,
+          "angularDamping": 0.4
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.32,
+            0.014,
+            0.22
+          ],
+          "friction": 0.7,
+          "restitution": 0.05,
+          "density": 0.6
+        }
+      }
+    },
+    {
+      "id": "pencil",
+      "name": "Pencil",
+      "content": {
+        "type": "asset",
+        "asset": "pencil",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          0.27,
+          0.768,
+          -0.58
+        ],
+        "rotationDeg": [
+          0,
+          24,
+          0
+        ]
+      },
+      "components": {
+        "OneHandGrabbable": {
+          "rotate": true,
+          "translate": true
+        },
+        "StudyProp": {
+          "label": "Pencil"
+        },
+        "PhysicsBody": {
+          "state": "DYNAMIC",
+          "linearDamping": 0.1,
+          "angularDamping": 0.4
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.18,
+            0.016,
+            0.03
+          ],
+          "friction": 0.7,
+          "restitution": 0.05,
+          "density": 0.6
+        }
+      }
+    },
+    {
+      "id": "mug",
+      "name": "Mug",
+      "content": {
+        "type": "asset",
+        "asset": "mug",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          0.36,
+          0.81,
+          -0.74
+        ],
+        "rotationDeg": [
+          0,
+          -30,
+          0
+        ]
+      },
+      "components": {
+        "OneHandGrabbable": {
+          "rotate": true,
+          "translate": true
+        },
+        "StudyProp": {
+          "label": "Mug"
+        },
+        "PhysicsBody": {
+          "state": "DYNAMIC",
+          "linearDamping": 0.1,
+          "angularDamping": 0.4
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.1,
+            0.098,
+            0.082
+          ],
+          "friction": 0.7,
+          "restitution": 0.05,
+          "density": 0.6
+        }
+      }
+    },
+    {
+      "id": "globe",
+      "name": "Globe",
+      "content": {
+        "type": "asset",
+        "asset": "globe",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          -0.5,
+          0.911,
+          -0.62
+        ],
+        "rotationDeg": [
+          0,
+          20,
+          0
+        ]
+      },
+      "components": {
+        "TwoHandsGrabbable": {
+          "rotate": true,
+          "translate": true,
+          "scale": true,
+          "scaleMin": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "scaleMax": [
+            3,
+            3,
+            3
+          ]
+        },
+        "StudyProp": {
+          "label": "Globe"
+        }
+      }
+    },
+    {
+      "id": "pomodoro-panel",
+      "name": "Pomodoro Timer",
+      "content": {
+        "type": "asset",
+        "asset": "pomodoro-panel"
+      },
+      "transform": {
+        "position": [
+          0.52,
+          0.96,
+          -0.98
+        ],
+        "rotationDeg": [
+          -10,
+          -27.95,
+          0
+        ],
+        "scale": 0.13
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {},
+        "Pomodoro": {
+          "phase": "focus",
+          "remaining": 1500,
+          "running": false,
+          "focusMinutes": 25,
+          "shortMinutes": 5,
+          "longMinutes": 15,
+          "completedFocus": 0
+        },
+        "AudioSource": {
+          "src": "./audio/chime.mp3",
+          "maxInstances": 2,
+          "playbackMode": "fade-restart"
+        }
+      }
+    },
+    {
+      "id": "welcome-panel",
+      "name": "Welcome Panel",
+      "content": {
+        "type": "asset",
+        "asset": "welcome-panel"
+      },
+      "transform": {
+        "position": [
+          1.45,
+          1.45,
+          -1.55
+        ],
+        "rotationDeg": [
+          0,
+          -38.09,
+          0
+        ],
+        "scale": 0.2
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "session",
+      "name": "Study Session",
+      "components": {
+        "StudySession": {
+          "environment": "modern-study",
+          "seated": false
+        }
+      }
+    },
+    {
+      "id": "sun",
+      "name": "Window Sun",
+      "transform": {
+        "position": [
+          -1.6,
+          4.2,
+          -5.2
+        ],
+        "rotationDeg": [
+          -38,
+          -162,
+          0
+        ]
+      },
+      "components": {
+        "DirectionalLight": {
+          "color": [
+            1,
+            0.9,
+            0.76,
+            1
+          ],
+          "intensity": 2.6,
+          "castShadow": true,
+          "shadowMapSize": "2048",
+          "shadowCameraSize": 4,
+          "shadowCameraNear": 1,
+          "shadowCameraFar": 14,
+          "shadowRadius": 4,
+          "shadowBias": -0.0003,
+          "shadowNormalBias": 0.02
+        }
+      }
+    },
+    {
+      "id": "fill",
+      "name": "Room Fill",
+      "components": {
+        "HemisphereLight": {
+          "skyColor": [
+            0.86,
+            0.88,
+            0.95,
+            1
+          ],
+          "groundColor": [
+            0.45,
+            0.36,
+            0.28,
+            1
+          ],
+          "intensity": 0.9
+        }
+      }
+    },
+    {
+      "id": "ceiling-light",
+      "name": "Ceiling Light",
+      "transform": {
+        "position": [
+          0,
+          2.7,
+          -0.3
+        ]
+      },
+      "components": {
+        "PointLight": {
+          "color": [
+            1,
+            0.92,
+            0.82,
+            1
+          ],
+          "intensity": 3.2,
+          "distance": 7,
+          "decay": 2
+        }
+      }
+    }
+  ],
+  "authoring": {
+    "views": [
+      {
+        "id": "hero",
+        "role": "hero",
+        "projection": "perspective",
+        "position": [
+          0.0,
+          1.5,
+          0.55
+        ],
+        "target": [
+          0.0,
+          0.95,
+          -1.4
+        ],
+        "fov": 62
+      },
+      {
+        "id": "player-eye",
+        "role": "diagnostic",
+        "projection": "perspective",
+        "position": [
+          0,
+          1.6,
+          0
+        ],
+        "target": [
+          0,
+          1.0,
+          -1.2
+        ],
+        "fov": 90
+      },
+      {
+        "id": "top",
+        "role": "diagnostic",
+        "projection": "orthographic",
+        "position": [
+          0,
+          8,
+          -0.05
+        ],
+        "target": [
+          0,
+          0,
+          -0.05
+        ],
+        "height": 5.2
+      }
+    ]
+  }
+}
