@@ -152,7 +152,7 @@ Final rule: think like a senior UI/UX designer, creative director, motion design
 
 ## 5. Installed engineering skills (third-party, official sources)
 
-47 more skills live in `.agents/skills/` (linked from `.claude/skills/`): 45 copied unchanged from their GitHub repos, and `tailwind-v4` and `typescript` written for this repo from the official docs. Sources and commits: `.agents/skills/THIRD_PARTY.md`. They sit alongside the five mandatory skills above and never replace them: for motion and design, the five skills stay the standing reference, and these add depth.
+55 more skills live in `.agents/skills/` (linked from `.claude/skills/`): 53 copied unchanged from their GitHub repos, and `tailwind-v4` and `typescript` written for this repo from the official docs. Sources and commits: `.agents/skills/THIRD_PARTY.md`. They sit alongside the five mandatory skills above and never replace them: for motion and design, the five skills stay the standing reference, and these add depth.
 
 Use the matching skill for the task:
 
@@ -169,6 +169,7 @@ Use the matching skill for the task:
 | Supabase & PostgreSQL | `supabase`, `supabase-postgres-best-practices` | supabase/agent-skills (official) |
 | Performance, SEO, accessibility | `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices`, `web-quality-audit` | addyosmani/web-quality-skills |
 | API, security, quality | `api-and-interface-design`, `security-and-hardening`, `code-review-and-quality`, `code-simplification` | addyosmani/agent-skills |
+| Chrome DevTools (MCP server `chrome-devtools` in `.mcp.json`, started by `scripts/chrome-devtools-mcp.sh`) | `chrome-devtools`, `chrome-devtools-cli`, `a11y-debugging`, `debug-optimize-lcp`, `memory-leak-debugging`, `cookie-debugging`, `inspect-in-devtools`, `troubleshooting` | ChromeDevTools/chrome-devtools-mcp (official) |
 | Debugging & testing | `debugging-and-error-recovery`, `test-driven-development`, `webapp-testing` | addyosmani/agent-skills, anthropics/skills |
 | Git & release | `git-workflow-and-versioning`, `shipping-and-launch`, `deploy-to-vercel` | addyosmani/agent-skills, vercel-labs/agent-skills |
 

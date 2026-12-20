@@ -49,6 +49,14 @@ Copied from the original GitHub repos (shallow clone of the default branch). Eac
 | `threejs-textures` | https://github.com/CloudAI-X/threejs-skills | `0e18186` |
 | `shader-art-coding` | https://github.com/gokayfem/shader-skills | `6b5b79a` |
 | `animate` | https://github.com/motiondivision/ai-kit (`skills/animate`, MIT, official Motion) | `293de53` |
+| `chrome-devtools` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/chrome-devtools`, BSD-3-Clause, official) | `a14ac44` |
+| `chrome-devtools-cli` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/chrome-devtools-cli`, BSD-3-Clause, official) | `a14ac44` |
+| `a11y-debugging` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/a11y-debugging`, BSD-3-Clause, official) | `a14ac44` |
+| `debug-optimize-lcp` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/debug-optimize-lcp`, BSD-3-Clause, official) | `a14ac44` |
+| `memory-leak-debugging` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/memory-leak-debugging`, BSD-3-Clause, official) | `a14ac44` |
+| `cookie-debugging` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/cookie-debugging`, BSD-3-Clause, official) | `a14ac44` |
+| `inspect-in-devtools` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/inspect-in-devtools`, BSD-3-Clause, official) | `a14ac44` |
+| `troubleshooting` | https://github.com/ChromeDevTools/chrome-devtools-mcp (`skills/troubleshooting`, BSD-3-Clause, official) | `a14ac44` |
 
 ## Written for this repo (not third-party)
 
