@@ -48,3 +48,11 @@ Copied from the original GitHub repos (shallow clone of the default branch). Eac
 | `threejs-shaders` | https://github.com/CloudAI-X/threejs-skills | `0e18186` |
 | `threejs-textures` | https://github.com/CloudAI-X/threejs-skills | `0e18186` |
 | `shader-art-coding` | https://github.com/gokayfem/shader-skills | `6b5b79a` |
+| `animate` | https://github.com/motiondivision/ai-kit (`skills/animate`, MIT, official Motion) | `293de53` |
+
+## Written for this repo (not third-party)
+
+| Skill | Written from |
+|---|---|
+| `tailwind-v4` | Official Tailwind docs, https://github.com/tailwindlabs/tailwindcss.com `src/docs/` at `7f92c22` |
+| `typescript` | Official TypeScript handbook and release notes 5.0–6.0, https://github.com/microsoft/TypeScript-Website at `0f42ac7` |

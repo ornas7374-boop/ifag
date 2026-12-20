@@ -152,7 +152,7 @@ Final rule: think like a senior UI/UX designer, creative director, motion design
 
 ## 5. Installed engineering skills (third-party, official sources)
 
-44 more skills live in `.agents/skills/` (linked from `.claude/skills/`), copied unchanged from their GitHub repos. Sources and commits: `.agents/skills/THIRD_PARTY.md`. They sit alongside the five mandatory skills above and never replace them: for motion and design, the five skills stay the standing reference, and these add depth.
+47 more skills live in `.agents/skills/` (linked from `.claude/skills/`): 45 copied unchanged from their GitHub repos, and `tailwind-v4` and `typescript` written for this repo from the official docs. Sources and commits: `.agents/skills/THIRD_PARTY.md`. They sit alongside the five mandatory skills above and never replace them: for motion and design, the five skills stay the standing reference, and these add depth.
 
 Use the matching skill for the task:
 
@@ -161,6 +161,9 @@ Use the matching skill for the task:
 | GSAP & ScrollTrigger | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils` | greensock/gsap-skills (official) |
 | Three.js & WebGL | `threejs-fundamentals`, `threejs-lighting`, `threejs-materials`, `threejs-geometry`, `threejs-textures`, `threejs-shaders`, `threejs-postprocessing`, `threejs-animation`, `threejs-interaction`, `threejs-loaders`, `threejs-performance`, `threejs-asset-pipeline`, `threejs-react-three-fiber` | CloudAI-X/threejs-skills |
 | GLSL shaders | `shader-art-coding` | gokayfem/shader-skills |
+| Motion (formerly Framer Motion) | `animate` | motiondivision/ai-kit (official) |
+| Tailwind CSS v4 | `tailwind-v4` | written from tailwindlabs/tailwindcss.com docs |
+| TypeScript | `typescript` | written from microsoft/TypeScript-Website docs |
 | React & Next.js | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions` | vercel-labs/agent-skills (official) |
 | UI review | `web-design-guidelines` | vercel-labs/agent-skills |
 | Supabase & PostgreSQL | `supabase`, `supabase-postgres-best-practices` | supabase/agent-skills (official) |
