@@ -147,3 +147,29 @@ Test sizes at minimum: 1440×900, 1300×560 (short laptop), 834×1112, 390×844.
 Design → Implement → Inspect → Critique → Fix → Polish → Retest, using impeccable-design commands: `critique`, `audit`, `polish`, `bolder`, `animate`.
 
 Final rule: think like a senior UI/UX designer, creative director, motion designer and frontend engineer working together. Never sacrifice visual quality for speed.
+
+---
+
+## 5. Installed engineering skills (third-party, official sources)
+
+44 more skills live in `.agents/skills/` (linked from `.claude/skills/`), copied unchanged from their GitHub repos. Sources and commits: `.agents/skills/THIRD_PARTY.md`. They sit alongside the five mandatory skills above and never replace them: for motion and design, the five skills stay the standing reference, and these add depth.
+
+Use the matching skill for the task:
+
+| Area | Skills | Source |
+|---|---|---|
+| GSAP & ScrollTrigger | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils` | greensock/gsap-skills (official) |
+| Three.js & WebGL | `threejs-fundamentals`, `threejs-lighting`, `threejs-materials`, `threejs-geometry`, `threejs-textures`, `threejs-shaders`, `threejs-postprocessing`, `threejs-animation`, `threejs-interaction`, `threejs-loaders`, `threejs-performance`, `threejs-asset-pipeline`, `threejs-react-three-fiber` | CloudAI-X/threejs-skills |
+| GLSL shaders | `shader-art-coding` | gokayfem/shader-skills |
+| React & Next.js | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions` | vercel-labs/agent-skills (official) |
+| UI review | `web-design-guidelines` | vercel-labs/agent-skills |
+| Supabase & PostgreSQL | `supabase`, `supabase-postgres-best-practices` | supabase/agent-skills (official) |
+| Performance, SEO, accessibility | `performance`, `core-web-vitals`, `accessibility`, `seo`, `best-practices`, `web-quality-audit` | addyosmani/web-quality-skills |
+| API, security, quality | `api-and-interface-design`, `security-and-hardening`, `code-review-and-quality`, `code-simplification` | addyosmani/agent-skills |
+| Debugging & testing | `debugging-and-error-recovery`, `test-driven-development`, `webapp-testing` | addyosmani/agent-skills, anthropics/skills |
+| Git & release | `git-workflow-and-versioning`, `shipping-and-launch`, `deploy-to-vercel` | addyosmani/agent-skills, vercel-labs/agent-skills |
+
+Rules for these skills:
+- Read the skill before using it, as with the five above.
+- Where one of them disagrees with these project rules, the project rules win (for example the branch, commit and push rules of the session, and the owner's motion and design standards).
+- Before adding or updating a third-party skill: take it from its original GitHub repo, read every file and script first, skip any that duplicate or conflict with an installed skill, and record it in `THIRD_PARTY.md`.
