@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saanjh Mahal — a palace kept for the evening</title>
+<meta name="description" content="Nine suites around one water court on the edge of the Thar. Scroll through the palace from dusk to first light.">
+<meta name="theme-color" content="#0d0906">
+<meta name="claude:search" content="Saanjh Mahal palace scroll landing page: dusk to sunrise camera journey through a Rajasthan palace, five chapters, reservation form">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+
+<div class="loader" aria-hidden="true">
+  <p class="loader__mark">Saanjh Mahal</p>
+  <span class="loader__line"><i></i></span>
+</div>
+
+<header class="nav">
+  <nav class="nav__side" aria-label="Chapters">
+    <a href="#palace" data-go="0">The Palace</a>
+    <a href="#gate" data-go="1">The Gate</a>
+  </nav>
+  <a class="nav__brand" href="#palace" data-go="0"><span>Saanjh Mahal</span></a>
+  <nav class="nav__side nav__side--end" aria-label="More">
+    <a href="#court" data-go="2">The Court</a>
+    <a class="nav__cta" href="#reserve" data-go="end">Reserve</a>
+  </nav>
+</header>
+
+<main>
+  <section class="journey" id="palace" aria-label="A walk through the palace">
+    <div class="stage">
+      <canvas class="gl" aria-hidden="true"></canvas>
+      <div class="scrim scrim--left" aria-hidden="true"></div>
+      <div class="scrim scrim--right" aria-hidden="true"></div>
+      <div class="scrim scrim--bottom" aria-hidden="true"></div>
+
+      <article class="ch" data-side="left" data-at="0" id="ch-1">
+        <p class="ch__eyebrow">Thar edge · Rajasthan</p>
+        <h1 class="ch__title">Gold is kept<br>here after dark.</h1>
+        <p class="ch__body">Nine suites, one water court, three hours past the last town.</p>
+      </article>
+      <article class="ch" data-side="right" data-at="1" id="gate">
+        <p class="ch__eyebrow">Chapter II · The gate</p>
+        <h2 class="ch__title">One door, carved<br>for a century.</h2>
+        <p class="ch__body">The teak gate opens at five for tea and closes again at seven.</p>
+      </article>
+      <article class="ch" data-side="left" data-at="2" id="court">
+        <p class="ch__eyebrow">Chapter III · The water court</p>
+        <h2 class="ch__title">Still water,<br>slow evenings.</h2>
+        <p class="ch__body">Every lantern is lit by hand at dusk, and the pool holds them all night.</p>
+      </article>
+      <article class="ch" data-side="right" data-at="4" id="colonnade">
+        <p class="ch__eyebrow">Chapter IV · The colonnade</p>
+        <h2 class="ch__title">Forty arches,<br>one horizon.</h2>
+        <p class="ch__body">The west hall runs the full width of the house, open to the fields.</p>
+      </article>
+      <article class="ch" data-side="left" data-at="5" id="terrace">
+        <p class="ch__eyebrow">Chapter V · The terrace</p>
+        <h2 class="ch__title">Wait here for<br>the first light.</h2>
+        <p class="ch__body">Breakfast is served on the terrace while the fields turn gold.</p>
+      </article>
+
+      <ol class="rail" aria-hidden="true">
+        <li>I</li><li>II</li><li>III</li><li>IV</li><li>V</li>
+        <span class="rail__line"><i></i></span>
+      </ol>
+
+      <p class="cue" aria-hidden="true"><span>Scroll</span><i></i></p>
+    </div>
+  </section>
+
+  <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+    <div class="reserve__copy">
+      <p class="ch__eyebrow">Reservations</p>
+      <h2 class="reserve__title" id="reserve-title">Nine suites.<br><em>Booked by the night,</em><br>kept by the season.</h2>
+      <p class="reserve__note">Open October to March. Two nights at least, breakfast on the terrace and dinner in the water court included.</p>
+    </div>
+    <form class="book" novalidate>
+      <label class="book__field">
+        <span>Arrive</span>
+        <input type="date" name="arrive" required>
+      </label>
+      <label class="book__field">
+        <span>Leave</span>
+        <input type="date" name="leave" required>
+      </label>
+      <label class="book__field">
+        <span>Guests</span>
+        <select name="guests">
+          <option>1 guest</option>
+          <option selected>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+        </select>
+      </label>
+      <button class="book__btn" type="submit"><span>Hold these dates</span></button>
+      <p class="book__msg" role="status" aria-live="polite"></p>
+    </form>
+    <footer class="foot">
+      <span>Saanjh Mahal · Thar edge, Rajasthan</span>
+      <a href="#palace" data-go="0">Back to the top ↑</a>
+    </footer>
+  </section>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
