@@ -161,7 +161,7 @@ Use the matching skill for the task:
 | GSAP & ScrollTrigger | `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-react`, `gsap-frameworks`, `gsap-performance`, `gsap-utils` | greensock/gsap-skills (official) |
 | Three.js & WebGL | `threejs-fundamentals`, `threejs-lighting`, `threejs-materials`, `threejs-geometry`, `threejs-textures`, `threejs-shaders`, `threejs-postprocessing`, `threejs-animation`, `threejs-interaction`, `threejs-loaders`, `threejs-performance`, `threejs-asset-pipeline`, `threejs-react-three-fiber` | CloudAI-X/threejs-skills |
 | GLSL shaders | `shader-art-coding` | gokayfem/shader-skills |
-| Motion (formerly Framer Motion) | `animate` | motiondivision/ai-kit (official) |
+| Motion (formerly Framer Motion; MCP server `motion` in `.mcp.json` serves its docs, examples and UI catalogue, search it before writing Motion code) | `animate` | motiondivision/ai-kit (official) |
 | Tailwind CSS v4 | `tailwind-v4` | written from tailwindlabs/tailwindcss.com docs |
 | TypeScript | `typescript` | written from microsoft/TypeScript-Website docs |
 | React & Next.js | `vercel-react-best-practices`, `vercel-composition-patterns`, `vercel-react-view-transitions` | vercel-labs/agent-skills (official) |
