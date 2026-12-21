@@ -1,0 +1,47 @@
+<style>
+  .root { flex-direction: column; width: 360px; }
+  .body { flex-direction: column; gap: 10px; padding-top: 20px; padding-left: 22px; padding-right: 22px; padding-bottom: 20px; }
+  .eyebrow { color: #c9a66b; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+  .head { flex-direction: row; justify-content: space-between; align-items: flex-end; }
+  .title { color: #f4efe6; font-size: 26px; font-weight: 700; }
+  .count { color: #f4efe6; font-size: 26px; font-weight: 700; }
+  .track { width: 100%; height: 6px; border-radius: 3px; background-color: #2f2d29; }
+  .fill { width: 0%; height: 6px; border-radius: 3px; background-color: #7fb069; }
+  .list { flex-direction: column; gap: 4px; padding-top: 4px; }
+  .task { flex-direction: row; align-items: center; gap: 12px; padding-top: 9px; padding-bottom: 9px; padding-left: 10px; padding-right: 10px; border-radius: 10px; background-color: #23221f; cursor: pointer; }
+  .box { width: 22px; height: 22px; border-radius: 6px; border-width: 2px; border-color: #6d675c; align-items: center; justify-content: center; }
+  .tick { width: 10px; height: 10px; border-radius: 2px; background-color: #23221f; }
+  .task-text { color: #e9e3d7; font-size: 15px; flex-shrink: 1; }
+</style>
+<Panel class="root">
+  <div class="body">
+    <div class="eyebrow">TODAY</div>
+    <div class="head">
+      <div class="title">Study tasks</div>
+      <div id="task-count" class="count">0/5</div>
+    </div>
+    <div class="track"><div id="task-fill" class="fill"></div></div>
+    <div class="list">
+    <div id="task-0" class="task">
+      <div id="task-0-box" class="box"><div id="task-0-tick" class="tick"></div></div>
+      <div id="task-0-text" class="task-text">Read: The Cell, pages 1-2</div>
+    </div>
+    <div id="task-1" class="task">
+      <div id="task-1-box" class="box"><div id="task-1-tick" class="tick"></div></div>
+      <div id="task-1-text" class="task-text">Practice 3 derivative problems</div>
+    </div>
+    <div id="task-2" class="task">
+      <div id="task-2-box" class="box"><div id="task-2-tick" class="tick"></div></div>
+      <div id="task-2-text" class="task-text">Summarise the Industrial Revolution</div>
+    </div>
+    <div id="task-3" class="task">
+      <div id="task-3-box" class="box"><div id="task-3-tick" class="tick"></div></div>
+      <div id="task-3-text" class="task-text">Two focus sessions with the timer</div>
+    </div>
+    <div id="task-4" class="task">
+      <div id="task-4-box" class="box"><div id="task-4-tick" class="tick"></div></div>
+      <div id="task-4-text" class="task-text">Sketch a plant cell on the whiteboard</div>
+    </div>
+    </div>
+  </div>
+</Panel>

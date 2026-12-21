@@ -6,7 +6,7 @@ import { MAT, box, mesh, shadows } from './kit.js';
 import { windowViewTexture } from './textures.js';
 
 export const ROOM = { halfW: 2.5, back: -2.3, front: 2.2, height: 2.8 };
-export const WINDOW = { x0: -1.15, x1: 1.15, y0: 0.95, y1: 2.4 };
+export const WINDOW = { x0: -0.8, x1: 0.8, y0: 0.85, y1: 2.55 };
 
 export function createStudyRoomShell(): Group {
   const g = new Group();
@@ -40,7 +40,7 @@ export function createStudyRoomShell(): Group {
     box('BaseBack', halfW * 2, bb, 0.015, MAT.ceiling, 0, bb / 2, back + 0.008),
   );
 
-  // Window: black steel frame, mullions, oak sill and the view beyond.
+  // Window: tall black steel frame, mullions, walnut sill and the valley beyond.
   const frame = new Group();
   frame.name = 'Window';
   const fw = 0.045;
@@ -57,8 +57,9 @@ export function createStudyRoomShell(): Group {
     box('MullionH', ww, 0.025, 0.04, MAT.frameDark, 0, y0 + wh * 0.62, wz),
     box('Sill', ww + 0.16, 0.035, 0.2, MAT.walnut, 0, y0 - 0.017, back + 0.06),
   );
-  const view = mesh('WindowView', new PlaneGeometry(4.2, 2.1), new MeshBasicMaterial({ map: windowViewTexture() }));
-  view.position.set(0, cy + 0.1, back - 1.1);
+  // The valley photo sits 1.4 m behind the glass, wide enough to keep filling the opening as the head moves.
+  const view = mesh('WindowView', new PlaneGeometry(3.22, 3.5), new MeshBasicMaterial({ map: windowViewTexture() }));
+  view.position.set(0, 1.95, back - 1.4);
   frame.add(view);
   g.add(frame);
 

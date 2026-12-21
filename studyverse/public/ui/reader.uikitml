@@ -1,0 +1,22 @@
+<style>
+  .root { flex-direction: column; width: 420px; }
+  .body { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; padding-left: 16px; padding-right: 12px; padding-bottom: 10px; }
+  .info { flex-direction: column; gap: 1px; flex-shrink: 1; }
+  .subject { color: #c9a66b; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+  .title { color: #f4efe6; font-size: 16px; font-weight: 700; }
+  .page { color: #bdb6a8; font-size: 12px; }
+  .nav { flex-direction: row; gap: 6px; }
+</style>
+<Panel class="root">
+  <div class="body">
+    <div class="info">
+      <div id="reader-subject" class="subject">CALCULUS</div>
+      <div id="reader-title" class="title">Derivatives</div>
+      <div id="reader-page" class="page">Pages 1-2 of 3</div>
+    </div>
+    <div class="nav">
+      <Button id="reader-prev"><ButtonIcon><ChevronLeft></ChevronLeft></ButtonIcon></Button>
+      <Button id="reader-next"><ButtonIcon><ChevronRight></ChevronRight></ButtonIcon></Button>
+    </div>
+  </div>
+</Panel>

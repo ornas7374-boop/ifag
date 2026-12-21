@@ -42,7 +42,10 @@
         "receiveShadow": true
       },
       "components": {
-        "LocomotionEnvironment": {}
+        "LocomotionEnvironment": {},
+        "EnvScope": {
+          "only": "room"
+        }
       }
     },
     {
@@ -154,6 +157,11 @@
           90,
           0
         ]
+      },
+      "components": {
+        "EnvScope": {
+          "only": "room"
+        }
       }
     },
     {
@@ -171,6 +179,11 @@
           0,
           -1.85
         ]
+      },
+      "components": {
+        "EnvScope": {
+          "only": "room"
+        }
       }
     },
     {
@@ -183,9 +196,9 @@
       },
       "transform": {
         "position": [
-          -0.6,
+          -0.62,
           0.76,
-          -1.0
+          -1.1
         ],
         "rotationDeg": [
           0,
@@ -235,7 +248,10 @@
         ]
       },
       "components": {
-        "WallClock": {}
+        "WallClock": {},
+        "EnvScope": {
+          "only": "room"
+        }
       }
     },
     {
@@ -390,39 +406,37 @@
       },
       "transform": {
         "position": [
-          0.0,
-          0.768,
+          0.24,
+          0.767,
           -0.6
-        ],
-        "rotationDeg": [
-          0,
-          0,
-          0
         ]
       },
       "components": {
-        "OneHandGrabbable": {
-          "rotate": true,
-          "translate": true
-        },
         "StudyProp": {
           "label": "Notebook"
         },
+        "RayInteractable": {},
+        "PokeInteractable": {},
         "PhysicsBody": {
-          "state": "DYNAMIC",
-          "linearDamping": 0.1,
-          "angularDamping": 0.4
+          "state": "STATIC"
         },
         "PhysicsShape": {
           "shape": "Box",
           "dimensions": [
-            0.32,
+            0.4,
             0.014,
-            0.22
+            0.27
           ],
-          "friction": 0.7,
-          "restitution": 0.05,
-          "density": 0.6
+          "friction": 0.8
+        },
+        "DrawSurface": {
+          "surface": "NotebookPages",
+          "panel": "notebook-ink",
+          "width": 0.4,
+          "height": 0.27,
+          "pixels": 2048,
+          "paper": "ruled",
+          "ink": "blue"
         }
       }
     },
@@ -437,13 +451,13 @@
       },
       "transform": {
         "position": [
-          0.27,
+          0.53,
           0.768,
-          -0.58
+          -0.56
         ],
         "rotationDeg": [
           0,
-          24,
+          75,
           0
         ]
       },
@@ -470,6 +484,10 @@
           "friction": 0.7,
           "restitution": 0.05,
           "density": 0.6
+        },
+        "Marker": {
+          "tipOffset": 0.094,
+          "alongX": true
         }
       }
     },
@@ -484,7 +502,7 @@
       },
       "transform": {
         "position": [
-          0.36,
+          0.63,
           0.81,
           -0.74
         ],
@@ -531,9 +549,9 @@
       },
       "transform": {
         "position": [
-          -0.5,
+          -0.6,
           0.911,
-          -0.62
+          -0.74
         ],
         "rotationDeg": [
           0,
@@ -610,16 +628,412 @@
       },
       "transform": {
         "position": [
-          1.45,
-          1.45,
-          -1.55
+          -1.72,
+          1.32,
+          -2.22
         ],
         "rotationDeg": [
           0,
-          -38.09,
+          18,
           0
         ],
-        "scale": 0.2
+        "scale": 0.19
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "desk-book",
+      "name": "Desk Book",
+      "content": {
+        "type": "asset",
+        "asset": "open-book",
+        "castShadow": true,
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          -0.19,
+          0.76,
+          -0.62
+        ]
+      },
+      "components": {
+        "Reader": {
+          "doc": 0,
+          "page": 0,
+          "pageCount": 0,
+          "loading": false
+        },
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "reader-panel",
+      "name": "Book Controls",
+      "content": {
+        "type": "asset",
+        "asset": "reader-panel"
+      },
+      "transform": {
+        "position": [
+          -0.19,
+          0.788,
+          -0.462
+        ],
+        "rotationDeg": [
+          -68,
+          0,
+          0
+        ],
+        "scale": 0.095
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "notebook-ink",
+      "name": "Notebook Ink",
+      "content": {
+        "type": "asset",
+        "asset": "ink-panel"
+      },
+      "transform": {
+        "position": [
+          0.24,
+          0.788,
+          -0.462
+        ],
+        "rotationDeg": [
+          -68,
+          0,
+          0
+        ],
+        "scale": 0.085
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {}
+      }
+    },
+    {
+      "id": "planner-panel",
+      "name": "Study Tasks",
+      "content": {
+        "type": "asset",
+        "asset": "planner-panel"
+      },
+      "transform": {
+        "position": [
+          1.0,
+          1.4,
+          -1.12
+        ],
+        "rotationDeg": [
+          0,
+          -41.76,
+          0
+        ],
+        "scale": 0.13
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {},
+        "TaskList": {
+          "done": 0,
+          "total": 5
+        }
+      }
+    },
+    {
+      "id": "whiteboard",
+      "name": "Whiteboard",
+      "content": {
+        "type": "asset",
+        "asset": "whiteboard",
+        "receiveShadow": true
+      },
+      "transform": {
+        "position": [
+          2.482,
+          1.45,
+          -0.7
+        ],
+        "rotationDeg": [
+          0,
+          -90,
+          0
+        ]
+      },
+      "components": {
+        "RayInteractable": {},
+        "DrawSurface": {
+          "surface": "BoardSurface",
+          "panel": "board-ink",
+          "width": 1.6,
+          "height": 1.0,
+          "pixels": 2048,
+          "paper": "blank",
+          "ink": "black"
+        },
+        "EnvScope": {
+          "only": "room"
+        }
+      }
+    },
+    {
+      "id": "board-ledge-collider",
+      "name": "Board Ledge Collider",
+      "transform": {
+        "position": [
+          2.447,
+          0.908,
+          -0.7
+        ]
+      },
+      "components": {
+        "PhysicsBody": {
+          "state": "STATIC"
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.07,
+            0.012,
+            0.96
+          ],
+          "friction": 0.9
+        },
+        "EnvScope": {
+          "only": "room"
+        }
+      }
+    },
+    {
+      "id": "marker",
+      "name": "Marker",
+      "content": {
+        "type": "asset",
+        "asset": "marker",
+        "castShadow": true
+      },
+      "transform": {
+        "position": [
+          2.445,
+          0.93,
+          -0.75
+        ],
+        "rotationDeg": [
+          90,
+          0,
+          0
+        ]
+      },
+      "components": {
+        "OneHandGrabbable": {
+          "rotate": true,
+          "translate": true
+        },
+        "StudyProp": {
+          "label": "Marker"
+        },
+        "Marker": {
+          "tipOffset": 0.07,
+          "alongX": false
+        },
+        "PhysicsBody": {
+          "state": "DYNAMIC",
+          "linearDamping": 0.2,
+          "angularDamping": 0.6
+        },
+        "PhysicsShape": {
+          "shape": "Box",
+          "dimensions": [
+            0.02,
+            0.16,
+            0.02
+          ],
+          "friction": 0.8,
+          "restitution": 0.02,
+          "density": 0.6
+        },
+        "EnvScope": {
+          "only": "room"
+        }
+      }
+    },
+    {
+      "id": "board-ink",
+      "name": "Board Ink",
+      "content": {
+        "type": "asset",
+        "asset": "ink-panel"
+      },
+      "transform": {
+        "position": [
+          2.46,
+          1.22,
+          0.36
+        ],
+        "rotationDeg": [
+          0,
+          -90,
+          0
+        ],
+        "scale": 0.12
+      },
+      "components": {
+        "RayInteractable": {},
+        "PokeInteractable": {},
+        "EnvScope": {
+          "only": "room"
+        }
+      }
+    },
+    {
+      "id": "shelf-book-blue",
+      "name": "Shelf Book (blue)",
+      "content": {
+        "type": "asset",
+        "asset": "shelf-book-blue",
+        "castShadow": true
+      },
+      "transform": {
+        "position": [
+          -2.305,
+          1.1765,
+          -1.4
+        ],
+        "rotationDeg": [
+          0,
+          90,
+          0
+        ]
+      },
+      "components": {
+        "ShelfBook": {
+          "doc": 0
+        },
+        "RayInteractable": {},
+        "PokeInteractable": {},
+        "EnvScope": {
+          "only": "room"
+        }
+      }
+    },
+    {
+      "id": "shelf-book-red",
+      "name": "Shelf Book (red)",
+      "content": {
+        "type": "asset",
+        "asset": "shelf-book-red",
+        "castShadow": true
+      },
+      "transform": {
+        "position": [
+          -2.305,
+          1.1765,
+          -1.45
+        ],
+        "rotationDeg": [
+          0,
+          90,
+          0
+        ]
+      },
+      "components": {
+        "ShelfBook": {
+          "doc": 1
+        },
+        "RayInteractable": {},
+        "PokeInteractable": {},
+        "EnvScope": {
+          "only": "room"
+        }
+      }
+    },
+    {
+      "id": "shelf-book-green",
+      "name": "Shelf Book (green)",
+      "content": {
+        "type": "asset",
+        "asset": "shelf-book-green",
+        "castShadow": true
+      },
+      "transform": {
+        "position": [
+          -2.305,
+          1.1765,
+          -1.5
+        ],
+        "rotationDeg": [
+          0,
+          90,
+          0
+        ]
+      },
+      "components": {
+        "ShelfBook": {
+          "doc": 2
+        },
+        "RayInteractable": {},
+        "PokeInteractable": {},
+        "EnvScope": {
+          "only": "room"
+        }
+      }
+    },
+    {
+      "id": "orbit-deck",
+      "name": "Orbit Deck",
+      "content": {
+        "type": "asset",
+        "asset": "orbit-deck",
+        "receiveShadow": true
+      },
+      "components": {
+        "EnvScope": {
+          "only": "space"
+        }
+      }
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "content": {
+        "type": "asset",
+        "asset": "earth"
+      },
+      "components": {
+        "EnvScope": {
+          "only": "space"
+        }
+      }
+    },
+    {
+      "id": "places-panel",
+      "name": "Places Panel",
+      "content": {
+        "type": "asset",
+        "asset": "places-panel"
+      },
+      "transform": {
+        "position": [
+          -1.0,
+          1.42,
+          -1.12
+        ],
+        "rotationDeg": [
+          0,
+          41.76,
+          0
+        ],
+        "scale": 0.13
       },
       "components": {
         "RayInteractable": {},
@@ -631,7 +1045,7 @@
       "name": "Study Session",
       "components": {
         "StudySession": {
-          "environment": "modern-study",
+          "environment": "room",
           "seated": false
         }
       }

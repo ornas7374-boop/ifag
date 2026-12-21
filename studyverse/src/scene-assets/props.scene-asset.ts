@@ -7,13 +7,14 @@ import {
   SphereGeometry,
   TorusGeometry,
   CircleGeometry,
+  PlaneGeometry,
 } from '@iwsdk/core';
 import { MAT, bookMaterials, box, cyl, mesh, pageMaterial, shadows } from './kit.js';
 import { globeTexture, ruledPaperTexture } from './textures.js';
 
 export const PROPS = {
   book: { size: [0.17, 0.034, 0.235] as const },
-  notebook: { size: [0.32, 0.014, 0.22] as const },
+  notebook: { size: [0.4, 0.014, 0.27] as const },
   mug: { size: [0.1, 0.098, 0.082] as const },
   pencil: { size: [0.18, 0.009, 0.009] as const },
   globe: { size: [0.22, 0.3, 0.22] as const },
@@ -35,19 +36,26 @@ export function createBook(colorIndex: number): Group {
   return shadows(g, true);
 }
 
+/**
+ * Open spiral-free notebook lying flat. Its writable face is the plane `NotebookPages`
+ * (local XY, facing +Z before the -90 deg X turn), which the draw system paints into.
+ */
 export function createNotebook(): Group {
   const g = new Group();
   g.name = 'Notebook';
   const [w, h, d] = PROPS.notebook.size;
-  const paper = new MeshStandardMaterial({ map: ruledPaperTexture(), roughness: 0.92 });
+  const paperEdge = new MeshStandardMaterial({ color: '#f1ece1', roughness: 0.95 });
   const coverMat = new MeshStandardMaterial({ color: '#2f3b36', roughness: 0.8 });
-  g.add(box('Cover', w + 0.01, 0.004, d + 0.01, coverMat, 0, -h / 2 + 0.002, 0));
-  const left = box('PageLeft', w / 2 - 0.006, h - 0.004, d, paper, -w / 4, 0.002, 0);
-  const right = box('PageRight', w / 2 - 0.006, h - 0.004, d, paper, w / 4, 0.002, 0);
-  left.rotation.z = 0.02;
-  right.rotation.z = -0.02;
-  g.add(left, right, box('Gutter', 0.008, h - 0.002, d, coverMat, 0, 0, 0));
-  g.add(box('Ribbon', 0.006, 0.001, d * 0.7, new MeshStandardMaterial({ color: '#9b3b30' }), 0.02, h / 2 + 0.0006, 0.04));
+  g.add(box('Cover', w + 0.012, 0.004, d + 0.012, coverMat, 0, -h / 2 + 0.002, 0));
+  g.add(box('PageBlock', w, h - 0.004, d, paperEdge, 0, 0.002, 0));
+  const pages = mesh(
+    'NotebookPages',
+    new PlaneGeometry(w, d),
+    new MeshStandardMaterial({ map: ruledPaperTexture(), roughness: 0.92 }),
+  );
+  pages.rotation.x = -Math.PI / 2;
+  pages.position.y = h / 2 + 0.0006;
+  g.add(pages);
   return shadows(g, true);
 }
 
