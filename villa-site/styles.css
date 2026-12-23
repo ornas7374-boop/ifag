@@ -15,7 +15,7 @@ h1,h2,h3{font-weight:300;line-height:1.16;letter-spacing:-.012em;text-wrap:balan
 .logo{font-size:20px;text-decoration:none}
 
 .bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:#fff;transition:transform .55s cubic-bezier(.3,.7,.2,1),color .3s}
-.bar.away{transform:translateY(-110%)}.bar.on-paper{color:var(--ink)}
+.bar.away{transform:translateY(-110%)}.bar.on-paper{color:var(--ink);background:var(--paper)}
 .bar>div{display:flex;gap:8px}.burger{width:46px;padding:0;flex-direction:column;gap:6px}
 .burger i,.x i{width:16px;height:1.5px;background:currentColor;transition:transform .3s}
 .burger[aria-expanded=true] i:first-child{transform:translateY(3.75px) rotate(45deg)}.burger[aria-expanded=true] i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
