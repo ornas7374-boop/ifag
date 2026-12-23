@@ -25,7 +25,7 @@ async function boot() {
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .5, 90), D = 5 / Math.tan(14 * Math.PI / 180); cam.position.z = D;
   const key = new THREE.DirectionalLight('#fff', 2.4); key.position.set(-4, 8, 9); const red = new THREE.PointLight('#ff2418', 26, 0, 1.5); red.position.set(2, -5, 3); const sunT = key.target; scene.add(key, sunT, red, new THREE.HemisphereLight('#fff', '#5a1512', .55));
 
-  let sx = 10, K = 1;
+  let sx = 10, K = 1, lastX = null;
   // --- sphere of keys around the star
   const hero = new THREE.Group(), R = 3.05, N = [], r = rand(21); scene.add(hero);
   for (let a = -3; a <= 3; a++) { const la = a * .385, n = Math.round(16.5 * Math.cos(la)), o = r() * 6; for (let i = 0; i < n; i++) { const lo = i / n * 6.2832 + (a % 2) * .19 + o * .1; N.push({ d: new THREE.Vector3(Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)) }); } } N.push({ d: new THREE.Vector3(0, 1, .02).normalize() }, { d: new THREE.Vector3(0, -1, .02).normalize() });
@@ -52,7 +52,7 @@ async function boot() {
     badge.group.position.set(X1 + (tall ? 0 : asp * 10 * .215), tall ? 6.3 : 6.75, 0); badge.group.scale.setScalar(tall ? Math.min(.74, asp * 1.45) : 1.03);
     $$('.at').forEach(e => { e.style.left = `${W + e.dataset.v * K * H / 10}px`; e.style.top = `${e.dataset.y * H}px`; });
     word.style.fontSize = '100px'; const ww = [...word.children].reduce((s, e) => s + e.offsetWidth, 0); word.style.fontSize = `${Math.min(W * .955 / ww * 100, H * .345 / .7)}px`; root.setProperty('--wh', `${word.offsetHeight}px`);
-    $('.track').style.height = `${X1 / 10 * H * .8 + H}px`; ScrollTrigger.refresh();
+    $('.track').style.height = `${X1 / 10 * H * .8 + H}px`; ScrollTrigger.refresh(); lastX = null;
   };
   const ptr = { x: 0, y: 0, on: false, sx: 0, sy: 0, cx: 0, cy: 0 };
   addEventListener('pointermove', e => { ptr.x = e.clientX / W * 2 - 1; ptr.y = 1 - e.clientY / H * 2; ptr.on = true; }); document.addEventListener('pointerleave', () => { ptr.on = false; });
@@ -89,10 +89,10 @@ async function boot() {
   const cols = THEME.map(k => ({ ...k, t0: new THREE.Color(k.t0), t1: new THREE.Color(k.t1), t2: new THREE.Color(k.t2), ink: new THREE.Color(k.ink), link: new THREE.Color(k.link) })), T = { t0: c1.clone(), t1: c1.clone(), t2: c1.clone(), ink: c1.clone(), link: c1.clone() }; let lastV = 1e9;
   const theme = v => { let i = cols.findIndex(k => k.v > v); if (i < 0) i = cols.length; const a = cols[Math.max(0, i - 1)], b = cols[Math.min(cols.length - 1, i)], f = b.v > a.v ? clamp((v - a.v) / (b.v - a.v)) : 0; for (const n of ['t0', 't1', 't2', 'ink', 'link']) T[n].lerpColors(a[n], b[n], f); T.glow = mix(a.glow, b.glow, f); T.lit = mix(a.lit, b.lit, f); T.cool = mix(a.cool, b.cool, f);
     if (Math.abs(v - lastV) > .02) { lastV = v; const css = c => '#' + c.getHexString(); root.setProperty('--t0', css(T.t0)); root.setProperty('--t1', css(T.t1)); root.setProperty('--t2', css(T.t2)); root.setProperty('--hi', css(T.ink)); const cyan = T.cool > .5; root.setProperty('--dot', cyan ? '#52eaf4' : '#fff'); root.setProperty('--talk', v < 24 || v > 128 ? '#0b0b0d' : '#c3110f'); } };
-  let lastX = 0, vel = 0, slack = 0; const seen = new Set(), nav = $$('.bar nav a');
+  let vel = 0, slack = 0; const seen = new Set(), nav = $$('.bar nav a');
   const frame = (dt, now) => {
     const t = forced ? forced.t : clock.t, x = forced ? P(forced.v) : calm ? (prog > .985 ? X1 : Math.min(X1, Math.round(prog * X1 / (asp * 5)) * asp * 5)) : prog * X1; S0.x = x; const V = (x - sx) / K, ctr = V, k = 1 - Math.exp(-dt * 5);
-    vel += ((x - lastX) / Math.max(dt, .004) - vel) * (1 - Math.exp(-dt * 12)); lastX = x; if (forced || calm) vel = 0; slack += (clamp(vel / 60, -1, 1) - slack) * (1 - Math.exp(-dt * 3)); ptr.sx += ((ptr.on ? ptr.x : 0) - ptr.sx) * k; ptr.sy += ((ptr.on ? ptr.y : 0) - ptr.sy) * k;
+    if (lastX === null) lastX = x; vel += ((x - lastX) / Math.max(dt, .004) - vel) * (1 - Math.exp(-dt * 12)); lastX = x; if (forced || calm) vel = 0; slack += (clamp(vel / 60, -1, 1) - slack) * (1 - Math.exp(-dt * 3)); ptr.sx += ((ptr.on ? ptr.x : 0) - ptr.sx) * k; ptr.sy += ((ptr.on ? ptr.y : 0) - ptr.sy) * k;
     cam.position.x = x; cam.updateMatrixWorld(); key.position.x = x - 4; sunT.position.x = x; red.position.x = x + 2;
     const on = x < asp * 5 + 7; hero.visible = on; if (on) { if ((now * 60 | 0) % 3 === 0) { pick(); point(); } sphere(t, now); } else if (hot >= 0) { hot = -1; point(); }
     theme(ctr); steel.color.copy(T.link); steel.envMapIntensity = T.lit; steel.emissive.copy(T.link).multiplyScalar(T.glow * .05);
@@ -102,11 +102,11 @@ async function boot() {
     badge.group.visible = X1 - x < asp * 7; if (badge.group.visible) { badge.swing.rotation.z = (calm ? 0 : Math.sin(now * 1.1) * .018) + slack * .55; badge.card.rotation.y = -.10 + ptr.sx * .4 + (calm ? 0 : Math.sin(now * .7) * .07); badge.card.rotation.x = -ptr.sy * .15; }
     $('.strip').style.transform = `translate3d(${-x * H / 10}px,0,0)`; const cx = (X1 - x) * H / 10, C0 = $('.contact'); C0.style.visibility = cx < W ? 'visible' : 'hidden'; C0.style.transform = `translate3d(${cx}px,0,0)`;
     const sec = V < 22 ? -1 : V < 56 ? 0 : V < LENGTH - 8 ? 1 : 2; nav.forEach((a, i) => a.classList.toggle('on', i === sec)); $('.prog').style.opacity = V > 2 - asp * 5 + 8 ? 1 : 0; $('.prog span').textContent = `0${Math.max(1, sec + 1)} / 03`; $('.prog b').style.scale = `${x / X1} 1`;
-    if (!calm || !frame.done) cards.step([...seen], now); post.u.uGlow.value = T.glow; post.u.uCool.value = T.cool; post.u.uSmear.value = clamp(vel * dt / (asp * 10) * .9, -.05, .05); post.render(scene, cam);
+    if (!calm || !frame.done) cards.step([...seen], now); post.u.uGlow.value = T.glow; post.u.uCool.value = T.cool; post.u.uSmear.value = clamp(vel * dt / (asp * 10) * .9, -.024, .024); post.render(scene, cam);
   };
   size(); addEventListener('resize', size); await tell(.8); cards.all(0); await renderer.compileAsync(scene, cam); forced = { t: 9, v: 20 }; frame(.016, 0); forced = { t: 9, v: LENGTH }; badge.group.visible = true; frame(.016, 0); forced = null; await tell(1);
   if (still) { window.tac = (t, v) => { forced = { t, v: v === null ? (0 - sx) / K : v }; intro.progress(Math.min(1, t / intro.duration())); ptr.on = false; cards.all(t); for (let i = 0; i < 3; i++) frame(.3, t); }; window.tacReady = true; window.tacInfo = () => ({ sx, K, X1, asp }); return; }
   if (calm || scrollY > 20) { clock.t = 9; intro.progress(1); } else { clock.t = 0; lenis.stop(); intro.play(0); setTimeout(() => lenis.start(), 3000); }
-  let last = performance.now(); renderer.setAnimationLoop(n => { const dt = Math.min((n - last) / 1000, .08); last = n; if (clock.t < 9) clock.t += dt; if (clock.t < 3 && lenis) intro.time(clock.t); frame(dt, n / 1000); });
+  lastX = prog * X1; let last = performance.now(); renderer.setAnimationLoop(n => { const dt = Math.min((n - last) / 1000, .08); last = n; if (clock.t < 9) clock.t += dt; if (clock.t < 3 && lenis) intro.time(clock.t); frame(dt, n / 1000); });
 }
 boot().catch(e => { console.error(e); fail('The scene could not load. Reload the page to try again.'); });
