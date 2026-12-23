@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SADAF — digital worlds with depth</title>
+<meta name="description" content="A deep scroll through a 3D studio site: light feathers, a particle forest, a glass emblem, fourteen glass project cards winding round a spine, a lab screen and drifting jellyfish.">
+<meta name="claude:search" content="SADAF immersive 3D studio portfolio: spine, glass project cards, particle forest, lab screen, jellyfish, Three.js scroll">
+<link rel="preload" href="fonts/departure.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="hud">
+  <nav class="pill" aria-label="Main"><button type="button" data-go="work">Work</button><svg viewBox="0 0 40 8" aria-hidden="true"><path d="M1 4q9-6 19 0t19 0"/></svg><button type="button" data-contact>Contact</button></nav>
+  <div class="tape"><button type="button" class="tp" data-t="-1" aria-label="Previous track">&lt;&lt;</button><button type="button" class="now" aria-pressed="false" aria-label="Play music"><span></span></button><button type="button" class="tp" data-t="1" aria-label="Next track">&gt;&gt;</button></div>
+</header>
+<main>
+  <p class="cue">Scroll down</p>
+  <h1 class="sr">SADAF. Digital worlds with depth.</h1>
+  <p class="sr">Studio notes: we mix story, art and code into places you can scroll through. Small team, hand-made tools, work that holds up on the slowest phone in the room.</p>
+  <section class="find" aria-label="Find a project"><h2>What are you looking for?</h2><ul></ul><form><input type="search" placeholder="Find a project..." aria-label="Find a project by name" autocomplete="off"></form><p role="status"></p></section>
+  <ol class="sr list" aria-label="Projects"></ol>
+  <section class="end"><h2>Bring us something strange.</h2><button type="button" data-contact>Start a project</button><button type="button" data-go="top">Surface again</button></section>
+</main>
+<i class="thumb" aria-hidden="true"></i>
+<dialog class="proj" aria-labelledby="pn"><form method="dialog"><button class="x" value="x" aria-label="Close">×</button></form><canvas width="768" height="512" aria-hidden="true"></canvas><div><p class="k"></p><h2 id="pn"></h2><p class="d"></p><p class="n">Concept piece, made for this demo.</p><div class="row"><button type="button" data-p="-1">Previous</button><button type="button" data-p="1">Next</button></div></div></dialog>
+<dialog class="talk" aria-labelledby="tn"><form method="dialog"><button class="x" value="x" aria-label="Close">×</button></form><h2 id="tn">Tell us about it</h2><form class="f"><label>Your name<input name="n" required autocomplete="name"></label><label>What are you making?<textarea name="m" rows="4" required></textarea></label><button type="submit" class="go">Copy my message</button><p role="status"></p><p class="n">Demo site: nothing is sent. The text is copied so you can paste it anywhere.</p></form></dialog>
+<div class="load" role="status" aria-label="Loading"><i></i></div>
+<div class="track"></div>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
