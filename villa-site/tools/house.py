@@ -261,7 +261,7 @@ def palm(x,y,z,n=15,L=2.6):
             for u in (-1,1):
                 b=len(v); m=p+sd*u*l*.55+d*l*.38+Vector((0,0,-l*.10)); e=p+sd*u*l*.92+d*l*.72+Vector((0,0,-l*random.uniform(.38,.6))); w2=d*.017; v+=[p-w2,p+w2,m+w2,m-w2,e]; f+=[(b,b+1,b+2,b+3),(b+3,b+2,b+4)]
         mesh('fr',v,f,frond).location=(x,y,0)
-area(0,60,3.2,26,1.5,1500,(1,.60,.30),(1.35,0,0)); up(box(8.0,8.2,1.4,5.2,0,3.1,black)); palm(7.9,62.2,4.9,17,3.9); palm(-13,64,5.2)
+area(0,60,3.2,26,1.5,1500,(1,.60,.30),(1.35,0,0)); up(box(8.0,8.2,1.4,5.2,0,3.1,black)); palm(10.0,62.0,5.2,19,5.4); palm(-13,64,5.2)
 # trees by the lounge and side windows
 for x,y,h in ((9.2,2,4.2),(11,4,5),(8.8,6,4),(13,1.5,4.6),(15,5,5)): put('searsia_lucida',x,y,0,x,h=h,only='lucida_'+'abc'[int(x)%3])
 for i in range(11): put('searsia_burchellii' if i%2 else 'searsia_lucida',-9.8-random.uniform(0,2),5+i*2.4,-.2,i*2.1,h=random.uniform(2.6,4.2),only='_medium' if i%2 else 'lucida_a')
