@@ -15,7 +15,7 @@ def one(i):
         except Exception as e: print(i,e)
 open(O+'js/frames.js','w').write('// Clip time (tenths of a second) of every rendered frame. Frames are evenly spaced along the walk.\nexport const FRAMES = '+json.dumps(F)+';\n')
 with P(3) as p: list(p.map(one,range(len(F))))
-for n,t,fb in (('nakhl',22,'s1_nakhl.png'),('dhow',80,'s1_dhow.png'),('safa',60,'s1_safa.png'),('qamar',92,'s1_qamar.png'),('horizon',95,None),('garden',None,'day2.png')):
+for n,t,fb in (('nakhl',22,'s1_nakhl.png'),('dhow',80,'s1_dhow.png'),('safa',60,'s1_safa.png'),('qamar',89,'s1_qamar.png'),('horizon',95,None),('garden',None,'day2.png')):
     s=f'S_{n}.png'; s=s if os.path.exists(s) else fb
     if s:
         im=Image.open(s).convert('RGB'); im=grade(im,t) if t else sunny(im); im.save(f'{O}img/{n}.webp',quality=80,method=6)
