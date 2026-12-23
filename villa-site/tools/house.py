@@ -40,7 +40,7 @@ glass=bpy.data.materials.new('glass'); glass.use_nodes=True; N=glass.node_tree.n
 def water(n,deep,bs,sc_):
     m=bpy.data.materials.new(n); m.use_nodes=True; N=m.node_tree.nodes; L=m.node_tree.links; b=next(x for x in N if x.type=='BSDF_PRINCIPLED'); b.inputs['Base Color'].default_value=(*deep,1); b.inputs['Roughness'].default_value=.02; b.inputs['IOR'].default_value=1.36
     g=N.new('ShaderNodeNewGeometry'); z=N.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=sc_; z.inputs['Detail'].default_value=3; L.new(g.outputs['Position'],z.inputs['Vector']); q=N.new('ShaderNodeBump'); q.inputs['Strength'].default_value=bs; q.inputs['Distance'].default_value=.05; L.new(z.outputs[0],q.inputs['Height']); L.new(q.outputs[0],b.inputs['Normal']); return m
-poolM=water('pool',(.012,.075,.095),.05,1.2); seaM=mat('sea',(0,0,0),1,emit=(.15,.185,.31),es=1.25)
+poolM=water('pool',(.012,.075,.095),.05,1.2); seaM=bpy.data.materials.new('sea'); seaM.use_nodes=True; N=seaM.node_tree.nodes; L=seaM.node_tree.links; N.clear(); o=N.new('ShaderNodeOutputMaterial'); em=N.new('ShaderNodeEmission'); g=N.new('ShaderNodeNewGeometry'); sx=N.new('ShaderNodeSeparateXYZ'); L.new(g.outputs['Position'],sx.inputs[0]); mr=N.new('ShaderNodeMapRange'); mr.inputs[1].default_value=100; mr.inputs[2].default_value=1500; q=N.new('ShaderNodeMath'); q.operation='POWER'; q.inputs[1].default_value=.42; L.new(sx.outputs[1],mr.inputs[0]); L.new(mr.outputs[0],q.inputs[0]); r_=N.new('ShaderNodeValToRGB'); L.new(q.outputs[0],r_.inputs[0]); e=r_.color_ramp.elements; e[0].color=(.045,.075,.15,1); e[1].color=(.15,.18,.29,1); mp=N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.012,.05,1); L.new(g.outputs['Position'],mp.inputs[0]); z=N.new('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=2.2; z.inputs['Detail'].default_value=7; L.new(mp.outputs[0],z.inputs['Vector']); mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='SOFT_LIGHT'; mx.inputs[0].default_value=.55; L.new(r_.outputs[0],mx.inputs[6]); L.new(z.outputs[0],mx.inputs[7]); L.new(mx.outputs[2],em.inputs[0]); em.inputs[1].default_value=1.25; L.new(em.outputs[0],o.inputs[0]); seaM.cycles.emission_sampling='NONE'
 
 ZO=0
 def mesh(n,v,f,m,smooth=False):
@@ -234,26 +234,34 @@ n0=len(col.objects); box(-3.6,-1.35,52.0,53.0,.10,.22,oak); cushion(-2.45,52.5,.
 for o in list(col.objects)[n0:]: o.location.y+=1.25; o.location.x+=.15
 table(3.4,52.0,1.5,.9,walnutH); chairs(3.4,52.0,1.5,.9,2)
 # pool and view
-box(-9,9,55.4,56.6,-.3,0,deck,.01); box(-9,9,56.6,65.3,-.5,-.05,water('pool2',(.05,.17,.30),.05,1.0),0); box(-9.3,-6.6,56.6,65.2,-.3,.06,deck); box(-9,9,65.3,65.5,-.6,-.058,mat('edge',(.25,.3,.32),.3),0)
-box(-900,900,75,1800,-30.2,-30,seaM,0); box(-60,60,65.6,82,-6,-3.2,mat('soil',(.06,.05,.03),1),0)
-for i in range(46):
-    x=-26+i*1.12+random.uniform(-.5,.5); g=-6<x<-1.0; row=i%2
-    h=(1.7 if g else random.uniform(3.0,3.7))+(.9 if x>2.5 else 0)+(.3 if x<-8 else 0)
-    put('searsia_burchellii',x,68.4+row*1.5+random.uniform(-.3,.6),-3.2,random.uniform(0,6),h=h,only='_large' if not g and i%3 else '_medium')
-    if not g: put('searsia_lucida',x+.5,68.2+random.uniform(0,2),-3.2,random.uniform(0,6),h=h*.85,only='lucida_'+'abc'[i%3])
+box(-9,9,55.4,56.6,-.3,0,deck,.01); box(-9,9,56.6,65.3,-.5,-.05,water('pool2',(.014,.065,.12),.16,1.5),0); box(-9.3,-6.6,56.6,65.2,-.3,.06,deck); box(-9,9,65.3,65.5,-.6,-.058,mat('edge',(.25,.3,.32),.3),0)
+box(-4000,4000,75,9000,-30.2,-30,seaM,0); box(-60,60,65.6,82,-6,-3.2,mat('soil',(.06,.05,.03),1),0)
+def ridge(x):
+    g=0 if x<-6.2 or x>-.8 else math.sin((x+6.2)/5.4*P)
+    return .62+.55*math.sin(x*.9+.6)*math.sin(x*.37+1)+.30*math.sin(x*2.3)+(.75 if x>2.5 else .75*max(0,(x+.8)/3.3) if x>-.8 else .35)-1.75*g
+n=150; v=[]; f=[]
+for i in range(n+1):
+    x=-30+60*i/n; h=ridge(x)
+    for y,z in ((66.2,-3.4),(66.6,h*.35-1.1),(67.4,h-1.1),(69.5,h-1.0),(72,-3.4)): v.append((x,y,z))
+for i in range(n):
+    for k in range(4): a=i*5+k; f.append((a,a+5,a+6,a+1))
+mesh('bank',v,f,mat('bank',(.022,.026,.012),1),True)
+for i in range(1700):
+    x=random.uniform(-25,25); q=random.random(); y=66.3+3.6*q; h=ridge(x); z=(h*.35-.9)+(h*.65+.1)*min(1,q*3.2)-.45; k=random.uniform(.62,1.05)
+    put('searsia_lucida',x,y,z,random.uniform(0,6),h=k,only='lucida_'+'abcd'[i%4])
 frond=mat('frond',(.05,.075,.03),.6)
-def palm(x,y,z,n=13,L=2.6):
-    lathe([(.16,0),(.13,z),(0,z)],mat('trunk',(.16,.11,.07),.9),(x,y,-3),12).scale=(1,1,(z+3)/z)
+def palm(x,y,z,n=15,L=2.6):
+    lathe([(.16,0),(.12,z),(0,z)],mat('trunk',(.16,.11,.07),.9),(x,y,-3),12).scale=(1,1,(z+3)/z); K=70
     for i in range(n):
-        a=i*2.4; e0=.9-.9*(i/n); v=[]; f=[]
-        P0=[(L*t*math.cos(a)*(1-.1*t),L*t*math.sin(a)*(1-.1*t),z+L*(e0*t-1.0*t*t)) for t in [k/26 for k in range(27)]]
-        sd=(-math.sin(a),math.cos(a))
-        for k in range(2,26):
-            p=P0[k]; q=P0[k+1]; l=.62*math.sin(P*min(1,k/26*1.02))**.6
+        a=i*2.4; e0=.95-1.1*(i/n); v=[]; f=[]; pt=lambda t:Vector((L*t*math.cos(a)*(1-.12*t),L*t*math.sin(a)*(1-.12*t),z+L*(e0*t-.95*t*t))); sd=Vector((-math.sin(a),math.cos(a),0))
+        for k in range(K):
+            p,q=pt(k/K),pt((k+1)/K); w=.022*(1-k/K)+.004; b=len(v); v+=[p-sd*w,p+sd*w,q+sd*w,q-sd*w]; f.append((b,b+1,b+2,b+3))
+            if k<9: continue
+            t=k/K; l=L*.30*math.sin(P*min(1,.12+t*.86))**.7; d=(q-p).normalized()
             for u in (-1,1):
-                b=len(v); w=.03; v+=[p,(p[0]+(q[0]-p[0])*.5,p[1]+(q[1]-p[1])*.5,p[2]+(q[2]-p[2])*.5),(p[0]+u*sd[0]*l+math.cos(a)*l*.5,p[1]+u*sd[1]*l+math.sin(a)*l*.5,p[2]-l*.42)]; f.append((b,b+1,b+2))
+                b=len(v); m=p+sd*u*l*.55+d*l*.38+Vector((0,0,-l*.10)); e=p+sd*u*l*.92+d*l*.72+Vector((0,0,-l*random.uniform(.38,.6))); w2=d*.017; v+=[p-w2,p+w2,m+w2,m-w2,e]; f+=[(b,b+1,b+2,b+3),(b+3,b+2,b+4)]
         mesh('fr',v,f,frond).location=(x,y,0)
-area(0,58,3.5,24,2,900,(1,.62,.32),(1.45,0,0)); up(box(8.0,8.2,1.4,5.2,0,3.1,black)); palm(8.0,62.2,4.7,15,3.7); palm(-13,64,5.2)
+area(0,60,3.2,26,1.5,1500,(1,.60,.30),(1.35,0,0)); up(box(8.0,8.2,1.4,5.2,0,3.1,black)); palm(7.9,62.2,4.9,17,3.9); palm(-13,64,5.2)
 # trees by the lounge and side windows
 for x,y,h in ((9.2,2,4.2),(11,4,5),(8.8,6,4),(13,1.5,4.6),(15,5,5)): put('searsia_lucida',x,y,0,x,h=h,only='lucida_'+'abc'[int(x)%3])
 for i in range(11): put('searsia_burchellii' if i%2 else 'searsia_lucida',-9.8-random.uniform(0,2),5+i*2.4,-.2,i*2.1,h=random.uniform(2.6,4.2),only='_medium' if i%2 else 'lucida_a')
@@ -277,7 +285,7 @@ def at(t,c):
         if j<=0 or j>=n-1: return 0 if j<=0 else 0
         a=(ks[j][1]-ks[j-1][1])/(ks[j][0]-ks[j-1][0]); b=(ks[j+1][1]-ks[j][1])/(ks[j+1][0]-ks[j][0]); return 0 if a*b<=0 else 2*a*b/(a+b)
     h=x1-x0; u=(t-x0)/h; return (1+2*u)*(1-u)**2*y0+u*(1-u)**2*h*m(i)+u*u*(3-2*u)*y1+u*u*(u-1)*h*m(i+1)
-cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); col.objects.link(cam); sc.camera=cam; cd.sensor_width=36; cd.lens=660/960*36; cd.clip_end=3000; cd.clip_start=.02; cam.rotation_euler=(P/2,0,0)
+cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); col.objects.link(cam); sc.camera=cam; cd.sensor_width=36; cd.lens=660/960*36; cd.clip_end=12000; cd.clip_start=.02; cam.rotation_euler=(P/2,0,0)
 def expo(t):
     K=[(22,1.0),(30,1.0),(36,1.1),(44,1.2),(84,1.2),(90,1.0),(95,.85)]; import numpy as np; return float(np.interp(t,[k[0] for k in K],[k[1] for k in K]))
 def pose(t): cam.location=(at(t,2),at(t,1),at(t,4)); cd.shift_y=at(t,3); cd.shift_x=at(t,5); sc.view_settings.exposure=expo(t)

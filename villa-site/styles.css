@@ -28,7 +28,7 @@ h1,h2,h3{font-weight:300;line-height:1.16;letter-spacing:-.012em;text-wrap:balan
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,17,12,.34),rgba(24,17,12,.1) 36%,transparent 52%);pointer-events:none}
 .hero{position:absolute;z-index:1;left:max(18px,2.05vw);top:19.5svh;max-width:92vw}
 .tag{display:inline-block;background:#fff;color:#5a5650;border-radius:7px;padding:5px 12px;font-size:clamp(12px,1.25vw,16px)}
-h1{font-size:clamp(33px,calc(var(--u)*4.75),84px);line-height:1.23;margin:.36em 0 .4em;font-weight:350;letter-spacing:-.005em}
+h1{font-size:clamp(33px,calc(var(--u)*5.2),92px);line-height:1.23;margin:.36em 0 .4em;font-weight:350;letter-spacing:-.005em}
 .sub{font-size:clamp(14px,calc(var(--u)*1.42),21px);line-height:1.5;max-width:29em;font-weight:350}
 .acts{display:flex;gap:12px;margin-top:20px}
 .room{position:absolute;z-index:1;right:var(--pad);bottom:22px;font-size:14px;font-weight:400;overflow:hidden}.room span{display:block}

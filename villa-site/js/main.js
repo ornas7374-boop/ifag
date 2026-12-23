@@ -8,10 +8,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, still = new
 /* ---------- the walk: rendered frames on a canvas, driven by scroll ---------- */
 const cv = $('#house'), cx = cv.getContext('2d', { alpha: false }), N = FRAMES.length, T0 = FRAMES[0], T1 = FRAMES[N - 1];
 const pic = new Array(N), ok = new Uint8Array(N);
-let at = 0, drawn = -1;
-const load = i => new Promise(done => { if (pic[i]) return done(); const im = pic[i] = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { ok[i] = 1; if (Math.abs(i - at) < 9) drawn = -1; done(); }); im.onerror = () => { pic[i] = undefined; done(); }; im.src = `walk/${String(i).padStart(3, '0')}.webp`; });
+let at = 0, drawn = -1, shown = 0;
+const load = i => new Promise(done => { if (pic[i]) return done(); const im = pic[i] = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { ok[i] = 1; if (Math.abs(i - shown) < 9) drawn = -1; done(); }); im.onerror = () => { pic[i] = undefined; done(); }; im.src = `walk/${String(i).padStart(3, '0')}.webp`; });
 // Coarse first, so a fast scroll always has something close to show.
-const order = [0, N - 1]; for (const step of [8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
+const order = [0, N - 1]; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
 async function loadAll() { await load(0); let k = 1; await Promise.all(Array.from({ length: 6 }, async () => { while (k < order.length) await load(order[k++]); })); }
 const near = (i, dir) => { for (let k = 0; k < N; k++) { const j = i + k * dir; if (j < 0 || j >= N) break; if (ok[j]) return j; } return -1; };
 function size() { const d = Math.min(devicePixelRatio || 1, 1.75), w = cv.clientWidth, h = cv.clientHeight; cv.width = Math.round(w * d); cv.height = Math.round(h * d); drawn = -1; }
@@ -19,14 +19,16 @@ function paint(im, zoom, a) {
   const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * zoom, w = im.naturalWidth * s, h = im.naturalHeight * s;
   cx.globalAlpha = a; cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
 }
+// While moving, neighbouring frames are mixed (reads as motion blur). At rest the view settles on one sharp frame.
+let prev = 0, quiet = 0;
 function draw() {
-  if (Math.abs(at - drawn) < .002) return; drawn = at;
-  const a = near(Math.floor(at), -1), b = near(Math.min(N - 1, Math.floor(at) + 1), 1); if (a < 0 && b < 0) return;
+  const speed = Math.abs(at - prev); prev = at; quiet = speed < .03 ? quiet + 1 : 0;
+  const goal = quiet > 2 || still ? Math.round(at) : at; shown += (goal - shown) * (quiet > 2 ? .22 : 1); if (Math.abs(goal - shown) < .01) shown = goal;
+  if (Math.abs(shown - drawn) < .002) return; drawn = shown;
+  const a = near(Math.floor(shown), -1), b = near(Math.min(N - 1, Math.floor(shown) + 1), 1); if (a < 0 && b < 0) return;
   cx.imageSmoothingQuality = 'high';
   if (a < 0 || b < 0 || a === b) return paint(pic[a < 0 ? b : a], 1, 1);
-  // Between two frames: push the near one in and fade to the next, which reads as motion blur.
-  const f = Math.min(1, Math.max(0, (at - a) / (b - a)));
-  paint(pic[a], 1 + .02 * f, 1); if (f > .004) paint(pic[b], 1, f * f * (3 - 2 * f)); cx.globalAlpha = 1;
+  const f = Math.min(1, Math.max(0, (shown - a) / (b - a))); paint(pic[a], 1, 1); if (f > .004) paint(pic[b], 1, f * f * (3 - 2 * f)); cx.globalAlpha = 1;
 }
 const frameAt = t => { let lo = 0, hi = N - 1; if (t <= T0) return 0; if (t >= T1) return N - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; FRAMES[m] <= t ? lo = m : hi = m; } return lo + (t - FRAMES[lo]) / (FRAMES[hi] - FRAMES[lo]); };
 const label = $('.room span'); let room = 'Front pool';
