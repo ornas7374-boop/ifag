@@ -8,7 +8,7 @@ export async function makePair(canvas, load) {
   const R = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   R.outputColorSpace = THREE.LinearSRGBColorSpace; R.setClearColor(0, 0);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, .1, 40); cam.position.z = 10;
-  const V = new Float32Array(await (await fetch('data/sock.bin')).arrayBuffer());
+  const V = new Float32Array(Uint8Array.from(atob((await (await fetch('data/sock.txt')).text()).trim()), c => c.charCodeAt(0)).buffer);
   // seam column duplicated so the knit map wraps
   const W = M + 1, pos = new Float32Array(N * W * 3), uv = new Float32Array(N * W * 2), idx = [];
   for (let i = 0; i < N; i++) for (let j = 0; j < W; j++) {
