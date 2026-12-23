@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFLAK — real-time 3D studio</title>
+<meta name="description" content="AFLAK builds websites that behave like places: real-time 3D, scroll films and virtual rooms.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="track" aria-hidden="true"></div>
+<div class="load" id="load"><svg data-mark></svg><i><b></b></i></div>
+
+<header class="top">
+  <a class="logo" href="#top" data-go="0" aria-label="AFLAK, back to top"><svg data-word></svg></a>
+  <nav aria-label="Sections"><a href="#works" data-go="26">Works</a><a href="#vision" data-go="75">Vision</a><a href="#service" data-go="94">Service</a><a href="#studyverse" data-go="118.6">StudyVerse</a></nav>
+  <button class="pill" type="button" data-open="contact">Contact / Start</button>
+</header>
+
+<aside class="ruler" aria-hidden="true"><span></span></aside>
+
+<main>
+  <h1 class="sr">AFLAK, a real-time 3D studio</h1>
+
+  <div class="gizmo" id="gizmo">
+    <span class="lab">Glass orientation</span><output id="quat">.00 .00 .00 1.0</output>
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+    <button type="button" id="resetQ">Reset orientation</button>
+  </div>
+
+  <section class="hero" id="hero" aria-label="Introduction">
+    <form class="mat" aria-label="Glass material"><b>Glass material</b>
+      <label>roughness<input type="range" id="mRough" min="0" max="1" step=".01" value=".1"><output>0.10</output></label>
+      <label>noiseScale<input type="range" id="mNoise" min="0" max="3" step=".05" value="1"><output>1.00</output></label>
+      <label>color<input type="color" id="mTint" value="#ffffff"><output>#ffffff</output></label>
+    </form>
+    <div class="news"><b>News</b><ul></ul></div>
+  </section>
+
+  <section class="work" id="workBox" aria-label="Works">
+    <p class="mono" id="wDate"></p><h2 id="wTitle"></h2><p class="sub" id="wSub"></p><ul class="tags" id="wTags"></ul>
+    <button class="hit" id="wHit" type="button" aria-label="Open this work"></button>
+    <button class="more" type="button" data-open="index">More works ↗</button>
+  </section>
+
+  <section class="vision" id="visionBox" aria-label="Vision">
+    <svg class="tri" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M49.7 10 65.5 46.5 34 46.5Z"/><path d="M50.8 27 57.5 39.5 43.6 41Z"/></svg>
+    <p class="type a" data-a="62.4" data-b="66.6">Websites that behave|like places, not pages,|built in real time</p>
+    <h2 class="outline">VISION</h2>
+    <p class="type b" data-a="71" data-b="76">Move through them,|and they move back</p>
+  </section>
+
+  <section class="hall" id="hallBox" aria-label="Service">
+    <span class="tag" id="hTag"></span><h2 id="hTitle"></h2><p id="hText"></p><small id="hSmall"></small>
+  </section>
+
+  <section class="sv" id="svBox" aria-label="StudyVerse">
+    <span class="frame"></span>
+    <h2>studyverse<svg class="star" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-50 4-4 50 0 4 4 0 50-4 4-50 0-4-4Z"/><path d="M0-24 3-3 24 0 3 3 0 24-3 3-24 0-3-3Z" transform="rotate(45)"/></svg>
+      <button type="button" data-work="studyverse" aria-label="More about StudyVerse"><i>(</i>↗<i>)</i></button></h2>
+    <p>A study room you can stand in. Open your own PDF as a book on the desk, solve it in the notebook with a pen, and keep time with the clock beside you. Then swap the wall for an ocean, a forest or an orbit.</p>
+    <small>Runs on the desktop and on Meta Quest. Hand tracking needs a headset; everything else works with a mouse, a trackpad or a pen.</small>
+  </section>
+
+  <footer class="end" id="endBox">
+    <div class="glow"></div><svg class="lines" aria-hidden="true"></svg><svg class="big" role="img" aria-label="AFLAK"></svg>
+    <div class="cols"><ul><li><a href="#top" data-go="0">Top</a></li><li><a href="#works" data-go="26">Works</a></li><li><a href="#vision" data-go="75">Vision</a></li></ul><ul><li><a href="#service" data-go="94">Service</a></li><li><a href="#studyverse" data-go="118.6">StudyVerse</a></li><li><button type="button" data-open="index">All works</button></li></ul></div>
+    <div class="acts"><button class="pill" type="button" data-open="contact">Start a project ↗</button><p>AFLAK is a placeholder studio name. © 2026</p></div>
+  </footer>
+</main>
+
+<dialog id="detail"><button class="x" type="button" aria-label="Close">×</button><img alt=""><div><p class="mono"></p><h2></h2><p class="t"></p><ul class="tags"></ul><div class="row"><button type="button" data-step="-1">← Previous</button><button type="button" data-step="1">Next →</button></div></div></dialog>
+<dialog id="index"><button class="x" type="button" aria-label="Close">×</button><h2>All works</h2><ul class="list"></ul></dialog>
+<dialog id="contact"><button class="x" type="button" aria-label="Close">×</button><h2>Start a project</h2>
+  <form novalidate><label>Your name<input name="name" autocomplete="name" required></label><label>Phone or email<input name="reach" autocomplete="email" required></label>
+  <fieldset><legend>What do you need?</legend><label><input type="radio" name="kind" value="3D website" checked>3D website</label><label><input type="radio" name="kind" value="Product launch">Product launch</label><label><input type="radio" name="kind" value="VR room">VR room</label></fieldset>
+  <label>About the project<textarea name="about" rows="3"></textarea></label><p class="msg" role="status"></p><button class="pill solid" type="submit">Copy the brief</button></form></dialog>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
