@@ -9,7 +9,7 @@ def grade(im,t):
     a=a*e; a=a*np.array([1.02,1-.055*w-.01,1-.16*w-.05*(t<40)],np.float32)
     c=a-.5*0; a=a+ (.30-.06*w)*(a-.42)*a*(1-a)*2.2      # contrast in the mids
     # cooler top of the sky and near water at the horizon, as in the clip
-    k=np.interp(t,[84,91],[0,1]); H=a.shape[0]; yy=(np.arange(H,dtype=np.float32)/H)[:,None,None]; cool=np.clip(1-yy/.34,0,1)+np.clip((yy-.70)/.26,0,1); qq=np.clip((src[...,2:3]-.50*src[...,0:1])/.2,0,1); a=a*(1+(np.array([.74,.91,1.07],np.float32)-1)*cool*qq*k)
+    k=np.interp(t,[84,91],[0,1]); H=a.shape[0]; yy=(np.arange(H,dtype=np.float32)/H)[:,None,None]; cool=np.clip(1-yy/.34,0,1)+np.clip((yy-.70)/.26,0,1); qq=np.clip((src[...,2:3]-.50*src[...,0:1])/.2,0,1); a=a*(1+(np.array([.74,.91,1.07],np.float32)-1)*cool*qq*k); mid=np.exp(-((yy-.36)/.16)**2); a=a*(1+(np.array([1.02,.985,.92],np.float32)-1)*mid*qq*k)
     m=(a@np.array([.3,.59,.11],np.float32))[...,None]; a=m+(a-m)*(1.38-.40*w)
     # view through the glass: blown out from inside, back to a normal sunset on the terrace
     o=np.interp(t,[47,60,86,90,94],[0,.7,.85,.4,0]); q=np.clip((src[...,2:3]-.70*src[...,0:1])/.16,0,1)*np.clip((src.mean(-1,keepdims=True)-.26)/.22,0,1); a=a+(np.array([.985,.98,.97],np.float32)*np.clip(a*1.15+.30,0,1)-a)*q*o

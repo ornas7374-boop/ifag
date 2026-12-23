@@ -19,6 +19,7 @@ python3 -m http.server 8080
 | `walk/` | Rendered frames, evenly spaced along the walk |
 | `tools/house.py` | The house, its lights and the camera path (`KEY`) |
 | `tools/seq.py`, `tools/stills.py`, `tools/day.py` | Render the walk, the listing photos and the garden villa |
+| `tools/build_artifact.py` | Same site with the frames packed into 12 files, for hosts with a file limit |
 | `tools/grade.py`, `tools/pack.py` | Warm colour grade and webp export |
 
 ## Notes

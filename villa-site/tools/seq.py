@@ -2,7 +2,7 @@ import sys,time,os; __file__=__import__('os').path.join(__import__('os').path.di
 exec(open(__file__).read().split("if __name__=='__main__'")[0])
 import json
 # frames evenly spaced along the walk, with a slow start outside
-N=156; T=[22+73*i/4000 for i in range(4001)]; d=[0]
+N=311; T=[22+73*i/4000 for i in range(4001)]; d=[0]
 for a,b in zip(T,T[1:]): d.append(d[-1]+abs(at(b,1)-at(a,1))+ (b-a)*.10)
 fr=[]; k=0
 for i in range(N):

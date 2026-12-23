@@ -9,7 +9,14 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, still = new
 const cv = $('#house'), cx = cv.getContext('2d', { alpha: false }), N = FRAMES.length, T0 = FRAMES[0], T1 = FRAMES[N - 1];
 const pic = new Array(N), ok = new Uint8Array(N);
 let at = 0, drawn = -1, shown = 0;
-const load = i => new Promise(done => { if (pic[i]) return done(); const im = pic[i] = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { ok[i] = 1; if (Math.abs(i - shown) < 9) drawn = -1; done(); }); im.onerror = () => { pic[i] = undefined; done(); }; im.src = `walk/${String(i).padStart(3, '0')}.webp`; });
+// Frames are separate files, or a few JSON packs when the page says so (see tools/build_artifact.py).
+const packs = +($('meta[name=walk-packs]')?.content || 0), got = [];
+async function source(i) {
+  if (!packs || !i) return `walk/${String(i).padStart(3, '0')}.webp`;
+  const k = Math.floor(order.indexOf(i) / Math.ceil(N / packs)); got[k] ??= fetch(`walk/pack-${String(k).padStart(2, '0')}.json`).then(r => r.json());
+  return `data:image/webp;base64,${(await got[k])[i]}`;
+}
+const load = i => new Promise(done => { if (pic[i]) return done(); const im = pic[i] = new Image(); im.decoding = 'async'; im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => { ok[i] = 1; if (Math.abs(i - shown) < 9) drawn = -1; done(); }); im.onerror = () => { pic[i] = undefined; done(); }; source(i).then(u => { im.src = u; }, im.onerror); });
 // Coarse first, so a fast scroll always has something close to show.
 const order = [0, N - 1]; for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < N; i += step) if (!order.includes(i)) order.push(i);
 async function loadAll() { await load(0); let k = 1; await Promise.all(Array.from({ length: 6 }, async () => { while (k < order.length) await load(order[k++]); })); }
