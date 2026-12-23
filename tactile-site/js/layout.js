@@ -1,17 +1,20 @@
-/* Where things live. v runs along the strip in tenths of the screen height, from the hero's right edge. y is up, z towards the viewer. */
+/* Where things live. v runs along the strip in tenths of the screen height, from the hero's right edge. y is up, z towards the viewer.
+   at is where the camera stands when the card has that y: cards enter low and leave high. */
 export const LENGTH = 170;
 export const CARDS = [
-  { k: 'key', v: 11.6, y: .75, z: 1, h: 6.4 }, { k: 'sphere', v: 19.6, y: 2.35, z: -3, h: 2.1 }, { k: 'chain', v: 18, y: -2.5, z: -1, h: 2.9 },
-  { k: 'row', v: 42.6, y: 2.1, z: -.5, h: 3.8 }, { k: 'star', v: 48.4, y: 1.2, z: -3, h: 2.6 }, { k: 'pile', v: 50.0, y: -.9, z: .6, h: 6 },
-  { k: 'hang', v: 55.0, y: -.7, z: -1, h: 4.3 }, { k: 'key', v: 60.5, y: -.5, z: -2, h: 3.8 }, { k: 'chain', v: 65, y: -1.8, z: -1, h: 3.8 },
-  { k: 'sphere', v: 79.4, y: 2.6, z: -4, h: 1.7 }, { k: 'star', v: 76, y: -.55, z: 1, h: 5.9, cap: ['01', 'Brand launch', 'Meteor, campaign site'] }, { k: 'row', v: 84, y: -2.5, z: -2, h: 3.2 },
-  { k: 'hang', v: 92, y: 1, z: .4, h: 7.4, cap: ['02', 'Opening scene', 'Pendulum, product intro'] }, { k: 'pile', v: 98.5, y: 2.1, z: -3, h: 2.5 }, { k: 'key', v: 100, y: -2.2, z: -2, h: 3.9 },
-  { k: 'chain', v: 111, y: -.8, z: .6, h: 6, cap: ['03', 'Product reveal', 'Link, scroll film'] }, { k: 'star', v: 116.5, y: 3.1, z: -3, h: 3.3 }, { k: 'sphere', v: 119, y: -3, z: -2, h: 2.3 },
-  { k: 'row', v: 123, y: 2.0, z: 1, h: 4.9, cap: ['04', 'Type system', 'Three keys, brand kit'] }, { k: 'key', v: 129.5, y: -2, z: -2, h: 3.2 }, { k: 'pile', v: 135, y: 1.6, z: -3, h: 3.3 },
-  { k: 'sphere', v: 137, y: -1, z: .4, h: 3.8, cap: ['05', 'Configurator', 'Orb, 3D tool'] }, { k: 'pile', v: 144, y: 3.3, z: -2, h: 4.3 }, { k: 'hang', v: 147.5, y: -1.9, z: -2, h: 3.7 }, { k: 'chain', v: 152.5, y: 1.1, z: -2, h: 2.8 }, { k: 'key', v: 153, y: -3.1, z: -3, h: 3 },
-  { k: 'row', v: 158.500, y: 1.7, z: -3, h: 3.1 }, { k: 'chain', v: 163, y: 2.9, z: -3, h: 2.1 }, { k: 'pile', v: 160, y: -2.6, z: 0, h: 4.6 }, { k: 'hang', v: 168, y: -3.1, z: -2, h: 3 }];
+  { k: 'key', at: 16.4, v: 11.6, y: .75, z: 1, h: 6.4 }, { k: 'sphere', at: 18.6, v: 19.6, y: 2.35, z: -3, h: 2.1 }, { k: 'chain', at: 18.6, v: 18, y: -2.5, z: -1, h: 2.9 },
+  { k: 'row', at: 41.7, v: 42.6, y: 2.1, z: -.5, h: 3.8 }, { k: 'star', at: 50.7, v: 52.4, y: 2.3, z: -6, h: 3.3 }, { k: 'pile', at: 45, v: 50.0, y: -.9, z: .6, h: 6 },
+  { k: 'hang', at: 53.7, v: 55.0, y: -.7, z: -1, h: 4.3 }, { k: 'key', at: 53.7, v: 60.5, y: -.5, z: -2, h: 3.8 }, { k: 'chain', at: 72.3, v: 65, y: -1.8, z: -1, h: 3.8 },
+  { k: 'sphere', at: 73.4, v: 79.4, y: 2.6, z: -4, h: 1.7 }, { k: 'star', at: 73.4, v: 76, y: -.55, z: 1, h: 5.9, cap: ['01', 'Brand launch', 'Meteor, campaign site'] }, { k: 'row', at: 89.7, v: 84, y: -2.5, z: -2, h: 3.2 },
+  { k: 'hang', at: 97.8, v: 92, y: 1, z: .4, h: 7.4, cap: ['02', 'Opening scene', 'Pendulum, product intro'] }, { k: 'pile', at: 97.8, v: 98.5, y: 2.1, z: -3, h: 2.5 }, { k: 'key', at: 97.8, v: 100, y: -2.2, z: -2, h: 3.9 },
+  { k: 'chain', at: 111.4, v: 111, y: -.8, z: .6, h: 6, cap: ['03', 'Product reveal', 'Link, scroll film'] }, { k: 'star', at: 111.4, v: 116.5, y: 3.1, z: -3, h: 3.3 }, { k: 'sphere', at: 119, v: 119, y: -3, z: -2, h: 2.3 },
+  { k: 'row', at: 126, v: 123, y: 2.0, z: 1, h: 4.9, cap: ['04', 'Type system', 'Three keys, brand kit'] }, { k: 'key', at: 126, v: 129.5, y: -2, z: -2, h: 3.2 }, { k: 'pile', at: 130, v: 135, y: 1.6, z: -3, h: 3.3 },
+  { k: 'sphere', at: 130, v: 137, y: -1, z: .4, h: 3.8, cap: ['05', 'Configurator', 'Orb, 3D tool'] }, { k: 'pile', at: 150.5, v: 144, y: 3.3, z: -2, h: 4.3 }, { k: 'hang', at: 150.5, v: 147.5, y: -1.9, z: -2, h: 3.7 }, { k: 'chain', at: 150.5, v: 152.5, y: 1.1, z: -2, h: 2.8 }, { k: 'key', at: 150.5, v: 153, y: -3.1, z: -3, h: 3 },
+  { k: 'row', at: 156.7, v: 158.500, y: 1.7, z: -3, h: 3.1 }, { k: 'chain', at: 162.3, v: 163, y: 2.9, z: -3, h: 2.1 }, { k: 'pile', at: 162.3, v: 160, y: -2.6, z: 0, h: 4.6 }, { k: 'hang', at: 165.7, v: 168, y: -3.1, z: -2, h: 3 }];
 export const HERO_CHAIN = [[-9.9, -5.9, 1], [-7.0, -3.1, 2], [-4.15, -.42, 2.5], [-1.55, -1.45, 4.1], [.67, -2.0, 4.1], [3.2, -2.5, 2], [3.3, -1.5, -1], [-.6, 1.9, -4.1], [-3.8, 3.75, -2], [-4.5, 3.85, .6], [-3.7, 2.35, 2.4], [-1.1, 1.0, 4.4], [.65, -.06, 4.3], [2.6, -.95, 3.1], [5.4, -1.55, 1.6], [8.3, -2.1, 1]];
-export const STRIP_CHAIN = [[4, -1.5, 1], [9, .3, 1], [15, .3, 1], [24, -.9, 1], [32, .9, 3], [42, .1, 3.500], [52, -2.0, 4], [58, -3.0, 4], [64, -.9, 1], [68, 1.5, .5], [73, .7, -.4], [78, -1.0, -.4], [84, .2, 0], [90, 2.2, -.8], [95, 2.9, 1], [102, 2.2, 3], [109, 4.0, 4], [116, 1.3, 2], [123, -.8, -.6], [131, -2.5, 0], [138, -2.6, 1], [146, -.9, 1], [152, 1.5, 1], [156, 2.9, 1.5], [163, 1.0, 1], [169, 1.5, 1.5], [173, 4.2, 1], [178, 7.5, 0], [184, 9, -1]];
+/* Chain path as it sits when that point is at mid screen. The camera itself travels down as it goes right, by TILT. */
+export const TILT = .17;
+export const STRIP_CHAIN = [[8, -.7, 1], [14, -.42, 1], [20, -.3, 1], [26, -.08, 1.5], [32, -.05, 3], [38, -.1, 3.3], [44, -.35, 3.6], [49, -1.5, 3.9], [54, -2.9, 4], [58.5, -1.7, 3.6], [63, -.15, 1.4], [68, .3, .5], [74, -.25, -.4], [78, -.85, -.2], [81.5, -1.3, 0], [85.5, .2, -.2], [90, 2.4, -.8], [94.5, 3.05, -.3], [99, 2.95, 1.8], [105, 2.8, 3.5], [111, 3.0, 3.6], [116, 2.3, 2], [120, .5, .2], [124, -1.3, -.6], [129, -2.1, 0], [134, -2.35, .3], [140, -2.2, .7], [146, -1.0, 1], [152, .9, 1.2], [156.5, 2.1, 1.5], [161, 1.2, 1.4], [165.5, .8, 1.4], [170, 2.3, 1.2], [175, 5.0, 1], [182, 8, 0]];
 /* Background, text and chain colours along the strip. glow is bloom, lit is reflection strength, cool is the cyan grade. */
 export const THEME = [
   { v: 10, t0: '#d3d8d8', t1: '#dfe2e2', t2: '#e9ebea', ink: '#0b0b0d', link: '#191a1d', glow: 0, lit: 1.1, cool: 0 },
