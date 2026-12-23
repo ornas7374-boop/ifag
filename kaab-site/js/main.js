@@ -89,7 +89,7 @@ function render(now, dt) {
   // tech, one long sideways move
   const y3 = key(S3_Y, t), s3 = $('#s3'), on3 = t > 30.9 && t < 107; s3.style.visibility = on3 ? 'inherit' : 'hidden';
   if (on3) {
-    s3.style.transform = `translate3d(0,${y3 * 100}%,0)`; const pan = key(PAN, t), pk = mob ? 1.5 : 1, st_ = $('#step'), f = Math.round(ss(33.5, 41, t) * (SN - 1)), kv = (v / 14).toFixed(2);
+    s3.style.clipPath = y3 > 0 ? `inset(${y3 * 100}% 0 0 0)` : 'none'; const pan = key(PAN, t), pk = mob ? 1.5 : 1, st_ = $('#step'), f = Math.round(ss(33.5, 41, t) * (SN - 1)), kv = (v / 14).toFixed(2);
     st_.style.visibility = pan > -1.1 ? 'inherit' : 'hidden'; st_.style.transform = `translate3d(${pan * W * pk}px,0,0)`; if ((f !== sf || dirty)) { sf = f; cover(ctx.step, img['s' + f], mob ? .27 : .5); }
     const l1 = $('#line1'), x1 = mob ? .06 + Math.min(0, pan + .06) * 1.6 + (1 - ss(36, 42, t)) * .5 : .665 + pan + (1 - ss(36, 41, t)) * .14; l1.style.visibility = t > 35 && x1 > -1.1 ? 'inherit' : 'hidden'; l1.style.transform = `translate3d(${x1 * W}px,0,0)`; sweep(L1, ss(34.5, 50, t), kv); l1.querySelector('p').style.opacity = ss(38, 40, t);
     cards.forEach((c, i) => { const cs = c.el.offsetWidth, x = (mob ? .5 : .435) * W + (c.tc - t) * W * (mob ? .07 : .0415) - Math.max(0, t - 91) * W * .055, up = 1 - (1 - clamp((t - c.tc + 10) / 8.8)) ** 2, y = lerp(H + 10, (H - cs) * .5 + (mob ? -20 : -H * .02), up), vis = x > -cs && x < W + cs && up > 0; c.el.style.visibility = vis ? 'inherit' : 'hidden'; if (!vis) return;
@@ -105,7 +105,7 @@ function render(now, dt) {
     const pn = $('#initials'), po = ss(125.5, 128, t); pn.style.opacity = po; pn.style.visibility = po > .02 ? 'inherit' : 'hidden';
     let nt = t; if (sewAt) { const e = (now - sewAt) / 2600; if (e >= 1) sewAt = 0; else nt = Math.min(t, lerp(117, 133, e)); }
     const q = ss(118, 129.5, nt); let len = 0; for (const o of nameL) { const kk = o.keep ? 1 : 1 - ss(o.at * .8, o.at * .8 + .2, q); const w = o.w * kk; o.e.style.width = w + 'px'; o.e.style.opacity = kk; len += w; }
-    const p = place(), fs0 = H * .92 / nameW, fs1 = p.s, fs = lerp(fs0, fs1, ss(119, 130.5, nt)), cx = lerp(mob ? .86 * W : .962 * W, p.x, ss(117.5, 128.5, nt)), cy = lerp(H * .5, p.y, ss(119, 131, nt)); nameEl.style.transform = `translate3d(${cx}px,${cy}px,0) rotate(90deg) scale(${fs}) translate(${-len / 2}px,-58px)`; nameEl.style.opacity = ss(107, 109, t); nameEl.classList.toggle('sewn', nt > 131);
+    const p = place(), fs0 = H * .92 / nameW, fs1 = p.s, fs = lerp(fs0, fs1, ss(120, 131.5, nt)), cx = lerp(mob ? .86 * W : .962 * W, p.x, ss(118, 130.5, nt)), cy = lerp(H * .5, p.y, ss(119, 131, nt)); nameEl.style.transform = `translate3d(${cx}px,${cy}px,0) rotate(90deg) scale(${fs}) translate(${-len / 2}px,-58px)`; nameEl.style.opacity = ss(107, 109, t); nameEl.classList.toggle('sewn', nt > 131);
   }
   // players
   const s5 = $('#s5'); s5.style.visibility = t > 131 ? 'inherit' : 'hidden';

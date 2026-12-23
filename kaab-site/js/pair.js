@@ -78,7 +78,7 @@ export async function makePair(canvas, load) {
       if (dead) return; spin += vel; vel *= Math.pow(.92, dt * 60); if (!turn) tilt *= Math.pow(.96, dt * 60);
       const inS2 = t < 38.5, on = inS2 || turn; canvas.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
       let X, Y, S, k = 0, rot, ty = 0;
-      if (turn) { X = (turn.left + turn.width / 2) / w; Y = (turn.top + turn.height / 2) / h; S = Math.min(turn.height / h * .88, turn.width / h * 1.05); rot = -.5 + (still ? 0 : time * .35); }
+      if (turn) { X = (turn.left + turn.width / 2) / w; Y = (turn.top + turn.height / 2) / h; S = Math.min(turn.height / h * .8, turn.width / h * .68); rot = -.5 + (still ? 0 : time * .35); }
       else {
         X = key(SOCK.x, t); Y = key(SOCK.y, t); S = key(SOCK.s, t); k = key(SOCK.scatter, t);
         if (mob) { const f = ss(10, 18, t); X = lerp(w ? 1 - (16 + 42) / w : .8, .5, f); Y = lerp(.46 + 56 / h, Y, f); S *= lerp(.8, .8, f); }
