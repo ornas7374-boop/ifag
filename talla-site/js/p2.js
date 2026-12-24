@@ -60,7 +60,7 @@ export default function create(root, shell) {
   // the white car passes behind the palms
   function car() {
     const R = J.road, x = S.car * (R.length - 1), i = Math.min(R.length - 2, Math.floor(x)), f = x - i, a = R[i], b = R[i + 1], u = lerp(a[0], b[0], f), v = lerp(a[1], b[1], f), k = lerp(a[2], b[2], f);
-    st.put(P.car, 1, u - 51.7 * k, v - 25 * k, 135 * k, 56.7 * k); if (P.palms) st.put(P.palms);
+    const [cx, cy, cw, ch] = J.car; st.put(P.car, 1, u + cx * k, v + cy * k, cw * k, ch * k); if (P.palms) st.put(P.palms);
   }
 
   /* ---------- overlays ---------- */

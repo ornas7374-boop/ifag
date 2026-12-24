@@ -25,7 +25,7 @@ export default async function tour({ go, get, ghost, view, end }) {
 
   /* ---- 2  Rimal ---- */
   swap(1, CUT[1], (a) => { a.jump('aerial'); at0(1, (q) => { const k = q.block(); return [k[0] - 260, k[1] - 120]; }); });
-  mv(1, 6.04, 0.3, (a) => a.backAt()); tap(6.05); act(1, 6.07, (a) => a.go('street', { d: 0.27 }));
+  mv(1, 6.04, 0.3, (a) => a.backAt()); tap(6.05); act(1, 6.07, (a) => a.go('street', { d: 0.29 }));
   mv(1, 6.5, 0.22, (a, p) => [p.stage.W / 2 + 12, p.stage.H * 0.6]); tap(6.5); act(1, 6.53, (a) => a.go('aerial', { d: 0.23, lift: 0.2 }));
   mv(1, 7.4, 0.3, (a) => a.block()); act(1, 7.42, (a) => a.hot(true)); tap(8.68); act(1, 8.72, (a) => { a.hot(); a.go('cluster', { d: 0.21 }); });
   mv(1, 10.3, 0.9, (a) => a.bld(4)); tap(10.32); act(1, 10.36, (a) => a.go('building', { d: 0.24 }));

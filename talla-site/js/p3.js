@@ -160,7 +160,7 @@ export default function create(root, shell) {
   function openPlan(q) {
     if (q === plan || (q && !S.sel)) return; plan = q; const u = BY.get(S.sel);
     if (q) { from = document.activeElement; $('h2', modal).textContent = u.name; $('img', modal).src = `${A}plan-${u.bed}.webp`; $('img', modal).alt = `Floor plan of home ${u.name}, ${u.bed} bedrooms`; $('p', modal).textContent = `${u.m2} m², ${u.bed} bedroom${u.bed > 1 ? 's' : ''}, facing ${u.face.toLowerCase()}`; hover(null); }
-    [side, host, tools].forEach((n) => { if (n !== tools || S.sel) n.inert = q; }); show(dim, q, { d: q ? 0.2 : 0.14 }); show(modal, q, { d: q ? 0.26 : 0.12, y: 16 }); $$('button', tools).forEach((b) => b.setAttribute('aria-pressed', (b.dataset.m === 'p') === q)); if (q) $('.x', modal).focus({ preventScroll: true }); else if (from && from.isConnected) from.focus({ preventScroll: true });
+    [side, host, tools].forEach((n) => { if (n !== tools || S.sel) n.inert = q; }); show(dim, q, { d: q ? 0.2 : 0.14 }); show(modal, q, { d: q ? 0.26 : 0.12, y: 16 }); $$('button', tools).forEach((b) => b.setAttribute('aria-pressed', (b.dataset.m === 'p') === q)); if (q) { modal.inert = false; modal.style.visibility = 'inherit'; $('.x', modal).focus({ preventScroll: true }); } else if (from && from.isConnected) from.focus({ preventScroll: true });
   }
   dim.onclick = () => openPlan(false); $('.x', modal).onclick = () => openPlan(false); modal.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); openPlan(false); } if (e.key === 'Tab') { e.preventDefault(); $('.x', modal).focus(); } });
   $$('button', tools).forEach((b) => (b.onclick = () => openPlan(b.dataset.m === 'p')));
@@ -185,7 +185,7 @@ export default function create(root, shell) {
   host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up); host.addEventListener('pointerleave', () => { if (!S.drag) hover(null); });
   host.addEventListener('wheel', (e) => { e.preventDefault(); zoom(S.z * (e.deltaY > 0 ? 0.88 : 1.14)); }, { passive: false });
   host.addEventListener('keydown', (e) => { const k = { ArrowLeft: 3, ArrowRight: -3 }[e.key]; if (k) { e.preventDefault(); seenHint(); spinTo(Math.round(S.i) + k, { d: 0.4, keep: true }); } else if (e.key === '+' || e.key === '=') zoom(S.z * 1.3); else if (e.key === '-') zoom(S.z / 1.3); });
-  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !plan && S.sel) pick(null); });
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape' || root.inert || document.querySelector('dialog[open]')) return; if (plan) openPlan(false); else if (S.sel) pick(null); });
 
   st.onsize = () => { sw = wide() ? side.offsetWidth : 0; place(); paint(); };
   function init() { [tip, dim, modal, tools].forEach((n) => { n._on = false; n.inert = true; gsap.set(n, { autoAlpha: 0 }); }); sliders(); apply(); }

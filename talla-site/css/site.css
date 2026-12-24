@@ -115,9 +115,9 @@ a{color:inherit;text-decoration:none}
 /* ---------------------------------------------------------------- 2 Rimal */
 #p2{--teal:#1fa58d;--teal-d:#157a68;--pale:rgba(247,243,238,.86);color:#fff}
 #p2.wait{cursor:progress}
-#p2 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(24,26,44,.42),rgba(24,26,44,0) 22%,rgba(24,26,44,0) 80%,rgba(24,26,44,.46))}
+#p2 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(24,26,44,.28),rgba(24,26,44,0) 22%,rgba(24,26,44,0) 80%,rgba(24,26,44,.46))}
 .r-map,.r-sold{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.r-sold{mix-blend-mode:multiply}.r-sold .sd{fill:#ffb7b0}
+.r-sold{mix-blend-mode:multiply}.r-sold .sd{fill:#ffd3d6}
 .r-map polygon{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);stroke-width:1.5;stroke-linejoin:round;pointer-events:all;cursor:pointer;transition:fill .15s,stroke .15s;outline:0}
 .r-map .blk{stroke:rgba(255,255,255,.75)}.r-map .blk.on,.r-map .blk:hover,.r-map .blk:focus-visible{fill:rgba(255,255,255,.3);stroke:#fff}
 .r-map .bl.open{stroke:rgba(255,255,255,.55)}.r-map .bl.on,.r-map .bl:hover,.r-map .bl:focus-visible{fill:rgba(255,255,255,.24);stroke:#fff}
