@@ -43,7 +43,7 @@ async function get(i) {
   if (!P[i]) P[i] = LOAD[i]().then(async (m) => { const n = $(`#p${i + 1}`); n.hidden = false; n.style.visibility = 'hidden'; const p = m.default(n, shell); await p.load(); return p; });
   return P[i];
 }
-async function go(i, { push = true } = {}) {
+async function go(i, { push = true, cut = false } = {}) {
   if (i === cur) return P[i]; const last = cur; cur = i;
   tabs.forEach((t, k) => (k === i ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));
   tabs[i].scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -53,7 +53,7 @@ async function go(i, { push = true } = {}) {
   view.dataset.p = i + 1;
   $$('.proj').forEach((n, k) => { const on = k === i; n.inert = !on; if (on) { n.hidden = false; n.style.zIndex = 2; } else n.style.zIndex = k === last ? 1 : 0; });
   p.enter();
-  gsap.fromTo(p.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: last < 0 || RM ? 0.01 : 0.32, ease: 'none', onComplete: () => $$('.proj').forEach((n, k) => { if (k !== cur) { n.style.visibility = 'hidden'; } }) });
+  gsap.fromTo(p.el, { autoAlpha: 0 }, { autoAlpha: 1, duration: last < 0 || RM || cut ? 0.01 : 0.32, ease: 'none', onComplete: () => $$('.proj').forEach((n, k) => { if (k !== cur) { n.style.visibility = 'hidden'; } }) });
   if (last >= 0 && P[last]) P[last].then((q) => q.leave());
   return p;
 }
