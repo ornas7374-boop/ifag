@@ -44,7 +44,7 @@ export default function create(root, shell) {
   </header>
   <div class="n-band" aria-hidden="true"><i></i></div><div class="n-line" aria-hidden="true"></div>
   <div class="pt n-cardpt"><div class="n-card in"></div></div>
-  <p class="n-hint"><i></i><span>Hover a floor to explore</span></p>
+  <p class="n-hint"><i></i><span>${matchMedia('(hover: none)').matches ? 'Tap' : 'Hover'} a floor to explore</span></p>
   <p class="n-note">Concept homes and prices, shown as examples.</p>
   <div class="n-pins"></div>
   <aside class="n-panel" aria-live="polite"></aside>
@@ -206,8 +206,8 @@ export default function create(root, shell) {
     return new Promise((ok) => {
       tl = gsap.timeline({ onComplete: () => { busy = false; ok(); } });
       tl.to(S, { a: 2.5, duration: RM ? 0.001 : 1.5, ease: 'none', onUpdate: paint })
-        .add(() => { S.mode = 'doll'; ui(); show(panel, true, { x: 26, d: 0.28 }); boxFor(); paint(); })
-        .to(S, { shift: 1, duration: RM ? 0.001 : 0.3, ease: 'power2.out', onUpdate: paint }, '+=0.03').add(() => { draw(); hot(); });
+        .add(() => { S.mode = 'doll'; ui(); show(panel, true, { x: 26, d: 0.28 }); boxFor(); paint(); }, '+=0.15')
+        .to(S, { shift: 1, duration: RM ? 0.001 : 0.3, ease: 'power2.out', onUpdate: paint }, '<').add(() => { draw(); hot(); });
     });
   }
   function back() {

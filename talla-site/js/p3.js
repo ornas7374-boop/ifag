@@ -84,12 +84,12 @@ export default function create(root, shell) {
   const S = { i: 0, o: 0, z: 1, side: 1, sel: null, hot: null, drag: null };        // i: frame, o: overlay
   const F = { f: [1, TOP], bed: [1, 4], m2: [LO, HI], side: '', corner: false, top: false, fav: false };
   const fav = new Set(); let on = new Set(U.map((u) => u.id)), dirty = true, turn = null, plan = false, sw = 0;
-  const paint = () => { dirty = true; };
+  const paint = () => { dirty = true; }, mq = matchMedia('(max-width:760px),(max-width:1100px) and (orientation:portrait)'), wide = () => !mq.matches;
   const fr = () => mod(Math.round(S.i), N);
 
   /* ---------- drawing ---------- */
   function look() {
-    const nar = st.W <= 760, l = nar ? 0 : sw * S.side, H = nar ? st.H * 0.46 : st.H, w = st.W - l, low = Math.max(w / 1600, H / 900), s = Math.max(low, Math.min(Math.max(st.W / 1600, H / 900), w / 985, H / 720)) * S.z;
+    const nar = !wide(), l = nar ? 0 : sw * S.side, H = nar ? st.H * 0.46 : st.H, w = st.W - l, low = Math.max(w / 1600, H / 900), s = Math.max(low, Math.min(Math.max(st.W / 1600, H / 900), w / 985, H / 720)) * S.z;
     return st.look(930, lerp(432, 400, S.z - 1), s, [0, 0, 1600, 900], [l, 0, st.W, H]);
   }
   function path(p) { const { s, x, y } = st.m; g.moveTo(x + p[0][0] * s, y + p[0][1] * s); for (let i = 1; i < 4; i++) g.lineTo(x + p[i][0] * s, y + p[i][1] * s); g.closePath(); }
@@ -97,7 +97,7 @@ export default function create(root, shell) {
     look(); g.fillStyle = '#b9bccb'; g.fillRect(0, 0, st.W, st.H); st.put(seq.at(fr()));
     if (S.o <= 0.01) return; const c = cam(fr()), s = st.m.s, lw = Math.max(0.8, 1.55 * s);
     g.save(); g.lineJoin = 'round';
-    g.globalAlpha = S.o; g.beginPath(); for (const q of c.q) if (on.has(q.h.id) && q.h.id !== S.hot && q.h.id !== S.sel) path(q.p); path(c.at); g.fillStyle = 'rgba(12,186,92,.70)'; g.fill();
+    g.globalAlpha = S.o; g.beginPath(); for (const q of c.q) if (on.has(q.h.id) && q.h.id !== S.hot && q.h.id !== S.sel) path(q.p); path(c.at); g.fillStyle = 'rgba(16,192,98,.60)'; g.fill();
     g.beginPath(); for (const q of c.q) if (on.has(q.h.id)) path(q.p); g.strokeStyle = 'rgba(4,44,28,.86)'; g.lineWidth = lw; g.stroke();
     if (S.sel) { g.beginPath(); for (const q of c.q) if (q.h.id === S.sel) path(q.p); g.fillStyle = 'rgba(255,248,246,.66)'; g.fill(); g.strokeStyle = 'rgba(40,20,20,.8)'; g.lineWidth = lw * 1.1; g.stroke(); }
     if (S.hot && S.hot !== S.sel) { g.beginPath(); for (const q of c.q) if (q.h.id === S.hot) path(q.p); if (!on.has(S.hot)) { g.fillStyle = 'rgba(255,255,255,.22)'; g.fill(); } g.strokeStyle = on.has(S.hot) ? 'rgba(4,30,20,.9)' : 'rgba(255,255,255,.9)'; g.lineWidth = lw * 1.2; g.stroke(); }
@@ -141,7 +141,7 @@ export default function create(root, shell) {
   /* ---------- hover card ---------- */
   function hover(id, x, y) {
     if (id !== S.hot) { S.hot = id; paint(); host.style.cursor = id ? 'pointer' : ''; if (id) { const u = BY.get(id); $('img', tip).src = `${A}plan-${u.bed}s.webp`; $('b', tip).textContent = u.name; $('small', tip).textContent = `${u.m2} m², ${u.bed} bed, ${mil(u.price)}`; } }
-    if (id && x != null) { const w = tip.offsetWidth || 170, h = tip.offsetHeight || 186; pin(tippt, clamp(x + 4, (st.W > 760 ? sw * S.side : 0) + 8, st.W - w - 8), y + 14 + h > st.H - 8 ? y - h - 12 : y + 14); show(tip, true, { d: 0.1, y: 6 }); } else if (!id || x == null) show(tip, false, { d: 0.08 });
+    if (id && x != null) { const w = tip.offsetWidth || 170, h = tip.offsetHeight || 186; pin(tippt, clamp(x + 4, (wide() ? sw * S.side : 0) + 8, st.W - w - 8), y + 14 + h > st.H - 8 ? y - h - 12 : y + 14); show(tip, true, { d: 0.1, y: 6 }); } else if (!id || x == null) show(tip, false, { d: 0.08 });
   }
   function unitAt(x, y) { if (S.o < 0.5) return null; const [u, v] = st.inv(x, y), c = cam(fr()); for (const q of c.q) if (inside(q.p, u, v)) return q.h.id; return null; }
 
@@ -150,12 +150,12 @@ export default function create(root, shell) {
     S.sel = id; paint(); $$('li', list).forEach((n) => n.toggleAttribute('data-on', n.dataset.id === id)); if (!id) return back();
     const u = BY.get(id), a = u.m2, r = (k) => (a * k).toFixed(1), bd = u.bed, facts = [[`${a} m²`, 'Total area'], [bd, bd > 1 ? 'Bedrooms' : 'Bedroom'], [bd > 2 ? bd + 1 : bd, bd > 1 ? 'Bathrooms' : 'Bathroom'], [u.f, 'Floor'], [u.face, 'Facing'], ['3.0 m', 'Ceilings'], [`${r(bd > 2 ? 0.2 : 0.27)} m²`, 'Living'], [`${r(0.1)} m²`, 'Kitchen'], [`${r(bd > 2 ? 0.11 : 0.18)} m²`, 'Main bedroom'], [`${r(0.07)} m²`, u.top ? 'Roof terrace' : 'Balcony'], [bd > 2 ? 2 : 1, bd > 2 ? 'Parking bays' : 'Parking bay'], [mil(u.price), 'Price']];
     det.innerHTML = `<button class="m-back" type="button">${shell.icon('left')}Back</button><header><h2>${u.name}</h2><span>${u.top ? 'Penthouse' : u.corner ? 'Corner home' : `${bd} bedroom home`}</span><em>For sale</em></header><dl>${facts.map(([v, k]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><button class="m-plan" type="button" aria-label="Open the floor plan of ${u.name}"><img src="${A}plan-${u.bed}s.webp" alt=""></button><button class="m-send" type="button" data-ask="Mawj House, home ${u.name}, ${a} m²">Send a request</button><button class="m-fav" type="button" aria-pressed="${fav.has(id)}">${shell.icon('heart')}<span>${fav.has(id) ? 'In your favourites' : 'Add to favourites'}</span></button>`;
-    det.hidden = false; list.hidden = true; $('.m-none', root).hidden = true; show(tools, true, { x: -10, d: 0.22 }); if (!RM) gsap.fromTo(det.children, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.02, ease: 'power2.out', overwrite: true });
+    side.classList.add('one'); det.hidden = false; det.scrollTop = 0; list.hidden = true; $('.m-none', root).hidden = true; show(tools, true, { x: -10, d: 0.22 }); if (!RM) gsap.fromTo(det.children, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.26, stagger: 0.02, ease: 'power2.out', overwrite: true });
     $('.m-back', det).onclick = () => { pick(null); const b = $(`li[data-id="${id}"] button`, list); if (b && !b.closest('li').hidden) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'center' }); } };
     $('.m-plan', det).onclick = () => openPlan(true); $('.m-fav', det).onclick = (e) => { const b = e.currentTarget, q = !fav.has(id); q ? fav.add(id) : fav.delete(id); b.setAttribute('aria-pressed', q); $('span', b).textContent = q ? 'In your favourites' : 'Add to favourites'; if (F.fav) apply(); };
-    if (S.side < 0.5 && st.W > 760) fold(true);
+    if (S.side < 0.5 && wide()) fold(true);
   }
-  function back() { det.hidden = true; list.hidden = false; S.sel = null; show(tools, false, { x: -10 }); paint(); apply(); }
+  function back() { side.classList.remove('one'); det.hidden = true; list.hidden = false; S.sel = null; show(tools, false, { x: -10 }); paint(); apply(); }
   let from = null;
   function openPlan(q) {
     if (q === plan || (q && !S.sel)) return; plan = q; const u = BY.get(S.sel);
@@ -168,7 +168,7 @@ export default function create(root, shell) {
   /* ---------- fold, zoom ---------- */
   function fold(q) { const b = $('.m-fold', root); b.setAttribute('aria-expanded', q); b.setAttribute('aria-label', q ? 'Hide the list' : 'Show the list'); $$('.m-fil,.m-list,.m-det', side).forEach((n) => { n.inert = !q; }); gsap.to(S, { side: q ? 1 : 0, duration: RM ? 0.01 : 0.45, ease: 'power3.inOut', onUpdate: () => { place(); paint(); } }); }
   $('.m-fold', root).onclick = () => fold(S.side < 0.5);
-  function place() { gsap.set(side, { x: st.W > 760 ? -sw * (1 - S.side) : 0 }); root.style.setProperty('--sx', `${st.W > 760 ? sw * S.side : 0}px`); }
+  function place() { gsap.set(side, { x: wide() ? -sw * (1 - S.side) : 0 }); root.style.setProperty('--sx', `${wide() ? sw * S.side : 0}px`); }
   const zoom = (z) => { hover(null); gsap.to(S, { z: clamp(z, 1, 2.2), duration: RM ? 0.01 : 0.45, ease: 'power3.out', overwrite: 'auto', onUpdate: paint }); };
   $$('.m-zoom button', root).forEach((b, i) => (b.onclick = () => zoom(S.z * (i ? 1 / 1.35 : 1.35))));
 
@@ -187,7 +187,7 @@ export default function create(root, shell) {
   host.addEventListener('keydown', (e) => { const k = { ArrowLeft: 3, ArrowRight: -3 }[e.key]; if (k) { e.preventDefault(); seenHint(); spinTo(Math.round(S.i) + k, { d: 0.4, keep: true }); } else if (e.key === '+' || e.key === '=') zoom(S.z * 1.3); else if (e.key === '-') zoom(S.z / 1.3); });
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !plan && S.sel) pick(null); });
 
-  st.onsize = () => { sw = st.W > 760 ? side.offsetWidth : 0; place(); paint(); };
+  st.onsize = () => { sw = wide() ? side.offsetWidth : 0; place(); paint(); };
   function init() { [tip, dim, modal, tools].forEach((n) => { n._on = false; n.inert = true; gsap.set(n, { autoAlpha: 0 }); }); sliders(); apply(); }
   init(); let first = true;
   const api = {
