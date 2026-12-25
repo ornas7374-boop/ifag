@@ -12,3 +12,5 @@ Font: Inter (OFL). Tool logos: Simple Icons.
 "Make one like this" on every site page sends that site's prompt and the visitor's project (text, a picture, or both) to Claude (`like()` in `js/image.js`) and returns the same prompt adapted to the project. It runs on the visitor's own Claude account.
 
 Templates (`js/templates.js`): design pictures in `media/templates/`, listed in `tools/templates.json` and written to `js/templates-data.js`. Colours are measured from the pixels in the browser; for a visitor's own picture Claude names the closest Google Fonts on request, and the picture stays in that browser. Bundled sample faces are OFL.
+
+Best match: on the templates page a visitor's picture is ranked against every palette in the browser, then Claude picks four from `media/templates/sheet.webp`, the numbered overview. Run `python3 tools/sheet.py` after any change to `tools/templates.json`, because the numbers follow its order.
