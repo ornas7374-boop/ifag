@@ -1,5 +1,5 @@
 // Templates: design pictures with the colours and fonts inside them. Colours are measured from the pixels; fonts are read by Claude.
-window.TEMPLATE_PAGES = ({ $, $$, main, esc, copy, toast, store, I, P, watch, useInPrompt, seeds }) => {
+window.TEMPLATE_PAGES = ({ $, $$, main, esc, copy, toast, store, I, P, watch, seeds }) => {
   const AWAY = 'Reading fonts works on the artifact page at claude.ai, when you are signed in.';
   const okHex = (c) => c && /^#[0-9a-f]{6}$/.test(c.hex) && Number.isFinite(c.share), str = (x, n) => (typeof x === 'string' ? x.trim().slice(0, n) : '');
   let own = store.get('templates', []); own = Array.isArray(own) ? own.filter((t) => t && /^my-\w+$/.test(t.id) && /^data:image\/jpeg;base64,[\w+/=]+$/.test(t.src) && Array.isArray(t.colors)).map((t) => ({ id: t.id, title: str(t.title, 60) || 'My picture', src: t.src, w: +t.w || 800, h: +t.h || 800, colors: t.colors.filter(okHex), fonts: tidy(t.fonts), mine: true })) : [];
@@ -60,27 +60,58 @@ Rules: one entry for each clearly different typeface or role, at most 4, largest
   const strip = (t) => `<span class="strip" aria-hidden="true">${t.colors.map((c) => `<i style="background:${c.hex}"></i>`).join('')}</span>`;
   function list() {
     document.title = 'Templates | Nuskha';
-    main.innerHTML = `<div class="in"><div class="top"><nav class="crumb tight" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><b aria-current="page">Templates</b></nav><h1>Templates, with their colours and fonts</h1><p class="lead">Open a design to copy its palette and typefaces, or add a picture of your own.</p><label class="ghost pic addt"><input type="file" accept="image/*" class="sr">${I.pic}Add a picture</label></div>
+    main.innerHTML = `<div class="in"><div class="top"><nav class="crumb tight" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><b aria-current="page">Templates</b></nav><h1>Templates, with their colours and fonts</h1><p class="lead">Open one, add your picture, and get a design in its colours and fonts.</p><label class="ghost pic addt"><input type="file" accept="image/*" class="sr">${I.pic}Add a picture</label></div>
     <ul class="grid wall">${all().map((t) => `<li><a class="tcard" href="#template/${t.id}"><span class="shot"><i><img src="${t.src}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async"></i></span>${strip(t)}<span class="cap"><b>${esc(t.title)}</b><span>${t.mine ? 'Added by you' : esc(t.kind)}</span></span></a></li>`).join('')}</ul></div>`;
     watch(main); const f = $('.addt input'); f.onchange = () => { if (f.files[0]) add(f.files[0]); f.value = ''; };
   }
-  function css(t) { const v = t.colors.map((c, i) => `  --color-${i + 1}: ${c.hex};`), g = { serif: /serif|playfair|newsreader|gilda|garamond|lora|bodoni|fraunces|cormorant/i }; return `:root {\n${v.join('\n')}\n${(t.fonts || []).map((f, i) => `  --font-${i + 1}: "${f.name}", ${g.serif.test(f.name) && !/sans/i.test(f.name) ? 'serif' : 'sans-serif'}; /* ${f.role.replace(/\*\//g, '')}, ${f.weight.replace(/\*\//g, '')} */`).join('\n')}${t.fonts?.length ? '\n' : ''}}\n`; }
   function one(id) {
     const t = get(id); if (!t) { location.replace('#templates'); return; } document.title = t.title + ' | Nuskha';
     main.innerHTML = `<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><a href="#templates">Templates</a><i>/</i><b aria-current="page">${esc(t.title)}</b></nav>
-    <article class="tpl" id="tpl" data-id="${t.id}"><figure><img src="${t.src}" alt="${esc(t.title)}" width="${t.w}" height="${t.h}"><figcaption>Click anywhere on the picture to read that exact colour.</figcaption></figure>
+    <article class="tpl" id="tpl" data-id="${t.id}"><div class="stage"><div class="two" role="group" aria-label="Show" hidden><button type="button" data-show="mine">Your design</button><button type="button" data-show="tpl">Template</button></div><div class="made" id="made" hidden></div><figure><img src="${t.src}" alt="${esc(t.title)}" width="${t.w}" height="${t.h}"><figcaption>Click anywhere on the picture to pick up that exact colour.</figcaption></figure></div>
     <div class="info"><h1>${esc(t.title)}</h1><p class="sub">${t.mine ? 'Added by you, kept in this browser' : esc(t.kind)}</p>
+      <section id="maker" class="maker"></section>
       <section><h2>Colours</h2><ul class="pal">${t.colors.map((c) => `<li>${chip(c.hex, c.share < 1 ? 'under 1%' : Math.round(c.share) + '%')}</li>`).join('')}</ul><p class="picked" id="picked" role="status"></p></section>
       <section id="fonts"></section>
-      <div class="get"><button class="white" type="button" data-css>Copy as CSS</button><button class="ghost" type="button" data-use>${I.pen}Get a prompt from it</button></div>${t.mine ? '<button class="ghost" type="button" data-del>Remove picture</button>' : ''}</div></article></div>`;
+      ${t.mine ? '<button class="ghost" type="button" data-del>Remove picture</button>' : ''}</div></article></div>`;
     fontBox(t); const im = $('#tpl img'); let px = null;
     im.onclick = (e) => { try { px ??= pixels(im, 1600); } catch { return; } const r = im.getBoundingClientRect(), x = Math.min(px.width - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * px.width))), y = Math.min(px.height - 1, Math.max(0, Math.floor((e.clientY - r.top) / r.height * px.height))), i = (y * px.width + x) * 4; $('#picked').innerHTML = chip(hex(px.data[i], px.data[i + 1], px.data[i + 2]), 'from the picture'); };
-    $('#tpl').addEventListener('click', async (e) => { const b = e.target.closest('[data-hex]'); if (b) toast(await copy(b.dataset.hex) ? b.dataset.hex + ' copied' : 'Copying is blocked here.'); });
-    $('[data-css]').onclick = async () => toast(await copy(css(t)) ? (t.fonts?.length ? 'Colours and fonts copied' : 'Colours copied') : 'Copying is blocked here.');
-    $('[data-use]').onclick = async () => useInPrompt(new File([await shot(t.src)], t.id + '.jpg', { type: 'image/jpeg' }));
+    $('#tpl').addEventListener('click', async (e) => { const b = e.target.closest('[data-hex]'); if (b) toast(await copy(b.dataset.hex) ? 'Colour copied' : 'Copying is blocked here.'); });
+    maker(t);
     const d = $('[data-del]'); if (d) d.onclick = () => { if (d.dataset.sure) { B[t.id]?.busy?.abort(); own = own.filter((x) => x.id !== t.id); keep(); location.hash = 'templates'; } else { d.dataset.sure = 1; d.textContent = 'Press again to remove'; } };
   }
-  const chip = (h, n) => `<button type="button" data-hex="${h}" aria-label="Copy ${h}"><i style="background:${h}"></i><b>${h}</b><span>${n}</span></button>`;
+  /* ---------- your picture in the colours and fonts of this template ---------- */
+  const M = {}, D = window.DESIGN({ P, lab, far, load, shot }); let saver = null; (async () => { try { saver = await window.claude?.use('downloads') || null; } catch { saver = null; } if (saver) $('[data-save]')?.removeAttribute('hidden'); })();
+  const here = (t) => $('#tpl')?.dataset.id === t.id;
+  function show(t, which) { const m = M[t.id]; if (!here(t)) return; const mine = which === 'mine' && !!m.html; $('.two').hidden = !m.html; $('#made').hidden = !mine; $('#tpl figure').hidden = mine; $$('[data-show]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.show === 'mine') === mine)); if (mine) D.draw($('#made'), t, m.html); }
+  function maker(t) {
+    const m = M[t.id] ??= { pic: null, note: '', html: '', busy: null, msg: '' };
+    $('#maker').innerHTML = `<h2>Design with your picture</h2><div class="addpic"><label class="drop mini"><input type="file" accept="image/*" class="sr" aria-label="Your picture"><span class="dropin"></span></label></div>
+      <label class="note" for="wish">What is it for? <i>Optional, any language</i></label><textarea id="wish" rows="2" maxlength="500" dir="auto" placeholder="A perfume called Layl. The title is: A night to remember">${esc(m.note)}</textarea>
+      <div class="get"><button class="white" type="button" data-make></button><button class="ghost" type="button" data-save hidden>Save as a picture</button></div><p class="msg" role="status"></p><p class="nt">Claude uses the colours and fonts of this template. It counts toward your own Claude usage.</p>`;
+    const f = $('#maker input'); f.onchange = () => { if (f.files[0]) mine(t, f.files[0]); f.value = ''; }; $('#wish').oninput = (e) => { m.note = e.target.value; };
+    const drop = $('#maker .drop'); drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = () => drop.classList.remove('over'); drop.ondrop = (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.remove('over'); const x = e.dataTransfer.files[0]; if (x) mine(t, x); };
+    $('[data-make]').onclick = () => run(t); $('[data-save]').onclick = () => save(t); $$('[data-show]').forEach((b) => { b.onclick = () => show(t, b.dataset.show); }); state(t); show(t, 'mine');
+  }
+  function state(t) {
+    if (!here(t)) return; const m = M[t.id], b = $('[data-make]'); $('#maker .drop').classList.toggle('has', !!m.pic); $('#maker .dropin').innerHTML = m.pic ? `<img alt="Your picture" src="${m.pic.url}"><em>Change picture</em>` : `${I.pic}<b>Add your picture</b>`;
+    b.textContent = m.busy ? 'Stop' : m.html ? 'Make another' : 'Make my design'; b.disabled = !m.pic && !m.busy; const s = $('[data-save]'); s.hidden = !saver || !m.html || !!m.busy; $('#maker .msg').textContent = m.msg; $('.stage').setAttribute('aria-busy', !!m.busy);
+  }
+  async function mine(t, file) {
+    const m = M[t.id]; if (!m || m.busy) return; try { if (!P.TYPE.test(file.type)) throw 0; const p = await P.shrink(file); if (m.pic) URL.revokeObjectURL(m.pic.url); m.pic = p; m.msg = ''; state(t); } catch { toast('This file cannot be opened as a picture. Try a JPG, PNG or WebP.'); }
+  }
+  async function run(t) {
+    const m = M[t.id]; if (m.busy) { m.busy.abort(); return; } if (!m.pic) return; const ac = m.busy = new AbortController(), old = m.html; m.msg = 'Claude is looking at your picture. This takes about a minute or two.'; state(t); let seen = false;
+    try {
+      const r = await D.make(t, m.pic, m.note.trim(), ac.signal, (h) => { if (ac.signal.aborted) return; m.html = h; if (!seen) { seen = true; m.msg = 'Drawing your design…'; state(t); if (here(t)) $('.stage').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } show(t, 'mine'); });
+      if (r.away) m.msg = 'Designing works on the artifact page at claude.ai, when you are signed in.'; else if (r.bad) { m.html = old; m.msg = 'The design could not be drawn. Press the button again.'; } else { m.html = r.html; m.msg = r.cut ? 'The design was cut short at the end. Press the button for another.' : 'Your design is ready.'; }
+    } catch (e) { m.html = old; m.msg = ac.signal.aborted ? 'Stopped.' : P.why(e).replace('describe', 'work with').replace('change the note', 'change the words').replace(', or choose another kind of prompt', ''); } finally { m.busy = null; state(t); show(t, 'mine'); }
+  }
+  async function save(t) {
+    const m = M[t.id], b = $('[data-save]'); if (!m.html || b.disabled) return; b.disabled = true; m.msg = 'Preparing the picture…'; state(t); show(t, 'mine');
+    try { const data = await D.picture($('#made'), t, m.html); await saver.save({ filename: `design-${t.id}.png`, data }); m.msg = 'Saved.'; } catch (e) { m.msg = /declin|cancel|abort|denied/i.test((e?.code || '') + (e?.name || '')) ? 'Not saved.' : 'Saving did not work in this browser. Take a screenshot of the design instead.'; } finally { b.disabled = false; state(t); }
+  }
+  const give = (file) => { const t = get($('#tpl')?.dataset.id); if (t) mine(t, file); else add(file); };
+  const chip = (h, n) => `<button type="button" data-hex="${h}" aria-label="Copy ${h}"><i style="background:${h}"></i><span>${n}</span></button>`;
   const HERE = ['Barlow Semi Condensed', 'Inter', 'Figtree', 'Caveat', 'Rajdhani', 'Barlow', 'Bebas Neue', 'Newsreader', 'Permanent Marker', 'Kalam', 'Michroma', 'Zen Dots', 'Lora', 'League Gothic', 'Roboto', 'Exo 2', 'Anton', 'Poppins', 'Sofia Sans Extra Condensed', 'Space Mono', 'Playfair Display', 'Inter Tight', 'JetBrains Mono', 'Wix Madefor Display', 'Cabin', 'Gilda Display', 'Jost', 'Montserrat', 'Great Vibes', 'Nunito'];   // bundled, so their sample is drawn in the real face
   function fontBox(t) {
     const s = $('#fonts'); if (!s || $('#tpl').dataset.id !== t.id) return; const b = B[t.id] || { msg: '' }, f = t.fonts;
@@ -88,5 +119,5 @@ Rules: one entry for each clearly different typeface or role, at most 4, largest
     ${t.mine ? `<button class="ghost" type="button" data-read>${b.busy ? 'Stop' : f ? 'Read the fonts again' : 'Read the fonts'}</button>` : ''}<p class="msg" role="status">${esc(b.msg)}</p>`;
     const r = $('[data-read]', s); if (r) r.onclick = () => readFonts(t);
   }
-  return { list, one, add, palette, load, count: () => all().length };
+  return { list, one, add, give, palette, load, count: () => all().length };
 };
