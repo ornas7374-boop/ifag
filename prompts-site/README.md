@@ -1,0 +1,10 @@
+# Nuskha: prompt library
+
+Every site in this repo with a moving preview, four screens and the full prompt that describes it. No build step to view it: `python3 -m http.server 8080` here.
+
+- `prompts/*.md`: one prompt per site. `_rules.md` is added to the end of each.
+- `tools/sites.json`: titles, categories, dates and live links. Swap the `live` links for public addresses before launch.
+- `python3 tools/build.py`: writes `js/data.js` from the two above. Run it after every edit.
+- `media/`: `<id>.mp4` preview, `<id>.webp` poster, `<id>-1..4.webp` screens.
+
+Font: Inter (OFL). Tool logos: Simple Icons.
