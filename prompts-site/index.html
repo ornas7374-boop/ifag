@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nuskha: website prompt library</title>
+<meta name="claude:search" content="Nuskha is a prompt library of 12 moving websites: 3D product pages, studio sites and property explorers. Each entry has a moving preview, screenshots and a full build prompt with exact colours, copy, timing tables and interactions, ready to copy into Claude, ChatGPT, Lovable, v0 or Bolt.">
+<meta name="description" content="12 moving websites and the full prompt behind each one.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f0f0f">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="in">
+  <a class="logo" href="#all" aria-label="Nuskha, all prompts"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 5.500A3.500 3.500 0 0 1 7.500 2H9a4 4 0 0 1 3.300 1.800L22 18.200V5.500a3 3 0 0 1 6 0V22a4 4 0 0 1-4 4h-1.200a4 4 0 0 1-3.300-1.800L10 10v13a3 3 0 0 1-6 0z" fill="#5b7bff"/><path d="M10 10v13a3 3 0 0 1-6 0V5.500A3.500 3.500 0 0 1 7.500 2H9a4 4 0 0 1 1 .130z" fill="#a855f7"/><circle cx="25" cy="29" r="2.600" fill="#22c1f1"/></svg><b>Nuskha</b></a>
+  <div class="acts">
+    <button class="ico" id="openSearch" type="button" aria-label="Search prompts" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.200 16.200 4.600 4.600"/></svg></button>
+    <a class="white" href="#saved">Saved<span id="nsaved"></span></a>
+    <button class="ico" id="openMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div>
+<form class="search" id="search" role="search" hidden><label class="sr" for="q">Search prompts</label><input id="q" type="search" placeholder="Try glass, soda, villa, Three.js" autocomplete="off"></form>
+<nav class="menu" id="menu" aria-label="Main" hidden></nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="foot"><div class="in"><p>Every prompt is written from the finished site: its colours, copy, timing and code. Results still differ from model to model, so compare with the preview and ask for another round.</p><p>Sample brands. The projects, prices and quotes in the previews are made up.</p></div></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

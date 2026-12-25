@@ -1,0 +1,194 @@
+[
+ {
+  "id": "talla",
+  "title": "TALLA: Four Property Explorers",
+  "cat": "Property",
+  "section": "Web app",
+  "builds": "Four explorers and a tour",
+  "added": "Dec 24, 2026",
+  "live": "https://claude.ai/artifact/B7TmVdD5xi85wMUpT8aLMt",
+  "rec": "talla",
+  "desc": "Pick a floor and the tower splits open, fly over a desert district, turn a building through 360 degrees, or melt the snow off a river park and lift the roof from a villa.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "kaab",
+  "title": "KAAB: Basketball Sock Film",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/4hfJSmv5opvaPZKVqDQUWG",
+  "rec": "kaab",
+  "desc": "A sock dissolves into grains, gathers under a spotlight, and gets a player’s initials stitched on. Ends in a colour picker and a team order.",
+  "stack": [
+   "Three.js",
+   "Blender",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "aflak",
+  "title": "AFLAK: Glass Triangle Studio",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/DJ92zXwg3PMA9kDtzhqqx5",
+  "rec": "aflak",
+  "desc": "A glass prism bends zebra light on a tiled wall. Scroll turns the wall into a drum of screens, a white room, and a dark hall wrapped in type.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "zamhar",
+  "title": "ZAMHAR: 3D Puffer Store",
+  "cat": "Product",
+  "section": "Store",
+  "builds": "Shop page with cart",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/EdBLmvSwJFSoVHHzb6BhqY",
+  "rec": "puffer",
+  "desc": "A cloth-simulated puffer jacket turns to the pointer and stays with you down the page, next to a floating stack of its fabric layers.",
+  "stack": [
+   "Three.js",
+   "Python",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "marsa",
+  "title": "Marsa: Villa Walkthrough",
+  "cat": "Property",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/4qDNGxMgSfQ3bxY6XWhxBc",
+  "rec": "villa",
+  "desc": "One unbroken camera walk from the front pool, through every room, out to the sea at sunset. Then the villas and a tour form.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "sadaf",
+  "title": "SADAF: Deep-Sea Studio",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/TGpLh5VRKS8cLDTMmnHc8n",
+  "rec": "sadaf",
+  "desc": "A dive past strands of light, a forest of points and a spine of bone where fourteen projects hang as sheets of glass.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "naar",
+  "title": "NAAR: Energy Cans in the Dark",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/C8qN7GwMaGbUg8fQ7KSNox",
+  "rec": "naar",
+  "desc": "One lit can in a dark row. Scroll pushes in, turns it round, reads the back label by light, then bursts into coloured smoke.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "tactile",
+  "title": "TACTILE: Chrome Star and Chain",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/MSGzSdzwdkTV4rFZDWRFw4",
+  "rec": "tactile",
+  "desc": "Glossy keys close into a sphere around a chrome star, and one steel chain carries the camera sideways through the whole page.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
+  "id": "firn",
+  "title": "FIRN: Snow House and Frost Fox",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Five-scene film",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/XnPvBPocJ5s1mSnxe5dGnR",
+  "rec": "firn",
+  "desc": "A snow house draws itself, opens, and gives way to carved ice, glowing rings and a fox made of particles.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "tendril",
+  "title": "Tendril: Botanical Soda Splash",
+  "cat": "Product",
+  "section": "Product page",
+  "builds": "One-screen store",
+  "added": "Dec 20, 2026",
+  "live": "https://claude.ai/artifact/9jCy12g394Fd3APgHDeKsU",
+  "rec": "soda",
+  "desc": "Grab the can, throw it, shake it until it bursts. Every flavour floods the screen in its own colour.",
+  "stack": [
+   "Three.js",
+   "Canvas",
+   "Web Audio"
+  ]
+ },
+ {
+  "id": "saanjh-mahal",
+  "title": "Saanjh Mahal: Palace Fly-through",
+  "cat": "Property",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 20, 2026",
+  "live": "https://claude.ai/artifact/VQMrwJ82VxKgLQMu2uThib",
+  "rec": "palace",
+  "desc": "Scroll flies from an aerial view at dusk, through the gate and the water court, to a terrace at sunrise.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "43-coffee",
+  "title": "43 Coffee: Bean to Cup Scroll",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 19, 2026",
+  "live": "https://claude.ai/artifact/TbM9bAjQ9naq76jrLpcbEC",
+  "rec": "coffee",
+  "desc": "Beans fill the grinder, the grinder splits open, the kettle pours, and the menu rises out of the coffee.",
+  "stack": [
+   "GSAP",
+   "Canvas",
+   "Lenis"
+  ]
+ }
+]

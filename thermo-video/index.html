@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>First Law of Thermodynamics</title>
+<link rel="stylesheet" href="fonts/fonts.css" />
+<style>
+  :root {
+    --bg: #0d1015; --ink: #f3efe7; --mute: #8f96a3; --line: #262c36;
+    --heat: #ff7a3d; --work: #4ea8ff; --energy: #f2c14e; --ok: #7fd18b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: 'IBM Plex Sans Arabic', 'DejaVu Sans', sans-serif; color: var(--ink); position: relative; }
+  .math { font-family: 'Newsreader', 'DejaVu Serif', serif; font-style: italic; direction: ltr; unicode-bidi: isolate; }
+  .math .up { font-style: normal; }
+  .math sub { font-size: 0.5em; font-style: normal; font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 600; vertical-align: -0.28em; margin-left: 2px; }
+  .q { color: var(--heat); } .w { color: var(--work); } .e { color: var(--energy); } .ok { color: var(--ok); }
+
+  #glow { position: absolute; inset: 0; background:
+    radial-gradient(900px 700px at 50% 38%, rgba(78,168,255,0.07), transparent 70%),
+    radial-gradient(700px 600px at 50% 70%, rgba(255,122,61,0.05), transparent 70%); }
+  #grain { position: absolute; inset: 0; opacity: .06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+
+  /* header */
+  #head { position: absolute; top: 110px; left: 90px; right: 90px; display: flex; justify-content: space-between; align-items: center; direction: ltr; }
+  #chapter { font: 600 26px/1 'IBM Plex Sans Arabic'; letter-spacing: 6px; color: var(--mute); text-transform: uppercase; }
+  #steps { display: flex; gap: 10px; }
+  #steps i { width: 34px; height: 4px; border-radius: 2px; background: var(--line); display: block; }
+  #steps i.on { background: var(--ink); }
+
+  .layer { position: absolute; left: 0; right: 0; }
+
+  /* hook */
+  #hook { top: 620px; text-align: center; }
+  #hook .kicker { direction: ltr; font: 600 30px/1 'IBM Plex Sans Arabic'; letter-spacing: 10px; color: var(--mute); }
+  #hook h1 { font: 700 168px/1.15 'IBM Plex Sans Arabic'; margin-top: 40px; }
+  #hook h1 span { display: inline-block; }
+  #hook .rule { width: 0; height: 6px; margin: 46px auto 0; background: var(--energy); border-radius: 3px; }
+  #hook .sub { font: 600 54px/1.3 'IBM Plex Sans Arabic'; color: var(--mute); margin-top: 40px; }
+
+  /* idea */
+  #idea { top: 640px; text-align: center; }
+  #orb { width: 520px; height: 520px; margin: 0 auto; position: relative; }
+  #orb svg { width: 100%; height: 100%; overflow: visible; }
+
+  /* diagram */
+  #diagram { top: 470px; height: 860px; }
+  #diagram svg { position: absolute; left: 0; top: 0; width: 1080px; height: 860px; overflow: visible; }
+  #gas { position: absolute; }
+
+  /* formula */
+  #formula { top: 300px; text-align: center; direction: ltr; }
+  #formula .line { display: inline-flex; align-items: baseline; gap: 18px; font-size: 104px; }
+  #formula .tok { display: inline-block; }
+  #formula .op { font-family: 'Newsreader', serif; font-style: normal; color: var(--mute); }
+  #formula .sub2 { font-size: 40px; color: var(--mute); margin-top: 18px; font-family: 'IBM Plex Sans Arabic'; direction: rtl; font-style: normal; }
+
+  /* sign cards */
+  #signs { top: 1400px; padding: 0 90px; display: flex; flex-direction: column; gap: 22px; }
+  .card { display: flex; align-items: center; gap: 34px; padding: 26px 36px; border-radius: 22px; background: #151a22; border: 1px solid var(--line); }
+  .card .m { font-size: 76px; min-width: 240px; text-align: left; }
+  .card .t { font: 600 44px/1.35 'IBM Plex Sans Arabic'; }
+  .card .t small { display: block; font-size: 32px; color: var(--mute); font-weight: 400; }
+
+  /* cases */
+  #cases-title { top: 560px; text-align: center; }
+  #cases-title h2 { font: 700 120px/1.2 'IBM Plex Sans Arabic'; }
+  #cases-title .nums { margin-top: 40px; display: flex; justify-content: center; gap: 36px; direction: ltr; }
+  #cases-title .nums b { width: 110px; height: 110px; border-radius: 55px; border: 3px solid var(--ink); display: grid; place-items: center; font: 700 56px/1 'Newsreader', serif; }
+
+  #table { top: 560px; padding: 0 70px; }
+  #table .grid { display: grid; grid-template-columns: 1.2fr 1.1fr 1fr; direction: ltr; border-top: 2px solid var(--line); }
+  #table .h { font: 600 28px/1 'IBM Plex Sans Arabic'; letter-spacing: 4px; text-transform: uppercase; color: var(--mute); padding: 26px 18px; border-bottom: 2px solid var(--line); }
+  #table .row { display: contents; }
+  #table .c { padding: 34px 18px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; min-height: 190px; }
+  #table .name { font: 700 46px/1.1 'Newsreader', serif; font-style: italic; }
+  #table .ar { font: 600 28px/1.4 'IBM Plex Sans Arabic'; color: var(--mute); direction: rtl; text-align: left; margin-top: 10px; white-space: nowrap; }
+  #table .mathcell { font-size: 60px; display: block; line-height: 170px; white-space: nowrap; padding-top: 0; padding-bottom: 0; }
+  #table .c { min-height: 170px; }
+  #table .mark { position: absolute; left: 70px; right: 70px; height: 170px; border-radius: 18px; background: rgba(243,239,231,0.05); border: 1px solid rgba(243,239,231,0.14); }
+
+  /* caption */
+  #cap { position: absolute; left: 80px; right: 80px; bottom: 250px; text-align: center; }
+  #cap .ar { font: 700 64px/1.45 'IBM Plex Sans Arabic'; }
+  #cap .ar .wd { display: inline-block; white-space: pre; }
+  #cap .mx { margin-top: 26px; font-size: 64px; direction: ltr; }
+  #cap .mx .tok { display: inline-block; margin: 0 6px; }
+
+  #done { position: absolute; top: 1290px; left: 0; right: 0; text-align: center; }
+  #done svg { width: 150px; height: 150px; }
+</style>
+</head>
+<body>
+<div id="glow"></div>
+<div id="grain"></div>
+
+<div id="head">
+  <div id="chapter">Thermodynamics · First Law</div>
+  <div id="steps"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+<section id="hook" class="layer">
+  <div class="kicker">THERMODYNAMICS</div>
+  <h1><span>القانون</span> <span>الأول</span></h1>
+  <div class="rule"></div>
+  <div class="sub">في دقيقة</div>
+</section>
+
+<section id="idea" class="layer">
+  <div id="orb">
+    <svg viewBox="-180 -180 360 360">
+      <defs>
+        <radialGradient id="orbg"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle id="orb-halo" r="170" fill="url(#orbg)" opacity=".35"/>
+      <circle id="orb-core" r="70" fill="url(#orbg)"/>
+      <circle id="orb-ring" r="120" fill="none" stroke="#f2c14e" stroke-width="2" stroke-dasharray="6 14" opacity=".6"/>
+    </svg>
+  </div>
+</section>
+
+<section id="formula" class="layer">
+  <div class="line">
+    <span class="tok math e">Δ<span>E</span><sub>int</sub></span>
+    <span class="tok op">=</span>
+    <span class="tok math q">Q</span>
+    <span class="tok op">−</span>
+    <span class="tok math w">W</span>
+  </div>
+  <div class="sub2" id="formula-sub">التغير في الطاقة الداخلية = الحرارة اللي دخلت − الشغل اللي سواه</div>
+</section>
+
+<section id="diagram" class="layer">
+  <svg viewBox="0 0 1080 860">
+    <defs>
+      <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#3a4250"/><stop offset=".5" stop-color="#6b7383"/><stop offset="1" stop-color="#2b313b"/></linearGradient>
+      <linearGradient id="piston" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9ced8"/><stop offset="1" stop-color="#7d8594"/></linearGradient>
+      <linearGradient id="flame" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#ff7a3d" stop-opacity="0"/><stop offset=".5" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+      <linearGradient id="meterfill" x1="0" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#b8862a"/><stop offset="1" stop-color="#f2c14e"/></linearGradient>
+      <marker id="ahw" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4ea8ff"/></marker>
+      <marker id="ahq" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff7a3d"/></marker>
+      <clipPath id="gasclip"><rect id="gasrect" x="388" y="300" width="304" height="380"/></clipPath>
+    </defs>
+    <!-- cylinder -->
+    <g id="cyl">
+      <rect x="370" y="150" width="18" height="548" fill="url(#wall)"/>
+      <rect x="692" y="150" width="18" height="548" fill="url(#wall)"/>
+      <rect x="370" y="680" width="340" height="18" fill="url(#wall)"/>
+      <g clip-path="url(#gasclip)"><rect id="gasbg" x="388" y="150" width="304" height="530" fill="#1a2433"/></g>
+    </g>
+    <g id="particles" clip-path="url(#gasclip)"></g>
+    <!-- piston -->
+    <g id="pist">
+      <rect x="392" y="270" width="296" height="30" rx="4" fill="url(#piston)"/>
+      <rect x="522" y="110" width="36" height="160" fill="url(#piston)"/>
+      <rect x="470" y="96" width="140" height="22" rx="6" fill="url(#piston)"/>
+    </g>
+    <!-- work arrow -->
+    <g id="warrow" opacity="0">
+      <line id="wline" x1="540" y1="70" x2="540" y2="-40" stroke="#4ea8ff" stroke-width="10" stroke-linecap="round" marker-end="url(#ahw)"/>
+      <text id="wlabel" x="600" y="10" class="math" font-size="78" fill="#4ea8ff">W</text>
+    </g>
+    <!-- heat -->
+    <g id="heat" opacity="0">
+      <path class="hw" d="M450,840 C430,800 470,780 450,740" stroke="url(#flame)" stroke-width="10" fill="none" stroke-linecap="round" marker-end="url(#ahq)"/>
+      <path class="hw" d="M540,850 C520,810 560,790 540,740" stroke="url(#flame)" stroke-width="10" fill="none" stroke-linecap="round" marker-end="url(#ahq)"/>
+      <path class="hw" d="M630,840 C610,800 650,780 630,740" stroke="url(#flame)" stroke-width="10" fill="none" stroke-linecap="round" marker-end="url(#ahq)"/>
+    </g>
+    <text id="qlabel" x="730" y="810" class="math" font-size="78" fill="#ff7a3d" opacity="0">Q</text>
+    <!-- meter -->
+    <g id="meter" opacity="0">
+      <rect x="820" y="230" width="46" height="450" rx="23" fill="#151a22" stroke="#262c36" stroke-width="2"/>
+      <rect id="meterbar" x="826" y="460" width="34" height="214" rx="17" fill="url(#meterfill)"/>
+      <text x="843" y="740" text-anchor="middle" class="math" font-size="52" fill="#f2c14e">ΔE</text>
+    </g>
+    <g id="syslabel" opacity="0">
+      <text x="230" y="470" text-anchor="middle" font-size="36" font-weight="600" fill="#8f96a3" font-family="IBM Plex Sans Arabic">النظام</text>
+      <line x1="290" y1="458" x2="360" y2="458" stroke="#8f96a3" stroke-width="2"/>
+    </g>
+  </svg>
+</section>
+
+<section id="signs" class="layer"></section>
+
+<section id="cases-title" class="layer">
+  <h2>ثلاث حالات خاصة</h2>
+  <div class="nums"><b>1</b><b>2</b><b>3</b></div>
+</section>
+
+<section id="table" class="layer">
+  <div class="mark" id="rowmark"></div>
+  <div class="grid">
+    <div class="h">Process</div><div class="h">Restriction</div><div class="h">Consequence</div>
+    <div class="row" data-row="0">
+      <div class="c"><div class="name">Adiabatic</div><div class="ar">ما فيه تبادل حرارة</div></div>
+      <div class="c mathcell math"><span class="q">Q</span>&thinsp;<span class="up">=</span>&thinsp;0</div>
+      <div class="c mathcell math"><span class="e">ΔE</span>&thinsp;<span class="up">=</span>&thinsp;<span class="w">−W</span></div>
+    </div>
+    <div class="row" data-row="1">
+      <div class="c"><div class="name">Cyclical</div><div class="ar">يرجع لنفس حالته</div></div>
+      <div class="c mathcell math"><span class="e">ΔE</span>&thinsp;<span class="up">=</span>&thinsp;0</div>
+      <div class="c mathcell math"><span class="q">Q</span>&thinsp;<span class="up">=</span>&thinsp;<span class="w">W</span></div>
+    </div>
+    <div class="row" data-row="2">
+      <div class="c"><div class="name">Isolated</div><div class="ar">لا حرارة ولا شغل</div></div>
+      <div class="c mathcell math"><span class="q">Q</span>&thinsp;<span class="up">=</span>&thinsp;<span class="w">W</span>&thinsp;<span class="up">=</span>&thinsp;0</div>
+      <div class="c mathcell math"><span class="e">ΔE</span>&thinsp;<span class="up">=</span>&thinsp;0</div>
+    </div>
+  </div>
+</section>
+
+<div id="done"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#7fd18b" stroke-width="5" id="donec"/><path d="M30 52 L45 66 L71 37" fill="none" stroke="#7fd18b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" id="donep"/></svg></div>
+
+<div id="cap"><div class="ar"></div><div class="mx"></div></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

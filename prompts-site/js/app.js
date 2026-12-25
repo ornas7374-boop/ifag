@@ -1,0 +1,123 @@
+(() => {
+  const S = window.SITES, T = window.TOOLS, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const main = $('#main'), CATS = ['Product', 'Studio', 'Property'], by = (id) => S.find((s) => s.id === id);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('nuskha-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('nuskha-' + k, JSON.stringify(v)); } catch { /* private mode: keep it for this visit only */ } } };
+  let saved = store.get('saved', []), moving = store.get('moving', !calm.matches), query = '', gridY = 0, last = '';
+  if (!Array.isArray(saved)) saved = []; saved = saved.filter(by);
+
+  const I = {
+    mark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-6-4.500-6 4.500z"/></svg>',
+    out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h14v-3M13 5h6v6M19 5l-9 9"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg>', play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.800 14 8 4 14.200z"/></svg>',
+  };
+  let tt; const toast = (m) => { const t = $('.toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back to a selection */ }
+    const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } a.remove(); return ok;
+  }
+  const count = () => { $('#nsaved').textContent = saved.length || ''; };
+
+  /* ---------- the prompt, shown as a document; the copy button gives the plain text ---------- */
+  const line = (t) => esc(t).replace(/#[0-9a-fA-F]{6}\b/g, (h) => `<span class="sw" style="background:${h}"></span>${h}`);
+  function doc(md) {
+    const L = md.split('\n'), out = []; let i = 0;
+    while (i < L.length) {
+      const l = L[i];
+      if (!l.trim()) { i++; continue; }
+      if (l.startsWith('# ')) { out.push(`<h3>${line(l.slice(2))}</h3>`); i++; } else if (l.startsWith('## ')) { out.push(`<h4>${line(l.slice(3))}</h4>`); i++; }
+      else if (l.startsWith('|')) {
+        const rows = []; while (i < L.length && L[i].startsWith('|')) rows.push(L[i++].split('|').slice(1, -1).map((c) => c.trim()));
+        const cell = (g) => (r) => `<tr>${r.map((c) => `<${g}>${line(c)}</${g}>`).join('')}</tr>`;
+        out.push(`<div class="tb" tabindex="0" role="region" aria-label="Table"><table>${cell('th')(rows[0])}${rows.slice(2).map(cell('td')).join('')}</table></div>`);
+      } else if (/^(- |\d+\. )/.test(l)) {
+        const g = l.startsWith('- ') ? 'ul' : 'ol', re = g === 'ul' ? /^- / : /^\d+\. /, li = []; while (i < L.length && re.test(L[i])) li.push(`<li>${line(L[i++].replace(re, ''))}</li>`); out.push(`<${g}>${li.join('')}</${g}>`);
+      } else { out.push(`<p>${line(l)}</p>`); i++; }
+    }
+    return out.join('');
+  }
+
+  /* ---------- moving previews: only the ones on screen load and play ---------- */
+  const eye = new IntersectionObserver((es) => es.forEach((e) => { e.target._in = e.isIntersecting; run(e.target); }), { rootMargin: '80px 0px', threshold: .2 });
+  function run(shot) {
+    const v = $('video', shot); if (!v) return;
+    if (shot._in && moving) { if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('ok'), { once: true }); } v.play().catch(() => {}); } else if (v.src) v.pause();
+    if (!moving) v.classList.remove('ok'); else if (v.src && v.currentTime > 0) v.classList.add('ok');
+  }
+  const card = (s) => `<li><a class="card" href="#${s.id}" data-id="${s.id}"><span class="shot"><i><img src="media/${s.id}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><video data-src="media/${s.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></i><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Opening design…</span></span><span class="cap"><b>${esc(s.title)}</b><span>${esc(s.section)}</span></span></a></li>`;
+  function watch(root) {
+    $$('.shot', root).forEach((e) => eye.observe(e));
+    $$('.shot img', root).forEach((m) => { const f = () => m.classList.add('ok'); m.complete && m.naturalWidth ? f() : m.addEventListener('load', f); });
+  }
+  const match = (s) => { const t = `${s.title} ${s.cat} ${s.section} ${s.desc} ${s.stack.join(' ')} ${s.prompt}`.toLowerCase(); return query.toLowerCase().split(/\s+/).filter(Boolean).every((w) => t.includes(w)); };
+
+  function gallery(view) {
+    const cat = CATS.find((c) => c.toLowerCase() === view), sv = view === 'saved';
+    let list = sv ? saved.map(by) : cat ? S.filter((s) => s.cat === cat) : S; if (query) list = list.filter(match);
+    const chip = (h, n, on) => `<a class="chip" href="#${h}"${on ? ' aria-current="page"' : ''}>${n}</a>`;
+    main.innerHTML = `<div class="in"><div class="top"><h1>${sv ? 'Saved prompts' : 'Moving websites, and the prompt behind each one'}</h1><nav class="chips" aria-label="Categories">${chip('all', 'All', !cat && !sv)}${CATS.map((c) => chip(c.toLowerCase(), c, c === cat)).join('')}</nav></div><div id="list"></div></div>`;
+    fill(list, sv); document.title = 'Nuskha: website prompt library';
+  }
+  function fill(list, sv) {
+    const none = query ? `<p class="none">No prompt matches “${esc(query)}”. Try a material, a product or a tool, or <a href="#all" data-clear>see all prompts</a>.</p>` : `<p class="none">Nothing saved yet. Open a design and press Save to keep it here. <a href="#all">See all prompts</a>.</p>`;
+    $('#list').innerHTML = list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : none; watch($('#list')); void sv;
+  }
+
+  function detail(s) {
+    const i = S.indexOf(s), rel = [...S.slice(i + 1), ...S.slice(0, i)].sort((a, b) => (b.cat === s.cat) - (a.cat === s.cat)).slice(0, 3), on = saved.includes(s.id);
+    main.innerHTML = `<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><a href="#${s.cat.toLowerCase()}">${s.cat}</a><i>/</i><b aria-current="page">${esc(s.title)}</b></nav>
+    <article class="one"><div class="media"><div><video src="media/${s.id}.mp4" poster="media/${s.id}.webp" muted loop playsinline aria-label="Moving preview of ${esc(s.title)}"></video><button class="play" type="button"></button></div></div>
+    <div class="info"><div class="tags"><span>Full prompt</span><span>Video</span><span>Live site</span></div><h1>${esc(s.title)}</h1><p class="sub">${s.cat} · ${esc(s.section)}</p><p class="desc">${esc(s.desc)}</p>
+      <div class="get"><button class="white" type="button" data-copy>Copy prompt</button><a class="ghost" href="${s.live}" target="_blank" rel="noopener">${I.out}Open live site</a></div>
+      <div class="in5"><span>Open in</span>${T.map((t) => `<a href="${t.u}" target="_blank" rel="noopener" data-tool="${t.n}" aria-label="Copy the prompt and open ${t.n}" title="${t.n}"><svg viewBox="0 0 24 24" fill="${t.c}" aria-hidden="true"><path d="${t.d}"/></svg></a>`).join('')}</div>
+      <button class="ghost" type="button" data-save aria-pressed="${on}">${I.mark}<span>${on ? 'Saved' : 'Save'}</span></button>
+      <dl class="facts"><dt>Category</dt><dd>${s.cat}</dd><dt>Section</dt><dd>${esc(s.section)}</dd><dt>Builds</dt><dd>${esc(s.builds)}</dd><dt>Made with</dt><dd>${esc(s.stack.join(', '))}</dd><dt>Added</dt><dd>${s.added}</dd></dl></div></article>
+    <div class="stills" aria-label="Screens" role="group">${[1, 2, 3, 4].map((k) => `<img src="media/${s.id}-${k}.webp" alt="${esc(s.title)}, screen ${k} of 4" width="1120" height="700" loading="lazy">`).join('')}</div>
+    <section class="full"><div class="fh"><div><h2>The full prompt</h2><p>${s.words.toLocaleString('en')} words</p></div><button class="white" type="button" data-copy>Copy prompt</button></div><div class="doc">${doc(s.prompt)}</div></section>
+    <section class="more"><h2>More like this</h2><ul class="grid">${rel.map(card).join('')}</ul></section></div>`;
+    document.title = s.title + ' | Nuskha'; watch($('.more'));
+    const v = $('.media video'), b = $('.play'), show = () => { b.innerHTML = v.paused ? I.play : I.pause; b.setAttribute('aria-label', v.paused ? 'Play preview' : 'Pause preview'); };
+    v.onplay = v.onpause = show; show(); b.onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause()); if (moving) v.play().catch(() => {});
+    $$('[data-copy]').forEach((c) => { c.onclick = async () => { const ok = await copy(s.prompt); toast(ok ? 'Prompt copied' : 'Copying is blocked here. Select the text of the prompt below.'); if (ok) { c.style.minWidth = c.offsetWidth + 'px'; c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy prompt'; }, 1800); } }; });
+    $$('[data-tool]').forEach((a) => { a.onclick = () => { copy(s.prompt).then((ok) => toast(ok ? `Prompt copied. Paste it in ${a.dataset.tool}.` : 'Copying is blocked here. Select the text of the prompt below.')); }; });
+    $('[data-save]').onclick = (e) => { const k = saved.includes(s.id); saved = k ? saved.filter((x) => x !== s.id) : [s.id, ...saved]; store.set('saved', saved); count(); e.currentTarget.setAttribute('aria-pressed', !k); $('span', e.currentTarget).textContent = k ? 'Save' : 'Saved'; toast(k ? 'Removed from saved' : 'Saved in this browser'); };
+  }
+
+  /* ---------- moving between pages ---------- */
+  const here = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; } return h === 'main' ? last || 'all' : h || 'all'; };
+  function route(first) {
+    const h = here(), s = by(h); if (h === last) return; const back = by(last) && !s; eye.disconnect(); shut();
+    if (s) { if (last && !by(last)) gridY = scrollY; detail(s); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
+    if (!s) from = h; last = h; if (!first) main.focus({ preventScroll: true });
+  }
+  let from = 'all';
+  addEventListener('hashchange', () => route());
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // a tapped card dims and says so while its page gets ready, as long as the picture needs and never longer than a second
+  main.addEventListener('click', (e) => {
+    if (e.target.closest('[data-clear]')) { query = ''; $('#q').value = ''; last = ''; if (here() === 'all') { e.preventDefault(); route(); } return; }
+    const a = e.target.closest('.card'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); if (a.classList.contains('go')) return; a.classList.add('go'); const id = a.dataset.id, im = new Image(); im.src = `media/${id}-1.webp`;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms)); Promise.all([wait(calm.matches ? 0 : 480), Promise.race([im.decode().catch(() => {}), wait(1000)])]).then(() => { if (a.isConnected) location.hash = id; });
+  });
+
+  /* ---------- header ---------- */
+  const menu = $('#menu'), mb = $('#openMenu'), sf = $('#search'), sb = $('#openSearch'), q = $('#q');
+  const setMenu = (o) => { menu.hidden = !o; mb.setAttribute('aria-expanded', o); }, setSearch = (o) => { sf.hidden = !o; sb.setAttribute('aria-expanded', o); };
+  function shut() { setMenu(false); if (!query) setSearch(false); }
+  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all">All prompts<span>${S.length}</span></a>${CATS.map((c) => `<a href="#${c.toLowerCase()}">${c}<span>${S.filter((s) => s.cat === c).length}</span></a>`).join('')}<a href="#saved">Saved<span>${saved.length}</span></a><hr><button type="button" id="mv" aria-pressed="${moving}">Moving previews<span>${moving ? 'On' : 'Off'}</span></button></div>`; };
+  mb.onclick = () => { const o = menu.hidden; if (o) { drawMenu(); if (!query) setSearch(false); } setMenu(o); };
+  menu.onclick = (e) => {
+    if (e.target.closest('#mv')) { moving = !moving; store.set('moving', moving); drawMenu(); $('#mv').focus(); $$('.shot').forEach(run); const v = $('.media video'); if (v) moving ? v.play().catch(() => {}) : v.pause(); }
+    if (e.target.closest('a')) { query = ''; q.value = ''; setSearch(false); if (e.target.closest('a').hash.slice(1) === here()) { last = ''; route(); } setMenu(false); }
+  };
+  sb.onclick = () => { const o = sf.hidden; setMenu(false); setSearch(o); if (o) q.focus(); else if (query) { query = ''; q.value = ''; find(); } };
+  function find() { const h = here(); if (by(h)) { location.hash = 'all'; return; } last = h; eye.disconnect(); const keep = document.activeElement === q; gallery(h); scrollTo(0, 0); if (keep) q.focus({ preventScroll: true }); }
+  let ft; q.oninput = () => { query = q.value.trim(); clearTimeout(ft); ft = setTimeout(find, 140); };
+  sf.onsubmit = (e) => { e.preventDefault(); q.blur(); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!menu.hidden) { setMenu(false); mb.focus(); } else if (!sf.hidden) { sb.onclick(); sb.focus(); } } if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (sf.hidden) sb.onclick(); else q.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !e.target.closest('.menu,#openMenu')) setMenu(false); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) $$('.shot').forEach(run); });
+  count(); route(true);
+})();
