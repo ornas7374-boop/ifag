@@ -1,6 +1,6 @@
 (() => {
   const S = window.SITES, T = window.TOOLS, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const main = $('#main'), CATS = ['Product', 'Studio', 'Property', 'VR'], by = (id) => S.find((s) => s.id === id);
+  const main = $('#main'), CATS = ['Product', 'Studio', 'Property'], by = (id) => S.find((s) => s.id === id);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('nuskha-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('nuskha-' + k, JSON.stringify(v)); } catch { /* private mode: keep it for this visit only */ } } };

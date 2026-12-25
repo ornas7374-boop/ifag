@@ -176,22 +176,6 @@
   ]
  },
  {
-  "id": "studyverse",
-  "title": "StudyVerse: VR Study Room",
-  "cat": "VR",
-  "section": "Web app",
-  "builds": "VR room for Meta Quest",
-  "added": "Dec 20, 2026",
-  "live": "https://claude.ai/artifact/8nydS7HEqoiVvP8edeKmEq",
-  "rec": "study",
-  "desc": "A desk with your own PDF as a real book, a notebook to write in, and five places to study: a room, an ocean balcony, a forest, a summit and orbit.",
-  "stack": [
-   "WebXR",
-   "IWSDK",
-   "TypeScript"
-  ]
- },
- {
   "id": "43-coffee",
   "title": "43 Coffee: Bean to Cup Scroll",
   "cat": "Product",
