@@ -9,7 +9,7 @@ window.SYSTEM = (() => {
   // what Claude answers for a visitor's picture is checked field by field
   function tidy(d) {
     if (!d || typeof d !== 'object') return null; const o = { card: num(d.card, 0, 40, 12), btn: num(d.btn, 0, 999, 8), h1: num(d.h1, 24, 140, 56) };
-    for (const k in ONE) o[k] = ONE[k].includes(d[k]) ? d[k] : ONE[k][k === 'space' ? 1 : 0]; for (const k of ['mood', 'layout', 'icons', 'pictures']) o[k] = str(d[k], 220); for (const k of ['bg', 'accent', 'text']) if (isHex(d[k])) o[k] = d[k].toLowerCase();
+    for (const k in ONE) o[k] = ONE[k].includes(d[k]) ? d[k] : ONE[k][k === 'space' ? 1 : 0]; for (const k of ['mood', 'layout', 'icons', 'light']) o[k] = str(d[k], 220); for (const k of ['bg', 'accent', 'text']) if (isHex(d[k])) o[k] = d[k].toLowerCase();
     return o.mood ? o : null;
   }
   const serif = (n) => /serif|playfair|newsreader|gilda|cinzel|spectral|crimson|caslon|oranienbaum|garamond|lora|bodoni|fraunces|cormorant|didone|italiana|old standard|marcellus/i.test(n) && !/sans/i.test(n);
@@ -89,19 +89,28 @@ ${S.map((v, i) => `  --space-${i + 1}: ${v}px;`).join('\n')}
 .tag { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius-button); font-size: var(--text-small); }`;
     const surf = { glass: 'See-through panels with a soft blur and a thin line.', flat: 'Solid panels, one step lighter than the background, no shadow.', glow: 'Solid panels with a coloured line and a soft glow.', plate: 'Solid panels with a double thin frame.', plain: 'No boxes. Space and thin lines separate the parts.' }[d.surface], bt = { solid: 'Filled with the accent colour.', gradient: 'Filled with a soft gradient of the accent.', outline: 'Only a line in the accent colour.', light: 'Filled with the light text colour.' }[d.button];
     const corner = (v) => (v === 0 ? 'square' : v > 40 ? 'fully round' : v + ' px');
-    const facts = [['Mood', d.mood], ['Type sizes', `Display ${h1}, title ${h2}, subtitle ${h3}, body 16, small 14 px. Headline line height ${lh}.`], ['Headline font', `${head.name} ${head.weight}. ${head.note || ''}`.trim() + (head.sure === 'low' ? ' Unsure match.' : '')], ['Body font', body.stand ? 'Inter, a calm stand-in. The headline font is hard to read in small text.' : `${body.name}, for paragraphs, buttons and labels.`], ['Spacing', `${S.join(', ')} px`], ['Corners', `Cards ${corner(d.card)}, buttons ${corner(d.btn)}`], ['Panels', surf], ['Buttons', `${bt} The second button is an outline.`], ['Layout', d.layout], ['Icons', d.icons], ['Pictures', d.pictures]].filter((f) => f[1]);
+    const facts = [['Mood', d.mood], ['Type sizes', `Display ${h1}, title ${h2}, subtitle ${h3}, body 16, small 14 px. Headline line height ${lh}.`], ['Headline font', `${head.name} ${head.weight}. ${head.note || ''}`.trim() + (head.sure === 'low' ? ' Unsure match.' : '')], ['Body font', body.stand ? 'Inter, a calm stand-in. The headline font is hard to read in small text.' : `${body.name}, for paragraphs, buttons and labels.`], ['Spacing', `${S.join(', ')} px`], ['Corners', `Cards ${corner(d.card)}, buttons ${corner(d.btn)}`], ['Panels', surf], ['Buttons', `${bt} The second button is an outline.`], ['Layout', d.layout], ['Icons', d.icons], ['Picture treatment', d.light]].filter((f) => f[1]);
     return { css, facts, fit: (100 / (Math.max(...(head.text || t.title).split(/\s+/).map((w) => w.length), 4) * ((caps ? .8 : .62) + Math.max(0, ls)))).toFixed(1), sample: { head: head.text || t.title, body: d.mood }, check: { text: contrast(text, bg), muted: contrast(muted, raised), button: d.button === 'light' ? contrast(onText, text) : d.button === 'outline' ? contrast(text, bg) : Math.min(contrast(on, accent), d.button === 'gradient' ? contrast(on, two) : 99) } };
   }
   function text(t, jobs) {
     const s = build(t, jobs), line = (x) => x.replace(/[\r\n]+/g, ' ');
-    return `# ${line(t.title)}: design system
+    return `# Design system
 
-Follow this system for every page and component. Use only these colours, fonts, sizes and corners.
+My project: [write what you are building and its name here]
+
+Build my project with this system. Follow it for every page and component. Use only these colours, fonts, sizes and corners.
+
+## Take the style, not the original
+- Take everything here: colours, type, spacing, corners, buttons, cards, layout and picture treatment.
+- This system comes from another design. Do not guess that design or rebuild its pictures, product, building, person, brand name or text.
+- The subject of every picture is my project. "Main picture" means a picture of my own subject, with its own shape, angle and place.
+- Use the pictures I attach. If I attach none, leave a plain labelled box in the right size and tell me which picture to put there.
+- Write new text for my project. If the project line above is empty, ask me before you design.
 
 ## Rules
 ${s.facts.map(([k, v]) => `- ${k}: ${line(v)}`).join('\n')}
 
-## Colours in the original design
+## Where each colour goes
 ${jobs.map((c) => `- ${c.hex}: ${c.job}`).join('\n')}
 
 ## Fonts
