@@ -2,7 +2,7 @@
 import json, os
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
-T = json.load(open('tools/templates.json')); C, W, H = 7, 224, 224
+T = json.load(open('tools/templates.json')); C, W, H = 8, 196, 196
 s = Image.new('RGB', (C * W, -(-len(T) // C) * H), '#777'); d = ImageDraw.Draw(s); f = ImageFont.load_default(26)
 for i, t in enumerate(T):
     x, y = i % C * W, i // C * H

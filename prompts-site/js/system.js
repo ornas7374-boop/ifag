@@ -12,8 +12,8 @@ window.SYSTEM = (() => {
     for (const k in ONE) o[k] = ONE[k].includes(d[k]) ? d[k] : ONE[k][k === 'space' ? 1 : 0]; for (const k of ['mood', 'layout', 'icons', 'pictures']) o[k] = str(d[k], 220); for (const k of ['bg', 'accent', 'text']) if (isHex(d[k])) o[k] = d[k].toLowerCase();
     return o.mood ? o : null;
   }
-  const serif = (n) => /serif|playfair|newsreader|gilda|cinzel|spectral|crimson|caslon|oranienbaum|garamond|lora|bodoni|fraunces|cormorant/i.test(n) && !/sans/i.test(n);
-  const SHOWY = /michroma|zen dots|anton|bebas|league gothic|great vibes|marker|kalam|caveat|cinzel|extra condensed|oranienbaum|orbitron|script|pacifico|lobster/i;   // fine in a headline, tiring in a paragraph
+  const serif = (n) => /serif|playfair|newsreader|gilda|cinzel|spectral|crimson|caslon|oranienbaum|garamond|lora|bodoni|fraunces|cormorant|didone|italiana/i.test(n) && !/sans/i.test(n);
+  const SHOWY = /michroma|zen dots|anton|bebas|league gothic|great vibes|marker|kalam|caveat|cinzel|extra condensed|oranienbaum|orbitron|didone|italiana|script|pacifico|lobster/i;   // fine in a headline, tiring in a paragraph
   const stack = (f) => `"${f.name}", ${serif(f.name) ? 'serif' : 'sans-serif'}`, weight = (f) => num(parseInt(f?.weight, 10), 100, 900, 400);
   function build(t, jobs) {
     const d = t.ds, of = (k) => jobs.find((c) => c.key === k)?.hex, bg = d.bg || of('background'); let text = d.text || of('text') || '#ffffff'; if (contrast(text, bg) < 4.5) text = best(bg, [text]);

@@ -1,5 +1,745 @@
 [
  {
+  "id": "smashx",
+  "title": "Smashx burger hero",
+  "kind": "Burger site",
+  "src": "media/templates/smashx.webp",
+  "w": 1150,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#070909",
+    "share": 60.3
+   },
+   {
+    "hex": "#262728",
+    "share": 14.3
+   },
+   {
+    "hex": "#663916",
+    "share": 8.2
+   },
+   {
+    "hex": "#a75717",
+    "share": 7.7
+   },
+   {
+    "hex": "#d3771a",
+    "share": 3.7
+   },
+   {
+    "hex": "#e6a709",
+    "share": 3.2
+   },
+   {
+    "hex": "#e7e8e8",
+    "share": 1.6
+   },
+   {
+    "hex": "#f3e305",
+    "share": 1
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Montserrat",
+    "weight": "600",
+    "note": "Sentence case, line height about 1.2, key words in yellow bold italic.",
+    "text": "Experience The Future of Smash Burgers",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Small, line height about 1.5.",
+    "text": "Smashed fresh on the flat-top",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 12,
+   "btn": 999,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Bold, fast and hungry; one electric yellow on black.",
+   "layout": "One giant product in the middle, headline left with a small video, choices in a column on the right.",
+   "icons": "Almost none; a play sign and tiny corner marks.",
+   "pictures": "One huge burger, lit from the side on dark stone.",
+   "bg": "#070909",
+   "accent": "#f3e305",
+   "text": "#e7e8e8"
+  }
+ },
+ {
+  "id": "larevi",
+  "title": "LaRevi green restaurant",
+  "kind": "Restaurant site",
+  "src": "media/templates/larevi.webp",
+  "w": 1150,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#112a27",
+    "share": 81.7
+   },
+   {
+    "hex": "#786857",
+    "share": 5.4
+   },
+   {
+    "hex": "#653919",
+    "share": 3.8
+   },
+   {
+    "hex": "#b48b67",
+    "share": 3.2
+   },
+   {
+    "hex": "#060707",
+    "share": 3.1
+   },
+   {
+    "hex": "#184c38",
+    "share": 1.3
+   },
+   {
+    "hex": "#d7baa6",
+    "share": 1
+   },
+   {
+    "hex": "#f5efe3",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Lora",
+    "weight": "400",
+    "note": "Sentence case, line height about 1.2, with a second word only outlined behind.",
+    "text": "LaExotic Dishes",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Jost",
+    "weight": "400",
+    "note": "Very small, line height about 1.6.",
+    "text": "Around the world, one plate at a time",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 2,
+   "button": "solid",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 56,
+   "mood": "Quiet, green and elegant; an evening out.",
+   "layout": "Photos and text overlap, big outlined words run behind, menus are simple lists with thin lines.",
+   "icons": "Round line badges and a small lotus.",
+   "pictures": "Dim restaurants, hands at work and plates in warm light.",
+   "bg": "#112a27",
+   "accent": "#b48b67",
+   "text": "#f5efe3"
+  }
+ },
+ {
+  "id": "elegance",
+  "title": "Where tastes meet elegance",
+  "kind": "Restaurant site",
+  "src": "media/templates/elegance.webp",
+  "w": 1096,
+  "h": 726,
+  "colors": [
+   {
+    "hex": "#040301",
+    "share": 36.3
+   },
+   {
+    "hex": "#191b24",
+    "share": 16.4
+   },
+   {
+    "hex": "#986439",
+    "share": 13.4
+   },
+   {
+    "hex": "#694728",
+    "share": 12
+   },
+   {
+    "hex": "#47280a",
+    "share": 11.5
+   },
+   {
+    "hex": "#c2895c",
+    "share": 7
+   },
+   {
+    "hex": "#e2b899",
+    "share": 1.8
+   },
+   {
+    "hex": "#f6e7d8",
+    "share": 1.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Antic Didone",
+    "weight": "400",
+    "note": "Thin tall capitals, line height about 1.1.",
+    "text": "WHERE TASTES MEETS ELEGANCE.",
+    "sure": "low"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 2,
+   "button": "outline",
+   "surface": "plain",
+   "line": "none",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Refined and slow; black with leather brown.",
+   "layout": "One centred line of text, dish photos float loosely around it.",
+   "icons": "None.",
+   "pictures": "Small square dishes on black, warm and close.",
+   "bg": "#040301",
+   "accent": "#c2895c",
+   "text": "#f6e7d8"
+  }
+ },
+ {
+  "id": "nocturne",
+  "title": "The Nocturne late dining",
+  "kind": "Restaurant mobile site",
+  "src": "media/templates/nocturne.webp",
+  "w": 1150,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#0a0504",
+    "share": 71.1
+   },
+   {
+    "hex": "#371607",
+    "share": 14.6
+   },
+   {
+    "hex": "#393837",
+    "share": 4.7
+   },
+   {
+    "hex": "#74350c",
+    "share": 4.1
+   },
+   {
+    "hex": "#a87827",
+    "share": 2.8
+   },
+   {
+    "hex": "#fefefe",
+    "share": 1.2
+   },
+   {
+    "hex": "#fce14f",
+    "share": 1.1
+   },
+   {
+    "hex": "#dad1cc",
+    "share": 0.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Italiana",
+    "weight": "400",
+    "note": "Sentence case with joined letters, line height about 1.05.",
+    "text": "Where Time Slows.",
+    "sure": "low"
+   },
+   {
+    "role": "Body",
+    "name": "Inter",
+    "weight": "300",
+    "note": "Light and grey, line height about 1.5. Menu words in capitals with wide tracking.",
+    "text": "Dining after dark is a ritual",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 0,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "airy",
+   "h1": 56,
+   "mood": "A ritual after dark; candle glow and smoke.",
+   "layout": "Phone pages: thin menu line, one glowing shape or photo, large text, then a booking form.",
+   "icons": "Hairline icons before each field.",
+   "pictures": "Fire, wine and food coming out of the dark.",
+   "bg": "#0a0504",
+   "accent": "#fce14f",
+   "text": "#fefefe"
+  }
+ },
+ {
+  "id": "coffeedark",
+  "title": "Dark cappuccino app",
+  "kind": "Coffee app",
+  "src": "media/templates/coffeedark.webp",
+  "w": 1150,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#6b6766",
+    "share": 49.7
+   },
+   {
+    "hex": "#0c1015",
+    "share": 30.8
+   },
+   {
+    "hex": "#763c25",
+    "share": 7.8
+   },
+   {
+    "hex": "#47271a",
+    "share": 5.6
+   },
+   {
+    "hex": "#d27842",
+    "share": 2.4
+   },
+   {
+    "hex": "#dce3e6",
+    "share": 2.4
+   },
+   {
+    "hex": "#d9b698",
+    "share": 0.7
+   },
+   {
+    "hex": "#979898",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles, prices and body",
+    "name": "Plus Jakarta Sans",
+    "weight": "600",
+    "note": "Titles at 600, line height about 1.25, body at 400.",
+    "text": "Find the best coffee for you",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 18,
+   "btn": 14,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 32,
+   "mood": "Warm and modern; orange on blue black.",
+   "layout": "App screens: title, search, tabs, two product cards, then a wide card and a bottom menu.",
+   "icons": "Solid grey icons in soft squares, orange when active.",
+   "pictures": "Cups from above on warm wood.",
+   "bg": "#0c1015",
+   "accent": "#d27842",
+   "text": "#ffffff"
+  }
+ },
+ {
+  "id": "exotic",
+  "title": "Exotic coffee splash app",
+  "kind": "Coffee app",
+  "src": "media/templates/exotic.webp",
+  "w": 1150,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#181818",
+    "share": 59.9
+   },
+   {
+    "hex": "#030303",
+    "share": 16.8
+   },
+   {
+    "hex": "#eceef0",
+    "share": 14.2
+   },
+   {
+    "hex": "#b2ada6",
+    "share": 3.2
+   },
+   {
+    "hex": "#562b18",
+    "share": 2.5
+   },
+   {
+    "hex": "#885935",
+    "share": 1.9
+   },
+   {
+    "hex": "#f6c899",
+    "share": 0.9
+   },
+   {
+    "hex": "#c28129",
+    "share": 0.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles and prices",
+    "name": "Bodoni Moda",
+    "weight": "500",
+    "note": "High contrast, sentence case, line height about 1.1.",
+    "text": "Coffee Popular Product",
+    "sure": "low"
+   },
+   {
+    "role": "Small text and body",
+    "name": "Manrope",
+    "weight": "400",
+    "note": "Thin and grey, line height about 1.4.",
+    "text": "Made with more foam",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 12,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 52,
+   "mood": "Playful and refined; splashing coffee.",
+   "layout": "Welcome screen with one big cup, then arched cards with the cup rising out of the top.",
+   "icons": "Thin white line icons, gold plus buttons.",
+   "pictures": "Cut-out cups, splashes and flying beans.",
+   "bg": "#030303",
+   "accent": "#c28129",
+   "text": "#eceef0"
+  }
+ },
+ {
+  "id": "welcomejapan",
+  "title": "Welcome to Japan",
+  "kind": "Travel site",
+  "src": "media/templates/welcomejapan.webp",
+  "w": 1036,
+  "h": 674,
+  "colors": [
+   {
+    "hex": "#8898a8",
+    "share": 33.6
+   },
+   {
+    "hex": "#181618",
+    "share": 33.4
+   },
+   {
+    "hex": "#383538",
+    "share": 8.6
+   },
+   {
+    "hex": "#e9c8c7",
+    "share": 8.4
+   },
+   {
+    "hex": "#a36a69",
+    "share": 7.9
+   },
+   {
+    "hex": "#fdfcfc",
+    "share": 5.5
+   },
+   {
+    "hex": "#78351a",
+    "share": 2.3
+   },
+   {
+    "hex": "#d52827",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Nunito Sans",
+    "weight": "800",
+    "note": "Capitals, line height about 1. The line below has very wide spacing.",
+    "text": "WELCOME",
+    "sure": "medium"
+   },
+   {
+    "role": "Accent word",
+    "name": "Kaushan Script",
+    "weight": "400",
+    "note": "One brush word laid over the headline.",
+    "text": "Japan",
+    "sure": "low"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Nunito Sans",
+    "weight": "400",
+    "note": "Small, line height about 1.4.",
+    "text": "Explore festivals",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 4,
+   "button": "solid",
+   "surface": "plain",
+   "line": "none",
+   "space": "airy",
+   "h1": 96,
+   "mood": "Wide, calm and inviting; autumn at dusk.",
+   "layout": "One full photo, a centred headline, then three short texts along the bottom.",
+   "icons": "None; one red circle replaces a letter.",
+   "pictures": "A wide landscape with a temple, pink sky and red leaves.",
+   "bg": "#181618",
+   "accent": "#d52827",
+   "text": "#fdfcfc"
+  }
+ },
+ {
+  "id": "wisetravel",
+  "title": "WiseTravel booking",
+  "kind": "Travel site",
+  "src": "media/templates/wisetravel.webp",
+  "w": 1150,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#010202",
+    "share": 33.8
+   },
+   {
+    "hex": "#151c38",
+    "share": 18.2
+   },
+   {
+    "hex": "#00affe",
+    "share": 17
+   },
+   {
+    "hex": "#068b94",
+    "share": 10.5
+   },
+   {
+    "hex": "#175a8a",
+    "share": 6.9
+   },
+   {
+    "hex": "#363839",
+    "share": 6.9
+   },
+   {
+    "hex": "#d7d8d9",
+    "share": 4.9
+   },
+   {
+    "hex": "#f57629",
+    "share": 1.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Outfit",
+    "weight": "800",
+    "note": "Capitals, line height about 1.4.",
+    "text": "A JOURNEY OF DISCOVERY",
+    "sure": "medium"
+   },
+   {
+    "role": "Subtitles and body",
+    "name": "Poppins",
+    "weight": "400",
+    "note": "Subtitles at 500, body small, line height about 1.6.",
+    "text": "Explore our journey",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 6,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Clear and adventurous; bright blue on black.",
+   "layout": "Hero photo with a booking bar on top, a service list beside a photo, then rows of places.",
+   "icons": "Simple blue icons in dark circles.",
+   "pictures": "Bright mountains, lakes and cities with rounded corners.",
+   "bg": "#010202",
+   "accent": "#00affe",
+   "text": "#d7d8d9"
+  }
+ },
+ {
+  "id": "landzy",
+  "title": "Landzy purple dashboard",
+  "kind": "Dashboard",
+  "src": "media/templates/landzy.webp",
+  "w": 1150,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#010103",
+    "share": 50
+   },
+   {
+    "hex": "#231726",
+    "share": 22.3
+   },
+   {
+    "hex": "#c9cada",
+    "share": 11
+   },
+   {
+    "hex": "#4b2554",
+    "share": 6.8
+   },
+   {
+    "hex": "#a57ebc",
+    "share": 6.6
+   },
+   {
+    "hex": "#56545a",
+    "share": 1.9
+   },
+   {
+    "hex": "#812d97",
+    "share": 1.1
+   },
+   {
+    "hex": "#b22ad4",
+    "share": 0.4
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Numbers, titles and menu",
+    "name": "Inter",
+    "weight": "600",
+    "note": "Numbers at 600, menu at 400, line height about 1.3.",
+    "text": "$32,520.01 Overview",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 8,
+   "button": "gradient",
+   "surface": "glow",
+   "line": "light",
+   "space": "tight",
+   "h1": 36,
+   "mood": "Focused and slightly magical; purple light on black.",
+   "layout": "Side menu, one large overview card, then three small number cards and tables.",
+   "icons": "Grey line icons; small purple balls for the numbers.",
+   "pictures": "No photos; purple charts that fade to black.",
+   "bg": "#010103",
+   "accent": "#b22ad4",
+   "text": "#f2eff5"
+  }
+ },
+ {
+  "id": "mirabel",
+  "title": "Mirabel horror game",
+  "kind": "Game site",
+  "src": "media/templates/mirabel.webp",
+  "w": 1254,
+  "h": 706,
+  "colors": [
+   {
+    "hex": "#000000",
+    "share": 35.6
+   },
+   {
+    "hex": "#141517",
+    "share": 17.3
+   },
+   {
+    "hex": "#d5d7d9",
+    "share": 12.6
+   },
+   {
+    "hex": "#fbfcfc",
+    "share": 10.3
+   },
+   {
+    "hex": "#454749",
+    "share": 9.5
+   },
+   {
+    "hex": "#a6a8a9",
+    "share": 8.2
+   },
+   {
+    "hex": "#767879",
+    "share": 6.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Anton",
+    "weight": "400",
+    "note": "Huge capitals stacked one word per line, line height about 1.05.",
+    "text": "THEY SHALL NOT HEAR",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Small, line height about 1.2, menu in lower case.",
+    "text": "A single player horror game",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 0,
+   "button": "light",
+   "surface": "plain",
+   "line": "none",
+   "space": "airy",
+   "h1": 120,
+   "mood": "Silent, tense and stark.",
+   "layout": "One huge stacked headline across a photo, menu low on the left, short text on the right.",
+   "icons": "A single arrow.",
+   "pictures": "One black and white photo with a frightening shape behind glass.",
+   "bg": "#000000",
+   "accent": "#a6a8a9",
+   "text": "#fbfcfc"
+  }
+ },
+ {
   "id": "nightphone",
   "title": "Night forest phone theme",
   "kind": "Phone theme",
