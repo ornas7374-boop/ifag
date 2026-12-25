@@ -58,7 +58,7 @@
     const cat = CATS.find((c) => c.toLowerCase() === view), sv = view === 'saved';
     let list = sv ? saved.map(by) : cat ? S.filter((s) => s.cat === cat) : S; if (query) list = list.filter(match);
     const chip = (h, n, on) => `<a class="chip" href="#${h}"${on ? ' aria-current="page"' : ''}>${n}</a>`;
-    main.innerHTML = `<div class="in"><div class="top"><h1>${sv ? 'Saved prompts' : 'Moving websites, and the prompt behind each one'}</h1><a class="ghost pic" href="#image">${I.pic}Get a prompt from your image</a><nav class="chips" aria-label="Categories">${chip('all', 'All', !cat && !sv)}${CATS.map((c) => chip(c.toLowerCase(), c, c === cat)).join('')}</nav></div><div id="list"></div></div>`;
+    main.innerHTML = `<div class="in"><div class="top"><h1>${sv ? 'Saved prompts' : 'Moving websites, and the prompt behind each one'}</h1><a class="ghost pic" href="#image">${I.pic}Get a prompt from your image</a><nav class="chips" aria-label="Categories">${chip('all', 'All', !cat && !sv)}${CATS.map((c) => chip(c.toLowerCase(), c, c === cat)).join('')}${chip('templates', 'Templates')}</nav></div><div id="list"></div></div>`;
     fill(list, sv); document.title = 'Nuskha: website prompt library';
   }
   function fill(list, sv) {
@@ -188,19 +188,23 @@
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { W.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { W.done = half + '\n'; W.msg += ' The part already written is kept, but it is not complete.'; } }
     } finally { W.busy = null; W.text = ''; face(); show(); }
   }
-  const give = (f) => (by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
+  const give = (f) => (tpl(here()) ? Q.add(f) : by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
   addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); give(f); } });
   addEventListener('dragover', (e) => e.preventDefault());
   addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) give(f); });
 
+  /* ---------- templates: design pictures with their colours and fonts ---------- */
+  const Q = window.TEMPLATE_PAGES({ $, $$, main, esc, copy, toast, store, I, P, watch, seeds: window.TEMPLATES, useInPrompt: (f) => { if (W.busy) { toast('A prompt is still being written.'); return; } W.kind = 'website'; take(f); } });
+  const tpl = (h) => h === 'templates' || h.startsWith('template/');
+
   /* ---------- moving between pages ---------- */
   const here = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; } return h === 'main' ? last || 'all' : h || 'all'; };
   function route(first) {
-    const h = here(), s = by(h); if (h === last) return; const back = (by(last) || last === 'image') && !s; eye.disconnect(); shut();
-    if (s || h === 'image') { if (last && !by(last) && last !== 'image') gridY = scrollY; s ? detail(s) : fromImage(); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
-    if (!s && h !== 'image') from = h; last = h; if (!first) main.focus({ preventScroll: true });
+    const h = here(), s = by(h); if (h === last) return; const side = h === 'image' || tpl(h), back = (by(last) || last === 'image' || tpl(last)) && !s; eye.disconnect(); shut();
+    if (s || side) { if (last && !by(last) && last !== 'image' && !tpl(last)) gridY = scrollY; s ? detail(s) : h === 'image' ? fromImage() : h === 'templates' ? Q.list() : Q.one(h.slice(9)); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
+    if (!s && !side) from = h; last = h; if (!first) main.focus({ preventScroll: true });
   }
-  let from = 'all';
+  let from = 'all'; window.__Q = Q;
   addEventListener('hashchange', () => route());
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   // a tapped card dims and says so while its page gets ready, as long as the picture needs and never longer than a second
@@ -215,14 +219,14 @@
   const menu = $('#menu'), mb = $('#openMenu'), sf = $('#search'), sb = $('#openSearch'), q = $('#q');
   const setMenu = (o) => { menu.hidden = !o; mb.setAttribute('aria-expanded', o); }, setSearch = (o) => { sf.hidden = !o; sb.setAttribute('aria-expanded', o); };
   function shut() { setMenu(false); if (!query) setSearch(false); }
-  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all">All prompts<span>${S.length}</span></a>${CATS.map((c) => `<a href="#${c.toLowerCase()}">${c}<span>${S.filter((s) => s.cat === c).length}</span></a>`).join('')}<a href="#saved">Saved<span>${saved.length}</span></a><a href="#image">From your image</a><hr><button type="button" id="mv" aria-pressed="${moving}">Moving previews<span>${moving ? 'On' : 'Off'}</span></button></div>`; };
+  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all">All prompts<span>${S.length}</span></a>${CATS.map((c) => `<a href="#${c.toLowerCase()}">${c}<span>${S.filter((s) => s.cat === c).length}</span></a>`).join('')}<a href="#saved">Saved<span>${saved.length}</span></a><a href="#templates">Templates<span>${Q.count()}</span></a><a href="#image">From your image</a><hr><button type="button" id="mv" aria-pressed="${moving}">Moving previews<span>${moving ? 'On' : 'Off'}</span></button></div>`; };
   mb.onclick = () => { const o = menu.hidden; if (o) { drawMenu(); if (!query) setSearch(false); } setMenu(o); };
   menu.onclick = (e) => {
     if (e.target.closest('#mv')) { moving = !moving; store.set('moving', moving); drawMenu(); $('#mv').focus(); $$('.shot').forEach(run); const v = $('.media video'); if (v) moving ? v.play().catch(() => {}) : v.pause(); }
     if (e.target.closest('a')) { query = ''; q.value = ''; setSearch(false); if (e.target.closest('a').hash.slice(1) === here()) { last = ''; route(); } setMenu(false); }
   };
   sb.onclick = () => { const o = sf.hidden; setMenu(false); setSearch(o); if (o) q.focus(); else if (query) { query = ''; q.value = ''; find(); } };
-  function find() { const h = here(); if (by(h) || h === 'image') { location.hash = 'all'; return; } last = h; eye.disconnect(); const keep = document.activeElement === q; gallery(h); scrollTo(0, 0); if (keep) q.focus({ preventScroll: true }); }
+  function find() { const h = here(); if (by(h) || h === 'image' || tpl(h)) { location.hash = 'all'; return; } last = h; eye.disconnect(); const keep = document.activeElement === q; gallery(h); scrollTo(0, 0); if (keep) q.focus({ preventScroll: true }); }
   let ft; q.oninput = () => { query = q.value.trim(); clearTimeout(ft); ft = setTimeout(find, 140); };
   sf.onsubmit = (e) => { e.preventDefault(); q.blur(); };
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!menu.hidden) { setMenu(false); mb.focus(); } else if (!sf.hidden) { sb.onclick(); sb.focus(); } } if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (sf.hidden) sb.onclick(); else q.focus(); } });
