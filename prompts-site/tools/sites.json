@@ -1,5 +1,21 @@
 [
  {
+  "id": "hamsa",
+  "title": "Hamsa Pro: Earbuds Scroll Film",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film with a buy panel",
+  "added": "Dec 25, 2026",
+  "live": "https://claude.ai/artifact/M8dYKZUsFJ56QhPpXGkVdK",
+  "rec": "hamsa",
+  "desc": "A charging case opens in a dark cave, the buds fly past wet rock, turn in a white room and land on a stage, where you choose a colour and order.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
   "id": "barq",
   "title": "Barq: Opal Ring Film and Shop",
   "cat": "Product",

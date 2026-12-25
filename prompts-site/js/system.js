@@ -157,12 +157,18 @@ ${s.css}
 `;
   }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // template fonts come in one file, fetched the first time a preview is shown; only the families in use are set up
+  let pack; const ready = new Set();
+  function faces(css) {
+    pack ||= fetch('fonts/pack.bin').then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => { const n = new DataView(b).getUint32(0, true); return { b, at: 4 + n, list: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) }; });
+    pack.then(({ b, at, list }) => list.forEach(([family, weight, style, from, size], i) => { if (ready.has(i) || !css.includes(family)) return; ready.add(i); document.fonts.add(new FontFace(family, b.slice(at + from, at + from + size), { weight, style })); })).catch(() => { pack = null; });
+  }
   // the preview lives in its own root, so it runs exactly the copied CSS and nothing leaks out
   function show(host, t, jobs, title) {
     const s = build(t, jobs), r = host.shadowRoot || host.attachShadow({ mode: 'open' }), st = document.createElement('style'), box = document.createElement('div');
     st.textContent = s.css.replace(':root', ':host') + '\n.page{padding:var(--space-6) var(--space-5);border-radius:16px;overflow:hidden}.row{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}.two{display:grid;gap:var(--space-4);margin-top:var(--space-6)}@container (min-width:460px){.two{grid-template-columns:1fr 1fr}}p{margin:var(--space-3) 0 0}.card .field{margin-top:var(--space-3)}.tag+.h3{margin-top:var(--space-3)}.latin{margin:var(--space-3) 0 0;font-size:var(--text-h3);line-height:1.3;text-align:start}';
     box.className = 'page'; box.dir = 'rtl'; box.lang = 'ar'; box.innerHTML = `<div class="display">${esc(title || t.title)}</div>${t.fonts?.length ? `<p class="latin" dir="ltr" lang="en" style='${s.latin}'>${esc(s.sample.head)}</p>` : ''}<p class="muted">${esc(t.ds.mood_ar || '')}</p><div class="row"><button class="button" type="button">الزر الرئيسي</button><button class="button second" type="button">زر ثاني</button></div><div class="two"><div class="card"><span class="tag">تصنيف</span><p class="h3">عنوان البطاقة</p><p class="muted">نص داخل البطاقة.</p></div><div class="card"><p class="h3" style="margin:0">نموذج</p><input class="field" aria-label="خانة تجربة" placeholder="إيميلك"></div></div>`;
-    r.replaceChildren(st, box); return s;
+    r.replaceChildren(st, box); faces(st.textContent + s.latin); return s;
   }
   return { build, text, show, tidy };
 })();
