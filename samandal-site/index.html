@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Samandal: organic energy</title>
+<meta name="claude:search" content="Samandal is a concept storefront for a plant-based energy drink: a living rainforest waterfall behind frosted glass panels, a 3D can on a mossy rock that turns with the pointer, ingredients, vitamins, nutrition facts and a working cart.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Organic energy that's good for you and the planet.">
+<meta name="theme-color" content="#12291f">
+<link rel="icon" href="img/face.svg">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#ingredients">Skip to content</a>
+<div class="scene" aria-hidden="true"><canvas id="scene"></canvas></div>
+<header class="nav glass" id="nav"></header>
+<main>
+<section class="hero" id="top">
+  <div class="can" id="can"><canvas id="canvas" role="img" aria-label="A green Samandal can with water drops, standing on a mossy rock"></canvas><i class="shine" id="shine"></i></div><i class="foot" id="foot"></i>
+  <div class="say">
+    <h1><span>Nature</span><span>fuels</span><span class="sage">greatness</span></h1>
+    <div class="rule c"><i data-i="leaf"></i></div>
+    <p class="c">Organic energy that’s good for you and the planet.</p>
+    <div class="btns c"><button class="btn fill" data-open="cart">Shop now <i data-i="arrow"></i></button><a class="btn line" href="#ingredients">Learn more</a></div>
+  </div>
+  <ul class="badges glass" id="badges"><li><b data-i="leaf"></b>Certified<br>organic</li><li><b data-i="sprout"></b>Plant<br>powered</li><li><b data-i="cube"></b>Zero<br>sugar</li></ul>
+</section>
+<section class="panel glass src" id="ingredients"><h2>Sourced from nature</h2><div class="rule wide"><i data-i="leaf"></i></div><ul class="items" id="items" tabindex="0" aria-label="Ingredients"></ul></section>
+<section class="cards" id="about" aria-label="Why Samandal"></section>
+<section class="panel glass vit" id="science">
+  <div class="vt"><h2>Essential vitamins.<br>Naturally delivered.</h2><div class="rule"><i data-i="leaf"></i></div><p>Packed with essential vitamins to support your active lifestyle and immune health.</p><button class="btn fill sq" data-open="facts">View nutrition facts</button></div>
+  <ul class="rings" id="rings"></ul>
+</section>
+</main>
+<footer class="end" id="end"></footer>
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+<p class="toast" id="toast" role="status"></p>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
