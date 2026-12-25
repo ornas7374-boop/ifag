@@ -1,5 +1,625 @@
 [
  {
+  "id": "nightphone",
+  "title": "Night forest phone theme",
+  "kind": "Phone theme",
+  "src": "media/templates/nightphone.webp",
+  "w": 1199,
+  "h": 1299,
+  "colors": [
+   {
+    "hex": "#040506",
+    "share": 37.1
+   },
+   {
+    "hex": "#1c2327",
+    "share": 27
+   },
+   {
+    "hex": "#3a4349",
+    "share": 7.6
+   },
+   {
+    "hex": "#cad6e3",
+    "share": 7.1
+   },
+   {
+    "hex": "#9daec1",
+    "share": 6.7
+   },
+   {
+    "hex": "#6f8192",
+    "share": 6.4
+   },
+   {
+    "hex": "#5e605f",
+    "share": 5.2
+   },
+   {
+    "hex": "#fbfdfd",
+    "share": 2.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Clock",
+    "name": "Sofia Sans Extra Condensed",
+    "weight": "400",
+    "note": "Very tall glass numbers from the phone itself, stretched. This is only a similar shape.",
+    "text": "20:22",
+    "sure": "low"
+   },
+   {
+    "role": "Labels",
+    "name": "Inter",
+    "weight": "600",
+    "note": "Small white labels under the icons.",
+    "text": "Color Widgets",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "nightforge",
+  "title": "Nightforge dark fantasy",
+  "kind": "Game site",
+  "src": "media/templates/nightforge.webp",
+  "w": 1000,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#0a0a0c",
+    "share": 58.9
+   },
+   {
+    "hex": "#363738",
+    "share": 27.2
+   },
+   {
+    "hex": "#676768",
+    "share": 9.3
+   },
+   {
+    "hex": "#7a9aa3",
+    "share": 2.3
+   },
+   {
+    "hex": "#c59c88",
+    "share": 1.3
+   },
+   {
+    "hex": "#dad2ca",
+    "share": 0.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Cinzel",
+    "weight": "500",
+    "note": "Capitals with wide tracking and a metal finish, line height about 1.1.",
+    "text": "ENTER VESPERA",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Spectral",
+    "weight": "500",
+    "note": "Sentence case, slightly wide tracking, line height about 1.4.",
+    "text": "A realm shaped by oath",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "metacognition",
+  "title": "Metacognition brain poster",
+  "kind": "Poster",
+  "src": "media/templates/metacognition.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#171617",
+    "share": 60.3
+   },
+   {
+    "hex": "#373637",
+    "share": 30.5
+   },
+   {
+    "hex": "#686666",
+    "share": 5.6
+   },
+   {
+    "hex": "#888686",
+    "share": 2.5
+   },
+   {
+    "hex": "#b3ada8",
+    "share": 0.9
+   },
+   {
+    "hex": "#d8d6d6",
+    "share": 0.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Title and labels",
+    "name": "Barlow",
+    "weight": "300",
+    "note": "Thin capitals with very wide tracking, about 0.4em.",
+    "text": "METACOGNITION",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "burgerapp",
+  "title": "Glass burger app",
+  "kind": "Food app",
+  "src": "media/templates/burgerapp.webp",
+  "w": 736,
+  "h": 1104,
+  "colors": [
+   {
+    "hex": "#161416",
+    "share": 39.5
+   },
+   {
+    "hex": "#373536",
+    "share": 33.7
+   },
+   {
+    "hex": "#975837",
+    "share": 8.7
+   },
+   {
+    "hex": "#585556",
+    "share": 6.9
+   },
+   {
+    "hex": "#772909",
+    "share": 5.1
+   },
+   {
+    "hex": "#f47706",
+    "share": 3.3
+   },
+   {
+    "hex": "#e9b667",
+    "share": 2.2
+   },
+   {
+    "hex": "#e9e7e7",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles, prices and body",
+    "name": "Inter",
+    "weight": "600",
+    "note": "Titles at 600 with tight tracking, body at 400.",
+    "text": "Good Food Good Mood!",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "coffeeapp",
+  "title": "Brown coffee shop app",
+  "kind": "Cafe app",
+  "src": "media/templates/coffeeapp.webp",
+  "w": 1199,
+  "h": 864,
+  "colors": [
+   {
+    "hex": "#746253",
+    "share": 43.7
+   },
+   {
+    "hex": "#1a120b",
+    "share": 38.1
+   },
+   {
+    "hex": "#463628",
+    "share": 10.3
+   },
+   {
+    "hex": "#d5a576",
+    "share": 3.8
+   },
+   {
+    "hex": "#b67839",
+    "share": 2.7
+   },
+   {
+    "hex": "#ead4b9",
+    "share": 1.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles, prices and body",
+    "name": "Inter",
+    "weight": "600",
+    "note": "Titles at 600, line height about 1.05, body at 400.",
+    "text": "Coffee Shop",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "beancup",
+  "title": "Bean Cup bakery and coffee",
+  "kind": "Cafe site",
+  "src": "media/templates/beancup.webp",
+  "w": 1200,
+  "h": 2203,
+  "colors": [
+   {
+    "hex": "#37251a",
+    "share": 44.2
+   },
+   {
+    "hex": "#675748",
+    "share": 29.6
+   },
+   {
+    "hex": "#978778",
+    "share": 7.2
+   },
+   {
+    "hex": "#080504",
+    "share": 6.5
+   },
+   {
+    "hex": "#e7ba87",
+    "share": 4.9
+   },
+   {
+    "hex": "#ece5d8",
+    "share": 4.3
+   },
+   {
+    "hex": "#a85c16",
+    "share": 2
+   },
+   {
+    "hex": "#d4863a",
+    "share": 1.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Oranienbaum",
+    "weight": "400",
+    "note": "Narrow capitals with wide word spaces. Has Cyrillic.",
+    "text": "BEAN CUP",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "PT Serif",
+    "weight": "400",
+    "note": "Small, line height about 1.4. Has Cyrillic.",
+    "text": "Fresh pastry every day",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "chopstix",
+  "title": "ChopStix noodle house",
+  "kind": "Restaurant site",
+  "src": "media/templates/chopstix.webp",
+  "w": 887,
+  "h": 1774,
+  "colors": [
+   {
+    "hex": "#060403",
+    "share": 71.5
+   },
+   {
+    "hex": "#292726",
+    "share": 15.1
+   },
+   {
+    "hex": "#585756",
+    "share": 3.3
+   },
+   {
+    "hex": "#871a06",
+    "share": 3.1
+   },
+   {
+    "hex": "#896429",
+    "share": 3.1
+   },
+   {
+    "hex": "#d9963a",
+    "share": 2.3
+   },
+   {
+    "hex": "#c65808",
+    "share": 1.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Libre Caslon Text",
+    "weight": "400",
+    "note": "Capitals with slightly wide tracking, line height about 1.1.",
+    "text": "WOK’D TO PERFECTION",
+    "sure": "medium"
+   },
+   {
+    "role": "Accent line",
+    "name": "Caveat",
+    "weight": "400",
+    "note": "One handwritten line in gold under the headline.",
+    "text": "Taste the real food",
+    "sure": "low"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Figtree",
+    "weight": "400",
+    "note": "Line height about 1.7.",
+    "text": "Bold flavors, fresh ingredients",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "tastyhouse",
+  "title": "Tasty House restaurant",
+  "kind": "Restaurant site and app",
+  "src": "media/templates/tastyhouse.webp",
+  "w": 1024,
+  "h": 1536,
+  "colors": [
+   {
+    "hex": "#090806",
+    "share": 66.6
+   },
+   {
+    "hex": "#372518",
+    "share": 14.8
+   },
+   {
+    "hex": "#494746",
+    "share": 7.1
+   },
+   {
+    "hex": "#c76607",
+    "share": 5
+   },
+   {
+    "hex": "#751905",
+    "share": 3.5
+   },
+   {
+    "hex": "#daa547",
+    "share": 1.8
+   },
+   {
+    "hex": "#fcfafa",
+    "share": 0.7
+   },
+   {
+    "hex": "#dad0be",
+    "share": 0.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Crimson Text",
+    "weight": "600",
+    "note": "Capitals with a larger first letter, line height about 1.1.",
+    "text": "GOOD FOOD GOOD MOOD",
+    "sure": "medium"
+   },
+   {
+    "role": "Second title",
+    "name": "Montserrat",
+    "weight": "700",
+    "note": "Gold capitals with slightly wide tracking.",
+    "text": "WEBSITE DESIGN",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Figtree",
+    "weight": "400",
+    "note": "Menu in capitals, line height about 1.6.",
+    "text": "Warm ambience and great service",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "agenvo",
+  "title": "Agenvo architecture studio",
+  "kind": "Architecture site",
+  "src": "media/templates/agenvo.webp",
+  "w": 736,
+  "h": 1104,
+  "colors": [
+   {
+    "hex": "#181417",
+    "share": 51.8
+   },
+   {
+    "hex": "#393537",
+    "share": 25.2
+   },
+   {
+    "hex": "#675b56",
+    "share": 13.1
+   },
+   {
+    "hex": "#978a86",
+    "share": 3.7
+   },
+   {
+    "hex": "#a5652b",
+    "share": 3
+   },
+   {
+    "hex": "#d59958",
+    "share": 1.6
+   },
+   {
+    "hex": "#e7c3a4",
+    "share": 1.3
+   },
+   {
+    "hex": "#f9f1e4",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Newsreader",
+    "weight": "400",
+    "note": "Sentence case, tight tracking, line height about 1.2, one word in gold.",
+    "text": "Advancing Architectural Excellence",
+    "sure": "medium"
+   },
+   {
+    "role": "Subtitles and body",
+    "name": "Figtree",
+    "weight": "500",
+    "note": "Subtitles at 500, body at 400.",
+    "text": "Visionary Conceptual Designs",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "lindenau",
+  "title": "Lindenau night villa",
+  "kind": "Architecture site",
+  "src": "media/templates/lindenau.webp",
+  "w": 1000,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#080809",
+    "share": 54.7
+   },
+   {
+    "hex": "#182737",
+    "share": 15.3
+   },
+   {
+    "hex": "#4a4446",
+    "share": 13.7
+   },
+   {
+    "hex": "#696566",
+    "share": 5.9
+   },
+   {
+    "hex": "#b7661c",
+    "share": 3.7
+   },
+   {
+    "hex": "#a89688",
+    "share": 3
+   },
+   {
+    "hex": "#f29c3a",
+    "share": 2.7
+   },
+   {
+    "hex": "#fad489",
+    "share": 1
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Gilda Display",
+    "weight": "400",
+    "note": "Sentence case, tight tracking, line height about 1.05.",
+    "text": "Räume, die bleiben",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Mulish",
+    "weight": "300",
+    "note": "Light, line height about 1.4. Small titles in capitals with wide tracking.",
+    "text": "Individuelle Architektur",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "askhome",
+  "title": "Ask Home forest houses",
+  "kind": "Presentation",
+  "src": "media/templates/askhome.webp",
+  "w": 1200,
+  "h": 2133,
+  "colors": [
+   {
+    "hex": "#191913",
+    "share": 62.7
+   },
+   {
+    "hex": "#46453a",
+    "share": 19.6
+   },
+   {
+    "hex": "#6d7269",
+    "share": 8.5
+   },
+   {
+    "hex": "#a98359",
+    "share": 3.9
+   },
+   {
+    "hex": "#ebe9e4",
+    "share": 2.4
+   },
+   {
+    "hex": "#b8b5aa",
+    "share": 1.6
+   },
+   {
+    "hex": "#995419",
+    "share": 1.4
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Michroma",
+    "weight": "400",
+    "note": "Very wide square capitals. It has no Cyrillic, so use Jura for Russian words.",
+    "text": "ASK HOME",
+    "sure": "medium"
+   },
+   {
+    "role": "Body",
+    "name": "Roboto",
+    "weight": "400",
+    "note": "Small, line height about 1.3. Has Cyrillic.",
+    "text": "From single ideas to ready projects",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
   "id": "asterion",
   "title": "Asterion night sky retreat",
   "kind": "Hotel site",
