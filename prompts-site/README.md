@@ -21,4 +21,4 @@ Best match: on the templates page a visitor's picture is ranked against every pa
 
 The page is Arabic, right to left, with two sections: 3D and templates. All Arabic texts for the entries are in `js/ar.js`: add a line there for every new site or template. Prompts and copied design systems stay in English.
 
-Template fonts are packed into `fonts/pack.bin` by `tools/pack_fonts.py`. The artifact holds at most 256 files.
+Template fonts are packed into `fonts/pack.txt` by `tools/pack_fonts.py`. The artifact holds at most 256 files.

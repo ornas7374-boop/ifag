@@ -160,7 +160,7 @@ ${s.css}
   // template fonts come in one file, fetched the first time a preview is shown; only the families in use are set up
   let pack; const ready = new Set();
   function faces(css) {
-    pack ||= fetch('fonts/pack.bin').then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then((b) => { const n = new DataView(b).getUint32(0, true); return { b, at: 4 + n, list: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) }; });
+    pack ||= fetch('fonts/pack.txt').then((r) => { if (!r.ok) throw r.status; return r.text(); }).then((x) => { const b = Uint8Array.from(atob(x), (c) => c.charCodeAt(0)).buffer, n = new DataView(b).getUint32(0, true); return { b, at: 4 + n, list: JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) }; });
     pack.then(({ b, at, list }) => list.forEach(([family, weight, style, from, size], i) => { if (ready.has(i) || !css.includes(family)) return; ready.add(i); document.fonts.add(new FontFace(family, b.slice(at + from, at + from + size), { weight, style })); })).catch(() => { pack = null; });
   }
   // the preview lives in its own root, so it runs exactly the copied CSS and nothing leaks out
