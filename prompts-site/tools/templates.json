@@ -1,5 +1,741 @@
 [
  {
+  "id": "hestia",
+  "title": "Hestia desert residence",
+  "kind": "Real estate site",
+  "src": "media/templates/hestia.webp",
+  "w": 776,
+  "h": 460,
+  "colors": [
+   {
+    "hex": "#484544",
+    "share": 30.6
+   },
+   {
+    "hex": "#876958",
+    "share": 25.4
+   },
+   {
+    "hex": "#c49a7b",
+    "share": 16.6
+   },
+   {
+    "hex": "#e4c5aa",
+    "share": 15.4
+   },
+   {
+    "hex": "#fefefd",
+    "share": 7.5
+   },
+   {
+    "hex": "#331e17",
+    "share": 4.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter Tight",
+    "weight": "600",
+    "note": "Capitals with tight tracking, line height about 0.95.",
+    "text": "WHERE HERITAGE MEETS HOME",
+    "sure": "medium"
+   },
+   {
+    "role": "Buttons and small print",
+    "name": "Space Mono",
+    "weight": "400",
+    "note": "Tiny capitals, line height about 1.1.",
+    "text": "BOOK A CALL",
+    "sure": "medium"
+   },
+   {
+    "role": "Body",
+    "name": "Inter Tight",
+    "weight": "500",
+    "note": "Small capitals, tight tracking, line height about 1.1.",
+    "text": "Warm stone and desert calm",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 0,
+   "button": "solid",
+   "surface": "plain",
+   "line": "accent",
+   "space": "airy",
+   "h1": 64,
+   "mood": "Warm, calm and grand; sand, stone and dusk.",
+   "layout": "The giant name sits behind the building, headline low on the left, three numbers above it, short text on the right.",
+   "icons": "A double arrow in its own square beside the button.",
+   "pictures": "One sandstone building at golden hour with palms and a soft skyline.",
+   "bg": "#e4c5aa",
+   "accent": "#fefefd",
+   "text": "#331e17"
+  }
+ },
+ {
+  "id": "nightpool",
+  "title": "Night pool loading screen",
+  "kind": "Architecture site",
+  "src": "media/templates/nightpool.webp",
+  "w": 868,
+  "h": 611,
+  "colors": [
+   {
+    "hex": "#171917",
+    "share": 38.5
+   },
+   {
+    "hex": "#485458",
+    "share": 29.5
+   },
+   {
+    "hex": "#542c1b",
+    "share": 27.1
+   },
+   {
+    "hex": "#946b47",
+    "share": 3.7
+   },
+   {
+    "hex": "#b39978",
+    "share": 0.7
+   },
+   {
+    "hex": "#e7e5e2",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Numbers and body",
+    "name": "Urbanist",
+    "weight": "400",
+    "note": "Thin and round, line height about 1.2.",
+    "text": "100%",
+    "sure": "low"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 0,
+   "button": "outline",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 56,
+   "mood": "Silent and patient; a warm house at night.",
+   "layout": "One full photo with a thin progress line and a number near the bottom.",
+   "icons": "None.",
+   "pictures": "A low modern house by a pool after sunset, warm windows reflected in the water.",
+   "bg": "#171917",
+   "accent": "#946b47",
+   "text": "#e7e5e2"
+  }
+ },
+ {
+  "id": "brixen",
+  "title": "Brixen curved house",
+  "kind": "Construction site",
+  "src": "media/templates/brixen.webp",
+  "w": 1267,
+  "h": 948,
+  "colors": [
+   {
+    "hex": "#2a3547",
+    "share": 51.4
+   },
+   {
+    "hex": "#0c1418",
+    "share": 40.1
+   },
+   {
+    "hex": "#3a5b73",
+    "share": 4.1
+   },
+   {
+    "hex": "#757c85",
+    "share": 1.2
+   },
+   {
+    "hex": "#b76627",
+    "share": 1
+   },
+   {
+    "hex": "#683618",
+    "share": 0.9
+   },
+   {
+    "hex": "#d1d1cf",
+    "share": 0.7
+   },
+   {
+    "hex": "#fbfcfc",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter Tight",
+    "weight": "500",
+    "note": "Centred sentence case, tight tracking, line height about 1.15.",
+    "text": "Turning Your Dreams into Reality",
+    "sure": "medium"
+   },
+   {
+    "role": "Accent words and numbers",
+    "name": "Instrument Serif",
+    "weight": "400",
+    "note": "Italic inside the headline, upright for numbers.",
+    "text": "One Step at a Time",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter Tight",
+    "weight": "400",
+    "note": "Small, line height about 1.5.",
+    "text": "Quality materials and proven methods",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 4,
+   "btn": 999,
+   "button": "light",
+   "surface": "glass",
+   "line": "none",
+   "space": "airy",
+   "h1": 52,
+   "mood": "Confident and cinematic; storm blue with one orange spark.",
+   "layout": "Centred menu and headline, the house below it, small glass notes tied to the building with thin lines.",
+   "icons": "A thin diagonal arrow in an orange circle, dots with rings.",
+   "pictures": "A curved dark house at night with orange light inside.",
+   "bg": "#0c1418",
+   "accent": "#f4511e",
+   "text": "#fbfcfc"
+  }
+ },
+ {
+  "id": "landmarka",
+  "title": "LandMarka luxury agent",
+  "kind": "Real estate site",
+  "src": "media/templates/landmarka.webp",
+  "w": 1350,
+  "h": 756,
+  "colors": [
+   {
+    "hex": "#45495b",
+    "share": 22
+   },
+   {
+    "hex": "#4c74a5",
+    "share": 20.3
+   },
+   {
+    "hex": "#272826",
+    "share": 17.4
+   },
+   {
+    "hex": "#080704",
+    "share": 15.1
+   },
+   {
+    "hex": "#7aa5d3",
+    "share": 9.2
+   },
+   {
+    "hex": "#a4542d",
+    "share": 7.7
+   },
+   {
+    "hex": "#f2a558",
+    "share": 5.1
+   },
+   {
+    "hex": "#e9e9e7",
+    "share": 3.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Albert Sans",
+    "weight": "400",
+    "note": "Capitals, line height about 1.1.",
+    "text": "UNLOCK THE ART OF LUXURY LIVING",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Albert Sans",
+    "weight": "400",
+    "note": "Menu in tiny capitals, body in sentence case, line height about 1.25.",
+    "text": "Premium properties with discretion",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 999,
+   "button": "solid",
+   "surface": "plain",
+   "line": "light",
+   "space": "normal",
+   "h1": 88,
+   "mood": "Exclusive and assured; deep blue dusk with soft gold.",
+   "layout": "Menu in columns above a thin line, huge headline low on the left, text and button low on the right.",
+   "icons": "Thin plus signs, diagonal arrows and a small mouse sign.",
+   "pictures": "A modern villa at dusk, warm windows against a blue sky.",
+   "bg": "#080704",
+   "accent": "#ecca6d",
+   "text": "#e9e9e7"
+  }
+ },
+ {
+  "id": "landmarkavillas",
+  "title": "LandMarka villa cards",
+  "kind": "Real estate listings",
+  "src": "media/templates/landmarkavillas.webp",
+  "w": 1107,
+  "h": 721,
+  "colors": [
+   {
+    "hex": "#0a0a0a",
+    "share": 59.9
+   },
+   {
+    "hex": "#383638",
+    "share": 17.2
+   },
+   {
+    "hex": "#546468",
+    "share": 11.3
+   },
+   {
+    "hex": "#c8762a",
+    "share": 4.1
+   },
+   {
+    "hex": "#85abd8",
+    "share": 3.1
+   },
+   {
+    "hex": "#5687bc",
+    "share": 2.7
+   },
+   {
+    "hex": "#ecca6d",
+    "share": 1.1
+   },
+   {
+    "hex": "#c6d7ec",
+    "share": 0.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Card titles, prices and body",
+    "name": "Albert Sans",
+    "weight": "400",
+    "note": "Card titles in capitals, line height about 1.3.",
+    "text": "LUXURY WATERFRONT VILLA",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 999,
+   "button": "solid",
+   "surface": "plain",
+   "line": "none",
+   "space": "normal",
+   "h1": 40,
+   "mood": "Clean and exclusive; black gallery with gold marks.",
+   "layout": "A row of tall photos that runs off the edge, details under each one, arrows and a progress line below.",
+   "icons": "Thin line icons for beds, baths, size and parking.",
+   "pictures": "Villas with pools at dusk, square corners.",
+   "bg": "#0a0a0a",
+   "accent": "#ecca6d",
+   "text": "#f4f4f2"
+  }
+ },
+ {
+  "id": "havenly",
+  "title": "Havenly home search",
+  "kind": "Real estate search",
+  "src": "media/templates/havenly.webp",
+  "w": 1119,
+  "h": 725,
+  "colors": [
+   {
+    "hex": "#33444b",
+    "share": 29.9
+   },
+   {
+    "hex": "#070809",
+    "share": 29.5
+   },
+   {
+    "hex": "#19232a",
+    "share": 24.1
+   },
+   {
+    "hex": "#a6784b",
+    "share": 6.4
+   },
+   {
+    "hex": "#76421d",
+    "share": 5.5
+   },
+   {
+    "hex": "#fafbfb",
+    "share": 2.3
+   },
+   {
+    "hex": "#cdd2d4",
+    "share": 1.6
+   },
+   {
+    "hex": "#05dc28",
+    "share": 0.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Work Sans",
+    "weight": "400",
+    "note": "Sentence case, very tight tracking, line height about 1.05.",
+    "text": "Clear and Effortless Way to Navigate Real Estate",
+    "sure": "low"
+   },
+   {
+    "role": "Menu, search and body",
+    "name": "Work Sans",
+    "weight": "400",
+    "note": "Small, line height about 1.35.",
+    "text": "Handpicked listings",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 24,
+   "btn": 999,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Clear and modern; one bright green on a snowy night.",
+   "layout": "Hero in a rounded frame, large headline low on the left, search bar cut into the bottom right corner.",
+   "icons": "Bold diagonal arrow in a green square, simple search sign.",
+   "pictures": "A dark glass house in the snow with warm rooms.",
+   "bg": "#070809",
+   "accent": "#05dc28",
+   "text": "#fafbfb"
+  }
+ },
+ {
+  "id": "gravity",
+  "title": "Gravity property portfolio",
+  "kind": "Portfolio site",
+  "src": "media/templates/gravity.webp",
+  "w": 1139,
+  "h": 795,
+  "colors": [
+   {
+    "hex": "#121416",
+    "share": 74.3
+   },
+   {
+    "hex": "#727475",
+    "share": 10.6
+   },
+   {
+    "hex": "#464749",
+    "share": 6.3
+   },
+   {
+    "hex": "#7b9ac4",
+    "share": 4.7
+   },
+   {
+    "hex": "#a9c4e7",
+    "share": 1.5
+   },
+   {
+    "hex": "#c6a897",
+    "share": 1.2
+   },
+   {
+    "hex": "#f4dab9",
+    "share": 0.8
+   },
+   {
+    "hex": "#b47b57",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines, menu and body",
+    "name": "Urbanist",
+    "weight": "500",
+    "note": "Capitals, lines pushed in by different amounts, line height about 1.",
+    "text": "GRAVITY",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 4,
+   "button": "light",
+   "surface": "plain",
+   "line": "none",
+   "space": "airy",
+   "h1": 96,
+   "mood": "Sleek and quiet; grey letters on near black.",
+   "layout": "A giant grey name behind one tall photo in the centre, small stepped text blocks around it.",
+   "icons": "None; square brackets around the page name.",
+   "pictures": "One tall rounded photo of a white villa with lit steps.",
+   "bg": "#121416",
+   "accent": "#727475",
+   "text": "#f5f5f5"
+  }
+ },
+ {
+  "id": "alverra",
+  "title": "Alverra villa residences",
+  "kind": "Villa rental site",
+  "src": "media/templates/alverra.webp",
+  "w": 1115,
+  "h": 742,
+  "colors": [
+   {
+    "hex": "#a69687",
+    "share": 37.5
+   },
+   {
+    "hex": "#cac2b8",
+    "share": 24.9
+   },
+   {
+    "hex": "#272727",
+    "share": 18.8
+   },
+   {
+    "hex": "#565657",
+    "share": 8.7
+   },
+   {
+    "hex": "#663607",
+    "share": 4.2
+   },
+   {
+    "hex": "#5b85ab",
+    "share": 3.4
+   },
+   {
+    "hex": "#9a6418",
+    "share": 1.5
+   },
+   {
+    "hex": "#f5efe3",
+    "share": 1.1
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Marcellus",
+    "weight": "400",
+    "note": "Sentence case, tight tracking, line height about 1.05.",
+    "text": "Where Luxury Finds Its Place",
+    "sure": "medium"
+   },
+   {
+    "role": "Card titles",
+    "name": "Old Standard TT",
+    "weight": "700",
+    "note": "Sentence case, line height about 1.1.",
+    "text": "Private Villas, Extraordinary Living",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu, buttons and body",
+    "name": "Lato",
+    "weight": "400",
+    "note": "Small, line height about 1.4.",
+    "text": "Discover Destinations",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 6,
+   "btn": 2,
+   "button": "light",
+   "surface": "plate",
+   "line": "light",
+   "space": "airy",
+   "h1": 64,
+   "mood": "Elegant and airy; taupe sky and warm wood.",
+   "layout": "Fine frame lines with small stars, a giant faded word behind the building, headline low left, one gold card low right.",
+   "icons": "Small four-point stars and thin arrows.",
+   "pictures": "One curved villa cut out against a soft taupe sky.",
+   "bg": "#272727",
+   "accent": "#b98f5a",
+   "text": "#f5efe3"
+  }
+ },
+ {
+  "id": "aureum",
+  "title": "Aureum golden condos",
+  "kind": "Real estate site",
+  "src": "media/templates/aureum.webp",
+  "w": 1316,
+  "h": 874,
+  "colors": [
+   {
+    "hex": "#685537",
+    "share": 39.7
+   },
+   {
+    "hex": "#978868",
+    "share": 21.7
+   },
+   {
+    "hex": "#4a3318",
+    "share": 17.6
+   },
+   {
+    "hex": "#281909",
+    "share": 7.5
+   },
+   {
+    "hex": "#b8b688",
+    "share": 4.8
+   },
+   {
+    "hex": "#577a98",
+    "share": 3
+   },
+   {
+    "hex": "#2a4e81",
+    "share": 2.8
+   },
+   {
+    "hex": "#fcf7e8",
+    "share": 2.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Bricolage Grotesque",
+    "weight": "400",
+    "note": "Sentence case, line height about 1.15.",
+    "text": "Modern Condos, Redefining Luxury",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu, buttons and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Line height about 1.5.",
+    "text": "Curated elegance and refined comfort",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 8,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Rich and relaxed; gold light and cream.",
+   "layout": "One full photo, headline, text and two buttons on the left, a small glass card low on the right.",
+   "icons": "A thin diagonal arrow.",
+   "pictures": "A golden living room with cream sofas and a sea view.",
+   "bg": "#281909",
+   "accent": "#b8b688",
+   "text": "#fcf7e8"
+  }
+ },
+ {
+  "id": "elyse",
+  "title": "Elyse crown jewel penthouse",
+  "kind": "Real estate site",
+  "src": "media/templates/elyse.webp",
+  "w": 980,
+  "h": 567,
+  "colors": [
+   {
+    "hex": "#696765",
+    "share": 45.2
+   },
+   {
+    "hex": "#453b33",
+    "share": 39.3
+   },
+   {
+    "hex": "#24160e",
+    "share": 8.4
+   },
+   {
+    "hex": "#999796",
+    "share": 3.6
+   },
+   {
+    "hex": "#fcfcfb",
+    "share": 2.3
+   },
+   {
+    "hex": "#d4d1cd",
+    "share": 1.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Playfair Display",
+    "weight": "400",
+    "note": "Capitals with tight tracking, line height about 0.95, the short line on the side in italic.",
+    "text": "CROWN JEWEL PENTHOUSE",
+    "sure": "low"
+   },
+   {
+    "role": "Body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Small, line height about 1.4.",
+    "text": "The pinnacle of luxury living",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 999,
+   "button": "light",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 88,
+   "mood": "Graceful and assured; soft greys and warm wood.",
+   "layout": "Thin line under the menu, huge headline low on the left, an italic line and short text on the right.",
+   "icons": "A two-line menu sign only.",
+   "pictures": "A calm penthouse interior under a dark veil.",
+   "bg": "#24160e",
+   "accent": "#999796",
+   "text": "#fcfcfb"
+  }
+ },
+ {
   "id": "outcast",
   "title": "Outcast chrome ring",
   "kind": "Jewellery site",
