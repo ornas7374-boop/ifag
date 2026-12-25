@@ -57,7 +57,23 @@
     "text": "Color Widgets",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 28,
+   "btn": 999,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 96,
+   "mood": "Cold, foggy and silent; black glass over a night forest.",
+   "layout": "A phone grid of square tiles and wide widgets, with one giant clock above them.",
+   "icons": "Solid silver shapes on black rounded tiles.",
+   "pictures": "One foggy landscape behind everything, black and white details in the tiles.",
+   "bg": "#040506",
+   "accent": "#cad6e3",
+   "text": "#fbfdfd"
+  }
  },
  {
   "id": "nightforge",
@@ -109,7 +125,23 @@
     "text": "A realm shaped by oath",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 4,
+   "btn": 4,
+   "button": "light",
+   "surface": "plate",
+   "line": "light",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Heavy, medieval and solemn; worn steel and ash.",
+   "layout": "Framed menu, large hero with text on the left, then three equal framed cards.",
+   "icons": "Small engraved symbols inside a thin circle on the card edge.",
+   "pictures": "Painted dark fantasy scenes with small sparks of orange fire.",
+   "bg": "#0a0a0c",
+   "accent": "#c59c88",
+   "text": "#dad2ca"
+  }
  },
  {
   "id": "metacognition",
@@ -153,7 +185,23 @@
     "text": "METACOGNITION",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 0,
+   "button": "outline",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 56,
+   "mood": "Scientific, quiet and vast; thin white lines in the dark.",
+   "layout": "One centred object, the title across its middle, small labels in the corners.",
+   "icons": "Hairline diagrams, circles and measuring marks.",
+   "pictures": "A single object dissolving into dust, black and white with a touch of warm light.",
+   "bg": "#171617",
+   "accent": "#b3ada8",
+   "text": "#d8d6d6"
+  }
  },
  {
   "id": "burgerapp",
@@ -205,7 +253,23 @@
     "text": "Good Food Good Mood!",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 14,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 40,
+   "mood": "Hungry, warm and modern; dark glass with orange light.",
+   "layout": "App screens: greeting, search, categories in a row, offer card, then product cards.",
+   "icons": "Rounded filled icons in soft squares, the active one in orange.",
+   "pictures": "Cut-out food, close and glossy, breaking out of its card.",
+   "bg": "#161416",
+   "accent": "#f47706",
+   "text": "#e9e7e7"
+  }
  },
  {
   "id": "coffeeapp",
@@ -249,7 +313,23 @@
     "text": "Coffee Shop",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 44,
+   "mood": "Cosy and rich; dark roast with cream.",
+   "layout": "App screens: large welcome, category tabs, one feature card, then a row of small cards.",
+   "icons": "Thin outlined icons in round buttons.",
+   "pictures": "Cups on dark brown with steam and scattered beans.",
+   "bg": "#1a120b",
+   "accent": "#d5a576",
+   "text": "#ead4b9"
+  }
  },
  {
   "id": "beancup",
@@ -309,7 +389,23 @@
     "text": "Fresh pastry every day",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 999,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 52,
+   "mood": "Homely, baked and a little vintage.",
+   "layout": "Hero photo with a cream label on top, four round icons, a checkerboard of text and photos, then a winding path of pastries.",
+   "icons": "Solid cream shapes inside a thin circle.",
+   "pictures": "Food from above on wood, and cut-out pastries over giant pale words.",
+   "bg": "#37251a",
+   "accent": "#d4863a",
+   "text": "#ece5d8"
+  }
  },
  {
   "id": "chopstix",
@@ -373,7 +469,23 @@
     "text": "Bold flavors, fresh ingredients",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 6,
+   "btn": 6,
+   "button": "outline",
+   "surface": "plate",
+   "line": "accent",
+   "space": "normal",
+   "h1": 60,
+   "mood": "Smoky, golden and festive.",
+   "layout": "Hero with text left and dish right, four icon columns, framed menu cards, offer strip, footer.",
+   "icons": "Gold line icons inside thin gold circles.",
+   "pictures": "Glossy dishes lit from the side on black, with steam.",
+   "bg": "#060403",
+   "accent": "#d9963a",
+   "text": "#f6f1e8"
+  }
  },
  {
   "id": "tastyhouse",
@@ -441,7 +553,23 @@
     "text": "Warm ambience and great service",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 5,
+   "button": "solid",
+   "surface": "flat",
+   "line": "accent",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Fine dining by candlelight.",
+   "layout": "Text left and dish right, a strip of three promises, filter tabs, then four dish cards.",
+   "icons": "Thin gold line icons beside the text.",
+   "pictures": "Dark table scenes with warm highlights.",
+   "bg": "#090806",
+   "accent": "#daa547",
+   "text": "#fcfafa"
+  }
  },
  {
   "id": "agenvo",
@@ -501,7 +629,23 @@
     "text": "Visionary Conceptual Designs",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 6,
+   "button": "solid",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 58,
+   "mood": "Calm, confident and expensive; dusk with warm windows.",
+   "layout": "Large serif headline left, building right, three centred services, then three projects.",
+   "icons": "Fine copper line icons, geometric.",
+   "pictures": "Buildings at dusk with warm light inside and still water.",
+   "bg": "#181417",
+   "accent": "#d59958",
+   "text": "#f9f1e4"
+  }
  },
  {
   "id": "lindenau",
@@ -561,7 +705,23 @@
     "text": "Individuelle Architektur",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 2,
+   "button": "solid",
+   "surface": "plain",
+   "line": "accent",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Quiet luxury at night; architecture first.",
+   "layout": "Headline left over a full photo, three services split by thin lines, then three photos of details.",
+   "icons": "Thin gold line icons above the title.",
+   "pictures": "Night architecture, deep blue sky against golden light.",
+   "bg": "#080809",
+   "accent": "#fad489",
+   "text": "#f6ece1"
+  }
  },
  {
   "id": "askhome",
@@ -617,7 +777,23 @@
     "text": "From single ideas to ready projects",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 2,
+   "btn": 4,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "airy",
+   "h1": 80,
+   "mood": "Forest dusk, technical and precise.",
+   "layout": "Wide slides: one stretched headline over the house, small square notes placed on a loose grid.",
+   "icons": "Only plus signs, corner marks and measuring lines.",
+   "pictures": "Wooden houses among tall trees at dusk.",
+   "bg": "#191913",
+   "accent": "#a98359",
+   "text": "#ebe9e4"
+  }
  },
  {
   "id": "asterion",
@@ -677,7 +853,23 @@
     "text": "Intimate, design-led sanctuaries",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 999,
+   "button": "gradient",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Dreamy and private; a purple sky with warm stone.",
+   "layout": "Hero with a booking bar, then wide bands that alternate text and pictures.",
+   "icons": "Thin line icons in small circles.",
+   "pictures": "Desert domes under the Milky Way, lit warm from inside.",
+   "bg": "#292946",
+   "accent": "#d48e9a",
+   "text": "#f3c8cb"
+  }
  },
  {
   "id": "kaze",
@@ -729,7 +921,23 @@
     "text": "BEYOND THE FAMILIAR",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 8,
+   "btn": 2,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Quiet travel; rain, lanterns and one electric colour.",
+   "layout": "Framed page: hero, three facts, a row of routes, then a closing banner.",
+   "icons": "Thin white icons beside a two-line label.",
+   "pictures": "Moody Japanese streets and mountains, cool light.",
+   "bg": "#0a1619",
+   "accent": "#1af0fd",
+   "text": "#e5e9eb"
+  }
  },
  {
   "id": "luminous",
@@ -785,7 +993,23 @@
     "text": "Shine, stories, you",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 999,
+   "button": "outline",
+   "surface": "glass",
+   "line": "accent",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Icy, sparkling and elegant.",
+   "layout": "Text left and one huge jewel right, small thumbnails below.",
+   "icons": "Hairline icons, very small.",
+   "pictures": "One jewel close up with frost, water and blue light.",
+   "bg": "#051826",
+   "accent": "#6aa4c6",
+   "text": "#d8f3fa"
+  }
  },
  {
   "id": "stillness",
@@ -829,7 +1053,23 @@
     "text": "When there is a storm inside",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 12,
+   "btn": 999,
+   "button": "light",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 56,
+   "mood": "Safe, soft and dreamlike.",
+   "layout": "Long calm page: text on the left, one surreal scene on the right, wide gaps.",
+   "icons": "Fine line icons inside a thin circle, one per sentence.",
+   "pictures": "Surreal clouds, stone and warm doors in one muted light.",
+   "bg": "#293538",
+   "accent": "#d2a37b",
+   "text": "#f2e3ce"
+  }
  },
  {
   "id": "goldcamera",
@@ -889,7 +1129,23 @@
     "text": "Commercial photography, luxury product",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 6,
+   "button": "outline",
+   "surface": "plate",
+   "line": "accent",
+   "space": "normal",
+   "h1": 140,
+   "mood": "Explosive and cinematic; gold dust and stone.",
+   "layout": "Poster: giant word on top, the product breaking out in the middle, framed text below.",
+   "icons": "Small gold emblem on the frame.",
+   "pictures": "The product lit from behind among flying stones and sparks.",
+   "bg": "#060504",
+   "accent": "#e5b679",
+   "text": "#fae5b9"
+  }
  },
  {
   "id": "automind",
@@ -941,7 +1197,23 @@
     "text": "Automate Workflows with Intelligent AI",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 10,
+   "button": "gradient",
+   "surface": "glow",
+   "line": "accent",
+   "space": "normal",
+   "h1": 60,
+   "mood": "Fast, clever and futuristic.",
+   "layout": "Hero with product right, logo strip, alternating rows, five small cards, result panel, closing strip.",
+   "icons": "Glowing icons in small rounded squares.",
+   "pictures": "Rendered robot and laptop screens lit in violet and cyan.",
+   "bg": "#030919",
+   "accent": "#687af7",
+   "text": "#e5e6ea"
+  }
  },
  {
   "id": "climateiq",
@@ -993,7 +1265,23 @@
     "text": "Turn climate data into confident decisions",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 999,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Fresh, factual and optimistic.",
+   "layout": "Hero with dashboard, four columns, data cards, logos, three stories, then prices.",
+   "icons": "Thin lime line icons.",
+   "pictures": "Aerial forests and green dashboards.",
+   "bg": "#0a1814",
+   "accent": "#ccf339",
+   "text": "#f2f5f0"
+  }
  },
  {
   "id": "sentiment",
@@ -1045,7 +1333,23 @@
     "text": "Real-Time Cohort Sentiment",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 8,
+   "button": "outline",
+   "surface": "flat",
+   "line": "light",
+   "space": "tight",
+   "h1": 28,
+   "mood": "Focused and technical; one hot colour on black.",
+   "layout": "Side menu, five number cards, one large chart, then smaller charts and a feedback list.",
+   "icons": "Small grey line icons, orange when active.",
+   "pictures": "No photos; charts and heat maps carry the page.",
+   "bg": "#141414",
+   "accent": "#f45d04",
+   "text": "#d7d7d7"
+  }
  },
  {
   "id": "finovate",
@@ -1097,7 +1401,23 @@
     "text": "Finance Dashboard",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 10,
+   "button": "solid",
+   "surface": "glow",
+   "line": "accent",
+   "space": "tight",
+   "h1": 32,
+   "mood": "Clear, busy and trustworthy; neon on navy.",
+   "layout": "Side menu, four number cards, two charts per row, then tables.",
+   "icons": "Line icons in glowing squares.",
+   "pictures": "No photos; charts in mint, violet and blue.",
+   "bg": "#031329",
+   "accent": "#16b9fa",
+   "text": "#dae3ec"
+  }
  },
  {
   "id": "fintech",
@@ -1145,7 +1465,23 @@
     "text": "59 117 USD",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 18,
+   "btn": 12,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "tight",
+   "h1": 44,
+   "mood": "Serious market data with sudden red.",
+   "layout": "A mosaic of widgets in different sizes, one number per tile.",
+   "icons": "Simple white marks on grey tiles.",
+   "pictures": "No photos; grey charts with one red line.",
+   "bg": "#191918",
+   "accent": "#d96445",
+   "text": "#ececec"
+  }
  },
  {
   "id": "sigma",
@@ -1197,7 +1533,23 @@
     "text": "BECOME UNIGNORABLE.",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 8,
+   "btn": 6,
+   "button": "outline",
+   "surface": "glow",
+   "line": "accent",
+   "space": "tight",
+   "h1": 48,
+   "mood": "Disciplined and intense.",
+   "layout": "Side menu, hero with a statue, then a dense grid of trackers.",
+   "icons": "Green line icons.",
+   "pictures": "A statue and a lone figure, dark with green rim light.",
+   "bg": "#020705",
+   "accent": "#79ba1c",
+   "text": "#d7d8d8"
+  }
  },
  {
   "id": "tokyo",
@@ -1249,7 +1601,23 @@
     "text": "FEATURED COLLECTION",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 2,
+   "btn": 2,
+   "button": "light",
+   "surface": "flat",
+   "line": "light",
+   "space": "airy",
+   "h1": 64,
+   "mood": "Street fashion with museum calm.",
+   "layout": "Hero with a chrome sculpture, a row of products, a film strip, then journal cards.",
+   "icons": "Hardly any; thin arrows only.",
+   "pictures": "Black and white, chrome and shadow.",
+   "bg": "#0e0e10",
+   "accent": "#b8b7b8",
+   "text": "#e6e6e8"
+  }
  },
  {
   "id": "arctic",
@@ -1301,7 +1669,23 @@
     "text": "ADD TO CART $899.99",
     "sure": "low"
    }
-  ]
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 999,
+   "button": "light",
+   "surface": "plain",
+   "line": "light",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Cold, clean and sporty.",
+   "layout": "Huge condensed title beside a model, then rows of products cut out on blue.",
+   "icons": "Tiny arrows and dots.",
+   "pictures": "Puffer jackets on an icy blue background, sprayed graffiti behind.",
+   "bg": "#4e697d",
+   "accent": "#e4ecf5",
+   "text": "#ffffff"
+  }
  },
  {
   "id": "daylog",
@@ -1349,7 +1733,23 @@
     "text": "Timeless and elegant trench coat",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 14,
+   "button": "gradient",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 44,
+   "mood": "Soft, tailored and warm.",
+   "layout": "Category menu on the side, one large product card, four small ones, then two large buttons.",
+   "icons": "Thin gold line icons.",
+   "pictures": "Clothes in camel and beige on dark brown.",
+   "bg": "#191819",
+   "accent": "#c38d53",
+   "text": "#f3ebe2"
+  }
  },
  {
   "id": "goldboard",
@@ -1397,7 +1797,23 @@
     "text": "1025 / 3",
     "sure": "low"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 10,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "tight",
+   "h1": 32,
+   "mood": "A control room in black and gold.",
+   "layout": "Narrow icon bar, then a dense grid of gauges, bars, lists and a map.",
+   "icons": "Round gold buttons in a vertical bar.",
+   "pictures": "A golden world map and a dry plant.",
+   "bg": "#272828",
+   "accent": "#f8d9a7",
+   "text": "#f3eee4"
+  }
  },
  {
   "id": "forma",
@@ -1457,7 +1873,23 @@
     "text": "PDR STUDIO 001",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 22,
+   "btn": 4,
+   "button": "solid",
+   "surface": "glow",
+   "line": "accent",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Sharp, technical and red hot.",
+   "layout": "Framed hero with photo left and text right, a numbered strip, then three tall cards.",
+   "icons": "Small arrows in circles, numbered labels.",
+   "pictures": "Car paint and metal close up in red light.",
+   "bg": "#0a0707",
+   "accent": "#f66457",
+   "text": "#fbf4f1"
+  }
  },
  {
   "id": "velaro",
@@ -1509,7 +1941,23 @@
     "text": "VELARO",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 4,
+   "btn": 4,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Powerful, direct and motor sport.",
+   "layout": "Giant name behind the car, four facts, car cards, a list of reasons, then a form.",
+   "icons": "White icons in orange circles.",
+   "pictures": "Black cars in dark garages with orange detail.",
+   "bg": "#060507",
+   "accent": "#fa5304",
+   "text": "#ffffff"
+  }
  },
  {
   "id": "midnight",
@@ -1565,7 +2013,23 @@
     "text": "Artisan roasted, handcrafted pours",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 6,
+   "button": "outline",
+   "surface": "plate",
+   "line": "accent",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Late night, crafted and intimate.",
+   "layout": "A centred framed column: hero, three drinks, work samples, then about and services.",
+   "icons": "A cup in a thin copper circle.",
+   "pictures": "Coffee close up on black with copper light.",
+   "bg": "#151515",
+   "accent": "#c89567",
+   "text": "#dac2aa"
+  }
  },
  {
   "id": "elite",
@@ -1625,7 +2089,23 @@
     "text": "Smarter campaigns.",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 4,
+   "button": "solid",
+   "surface": "plain",
+   "line": "none",
+   "space": "airy",
+   "h1": 88,
+   "mood": "Loud, modern and confrontational.",
+   "layout": "Poster: one figure fills the page, the headline sits low over it.",
+   "icons": "One round stamp.",
+   "pictures": "A classical statue with a VR headset, black and white with red.",
+   "bg": "#090607",
+   "accent": "#d61617",
+   "text": "#faf9f9"
+  }
  },
  {
   "id": "raze",
@@ -1677,7 +2157,23 @@
     "text": "We redefine the standards of modeling",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 999,
+   "button": "light",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Alien, dangerous and fashionable.",
+   "layout": "A wide title across a full figure, small texts in the corners, then uneven blocks.",
+   "icons": "Small round buttons with letters.",
+   "pictures": "Dark creatures and figures against saturated red.",
+   "bg": "#050202",
+   "accent": "#ec2713",
+   "text": "#fbf7da"
+  }
  },
  {
   "id": "survive",
@@ -1745,7 +2241,23 @@
     "text": "Discipline today, freedom tomorrow.",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 6,
+   "btn": 4,
+   "button": "solid",
+   "surface": "plate",
+   "line": "accent",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Gritty strategy; ink, paper and teal.",
+   "layout": "Side menu, painted hero, number tiles, a torn paper quote, then a daily challenge.",
+   "icons": "Solid white shapes, rough edges.",
+   "pictures": "Chess pieces in a ruined city, printed like old paper.",
+   "bg": "#03080b",
+   "accent": "#46a595",
+   "text": "#fbf1d8"
+  }
  },
  {
   "id": "megalodon",
@@ -1805,7 +2317,23 @@
     "text": "Engineered for extreme conditions.",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 4,
+   "button": "solid",
+   "surface": "glass",
+   "line": "accent",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Deep, rugged and dangerous.",
+   "layout": "Hero with product right, three framed columns held by chains, product rows, then promises.",
+   "icons": "Teal line icons in small shields.",
+   "pictures": "Gear under water with light from above.",
+   "bg": "#031519",
+   "accent": "#03a9b2",
+   "text": "#d7f3f5"
+  }
  },
  {
   "id": "orb",
@@ -1865,7 +2393,23 @@
     "text": "Home Assistant",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 22,
+   "btn": 16,
+   "button": "solid",
+   "surface": "glow",
+   "line": "accent",
+   "space": "tight",
+   "h1": 36,
+   "mood": "Magical home at night.",
+   "layout": "Icon bar on the side, one glowing scene, scene buttons, then two widgets per row.",
+   "icons": "Thin white icons, amber when active.",
+   "pictures": "A glowing glass ring with a garden inside.",
+   "bg": "#191926",
+   "accent": "#a75924",
+   "text": "#fbe8d8"
+  }
  },
  {
   "id": "narcun",
@@ -1917,7 +2461,23 @@
     "text": "narcun",
     "sure": "low"
    }
-  ]
+  ],
+  "ds": {
+   "card": 12,
+   "btn": 8,
+   "button": "gradient",
+   "surface": "glow",
+   "line": "accent",
+   "space": "tight",
+   "h1": 32,
+   "mood": "Cyberpunk spaceship console.",
+   "layout": "Cut-corner frame with many small panels and one large portrait.",
+   "icons": "Neon line icons in violet and cyan.",
+   "pictures": "An astronaut lit in violet and blue.",
+   "bg": "#151626",
+   "accent": "#9a1796",
+   "text": "#a7e4ed"
+  }
  },
  {
   "id": "velocity",
@@ -1977,7 +2537,23 @@
     "text": "Same roads. Higher standards.",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 18,
+   "btn": 12,
+   "button": "solid",
+   "surface": "glow",
+   "line": "light",
+   "space": "tight",
+   "h1": 40,
+   "mood": "Fast, precise and nocturnal.",
+   "layout": "App screens: greeting over the car, tiles, status cards, then round gauges.",
+   "icons": "Thin white icons, orange when active.",
+   "pictures": "A black car with orange lines of light.",
+   "bg": "#060707",
+   "accent": "#f46a26",
+   "text": "#d6d6d7"
+  }
  },
  {
   "id": "nova",
@@ -2037,7 +2613,23 @@
     "text": "BECOME UNSTOPPABLE",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 8,
+   "button": "outline",
+   "surface": "flat",
+   "line": "light",
+   "space": "tight",
+   "h1": 40,
+   "mood": "Lonely, focused and golden.",
+   "layout": "App screens: profile, quote, progress, lists, then one wide mission card.",
+   "icons": "Thin gold line icons.",
+   "pictures": "A hooded figure under a golden ring.",
+   "bg": "#05080b",
+   "accent": "#d7a957",
+   "text": "#f3f1ea"
+  }
  },
  {
   "id": "nexa",
@@ -2097,7 +2689,23 @@
     "text": "Exclusive Smart Homes",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 999,
+   "button": "gradient",
+   "surface": "glow",
+   "line": "accent",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Electric and ambitious.",
+   "layout": "Hero house right, four facts, home cards, alternating rows, services, reviews, then newsletter.",
+   "icons": "Glowing blue icons.",
+   "pictures": "Modern houses at night with blue and violet light.",
+   "bg": "#021536",
+   "accent": "#6737f8",
+   "text": "#e5e6ec"
+  }
  },
  {
   "id": "morgan",
@@ -2149,7 +2757,23 @@
     "text": "Creative Designer & Illustrator",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 28,
+   "btn": 999,
+   "button": "light",
+   "surface": "flat",
+   "line": "none",
+   "space": "tight",
+   "h1": 56,
+   "mood": "Raw portfolio with liquid chrome.",
+   "layout": "A person cut out in the middle, panels fit around them like puzzle pieces.",
+   "icons": "Simple white icons on black pills.",
+   "pictures": "Black and white portraits in a patterned coat.",
+   "bg": "#040404",
+   "accent": "#e6dcd4",
+   "text": "#ffffff"
+  }
  },
  {
   "id": "eclipse",
@@ -2209,7 +2833,23 @@
     "text": "Temperature Forecast",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 24,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glass",
+   "line": "accent",
+   "space": "normal",
+   "h1": 96,
+   "mood": "A storm at night, calm and precise.",
+   "layout": "One big temperature, then stacked glass cards: facts, hours, chart, week.",
+   "icons": "Thin white line icons, full colour weather signs.",
+   "pictures": "Clouds, moon and lights by a lake.",
+   "bg": "#020b15",
+   "accent": "#b9d4ea",
+   "text": "#f8f9fa"
+  }
  },
  {
   "id": "antarikfox",
@@ -2269,7 +2909,23 @@
     "text": "Mass Effect Theme",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 12,
+   "btn": 10,
+   "button": "outline",
+   "surface": "glow",
+   "line": "accent",
+   "space": "tight",
+   "h1": 32,
+   "mood": "A machine cockpit with amber lights.",
+   "layout": "Side menu, then heavy metal panels of different sizes with a round control in the middle.",
+   "icons": "Amber icons on dark metal keys.",
+   "pictures": "Metal panels, nixie lamps and planets.",
+   "bg": "#090808",
+   "accent": "#e88818",
+   "text": "#d7d7d8"
+  }
  },
  {
   "id": "axolotl",
@@ -2329,7 +2985,23 @@
     "text": "Organic energy that’s good for you",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 18,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Clean jungle water; fresh and natural.",
+   "layout": "Hero with product right, a strip of ingredients, three glass cards, then a vitamin row.",
+   "icons": "Fine white line icons in circles.",
+   "pictures": "A waterfall, moss and clear green water.",
+   "bg": "#091608",
+   "accent": "#698509",
+   "text": "#f4f8f2"
+  }
  },
  {
   "id": "neomathic",
@@ -2389,7 +3061,23 @@
     "text": "Create Build Grow",
     "sure": "low"
    }
-  ]
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 999,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Playful and magical at sunset.",
+   "layout": "Hero with search bar, four glowing cards, number strip, three projects, then a closing banner.",
+   "icons": "Glossy 3D icons in violet and orange.",
+   "pictures": "Dream landscapes with glass cubes and arches.",
+   "bg": "#181728",
+   "accent": "#a67ac6",
+   "text": "#faf9fb"
+  }
  },
  {
   "id": "zenze",
@@ -2441,7 +3129,23 @@
     "text": "Nurturing Nature. Empowering Farmers.",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 999,
+   "button": "solid",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Rooted, hopeful and practical.",
+   "layout": "Hero with live numbers, four cards, a dashboard row, then a closing strip.",
+   "icons": "Small green icons in soft squares.",
+   "pictures": "Fields and farmers in misty morning light.",
+   "bg": "#0b1713",
+   "accent": "#a1c85e",
+   "text": "#f3f5ee"
+  }
  },
  {
   "id": "sparta",
@@ -2489,7 +3193,23 @@
     "text": "Engineered for elite gamers and creators.",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 12,
+   "btn": 6,
+   "button": "solid",
+   "surface": "plate",
+   "line": "accent",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Battle ready; black metal and gold.",
+   "layout": "Hero with laptop right, a strip of parts, three panels, features, then price.",
+   "icons": "Gold line icons.",
+   "pictures": "A black laptop with golden edges and a helmet.",
+   "bg": "#090909",
+   "accent": "#e3b35d",
+   "text": "#efe9dd"
+  }
  },
  {
   "id": "isago",
@@ -2541,7 +3261,23 @@
     "text": "Turn Ideas into Stunning Visuals",
     "sure": "medium"
    }
-  ]
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glass",
+   "line": "accent",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Digital art, electric and sculptural.",
+   "layout": "Hero inside a frame: text left, statue right, four cards along the bottom.",
+   "icons": "Thin cyan line icons.",
+   "pictures": "A marble statue dissolving into cyan smoke.",
+   "bg": "#061419",
+   "accent": "#07f6fb",
+   "text": "#e5edf3"
+  }
  },
  {
   "id": "checkmate",
@@ -2609,6 +3345,22 @@
     "text": "GOOD EVENING, MASTER",
     "sure": "low"
    }
-  ]
+  ],
+  "ds": {
+   "card": 6,
+   "btn": 4,
+   "button": "outline",
+   "surface": "plate",
+   "line": "accent",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Dark strategy lit by embers.",
+   "layout": "Side menu, hero with a chess king, quote, numbers, daily challenge, then a bottom menu.",
+   "icons": "Solid orange or grey chess symbols.",
+   "pictures": "A chess king in rain and ruins with ember light.",
+   "bg": "#040609",
+   "accent": "#f4b97c",
+   "text": "#fce7c6"
+  }
  }
 ]

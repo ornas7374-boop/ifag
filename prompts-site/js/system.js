@@ -1,0 +1,131 @@
+// Builds the full design system of a template: the preview on the page and the copied text come from the same CSS.
+window.SYSTEM = (() => {
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (c) => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  const mix = (a, b, k) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * k)), lum = (h) => { const [r, g, b] = rgb(h).map((v) => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  const best = (on, list) => list.find((c) => contrast(c, on) >= 4.5) || ['#000000', '#ffffff'].sort((a, b) => contrast(b, on) - contrast(a, on))[0];
+  const ONE = { button: ['solid', 'gradient', 'outline', 'light'], surface: ['glass', 'flat', 'glow', 'plate', 'plain'], line: ['accent', 'light', 'none'], space: ['tight', 'normal', 'airy'] };
+  const str = (x, n) => (typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, n) : ''), num = (x, a, b, d) => (Number.isFinite(+x) && x !== null && x !== '' ? Math.min(b, Math.max(a, Math.round(+x))) : d), isHex = (x) => /^#[0-9a-f]{6}$/i.test(x || '');
+  // what Claude answers for a visitor's picture is checked field by field
+  function tidy(d) {
+    if (!d || typeof d !== 'object') return null; const o = { card: num(d.card, 0, 40, 12), btn: num(d.btn, 0, 999, 8), h1: num(d.h1, 24, 140, 56) };
+    for (const k in ONE) o[k] = ONE[k].includes(d[k]) ? d[k] : ONE[k][k === 'space' ? 1 : 0]; for (const k of ['mood', 'layout', 'icons', 'pictures']) o[k] = str(d[k], 220); for (const k of ['bg', 'accent', 'text']) if (isHex(d[k])) o[k] = d[k].toLowerCase();
+    return o.mood ? o : null;
+  }
+  const serif = (n) => /serif|playfair|newsreader|gilda|cinzel|spectral|crimson|caslon|oranienbaum|garamond|lora|bodoni|fraunces|cormorant/i.test(n) && !/sans/i.test(n);
+  const SHOWY = /michroma|zen dots|anton|bebas|league gothic|great vibes|marker|kalam|caveat|cinzel|extra condensed|oranienbaum|orbitron|script|pacifico|lobster/i;   // fine in a headline, tiring in a paragraph
+  const stack = (f) => `"${f.name}", ${serif(f.name) ? 'serif' : 'sans-serif'}`, weight = (f) => num(parseInt(f?.weight, 10), 100, 900, 400);
+  function build(t, jobs) {
+    const d = t.ds, of = (k) => jobs.find((c) => c.key === k)?.hex, bg = d.bg || of('background'); let text = d.text || of('text') || '#ffffff'; if (contrast(text, bg) < 4.5) text = best(bg, [text]);
+    const accent = d.accent || of('accent') || text;
+    let surface = mix(bg, text, .06), raised = mix(bg, text, .1); if (contrast(text, raised) < 4.8) { const deep = lum(text) > lum(bg) ? '#000000' : '#ffffff'; surface = mix(bg, deep, .1); raised = mix(bg, deep, .2); } const line = d.line === 'accent' ? mix(bg, accent, .5) : mix(bg, text, .2), on = best(accent, [bg, text]), onText = best(text, [bg]);
+    let muted = mix(bg, text, .62); for (let k = .66; k <= 1 && Math.min(contrast(muted, raised), contrast(muted, bg)) < 4.5; k += .04) muted = mix(bg, text, Math.min(1, k));
+    const F = t.fonts?.length ? t.fonts : [{ name: 'Inter', weight: '500', note: '' }], head = F[0], calm = F.filter((f) => !SHOWY.test(f.name)), body = calm.find((f) => /body|menu|label/i.test(f.role)) || calm.at(-1) || { name: 'Inter', weight: '400', stand: 1 }, n = head.note || '';
+    const caps = /capitals|all caps|uppercase/i.test(n) && !/not in capitals|no capitals/i.test(n), lh = Math.min(1.5, Math.max(.8, +(n.match(/line height (?:about |of |around )?([\d.]+\d)/i)?.[1] || (caps ? 1.05 : 1.1)))), ls = /very wide tracking/i.test(n) ? .3 : /slightly wide tracking/i.test(n) ? .03 : /wide tracking/i.test(n) ? .08 : /tight tracking|tight letter/i.test(n) ? -.02 : 0;
+    const h1 = d.h1, small = Math.max(26, Math.min(44, Math.round(h1 * .58))), h2 = Math.max(24, Math.round(h1 * .55)), h3 = Math.max(18, Math.min(26, Math.round(h1 * .32))), S = { tight: [4, 8, 12, 16, 20, 28, 40, 56], normal: [4, 8, 12, 16, 24, 40, 64, 96], airy: [4, 8, 16, 24, 32, 56, 88, 136] }[d.space];
+    const card = { glass: ['color-mix(in srgb, var(--surface) 68%, transparent)', '1px solid var(--line)', '0 12px 32px rgb(0 0 0 / .28)', '\n  backdrop-filter: blur(16px);'], flat: ['var(--surface)', d.line === 'none' ? '0' : '1px solid var(--line)', 'none', ''], glow: ['var(--surface)', '1px solid var(--line)', '0 0 24px color-mix(in srgb, var(--accent) 22%, transparent)', ''], plate: ['var(--surface)', '1px solid var(--line)', 'inset 0 0 0 4px var(--surface), inset 0 0 0 5px var(--line)', ''], plain: ['transparent', '0', 'none', `\n  padding-inline: 0; border-radius: 0;${d.line === 'none' ? '' : ' border-top: 1px solid var(--line);'}`] }[d.surface];
+    const btn = { solid: ['var(--accent)', 'var(--on-accent)', 'var(--accent)'], gradient: ['linear-gradient(100deg, var(--accent), var(--accent-2))', 'var(--on-accent)', 'transparent'], outline: ['transparent', 'var(--text)', 'var(--accent)'], light: ['var(--text)', 'var(--on-text)', 'var(--text)'] }[d.button];
+    // both ends of a gradient button must carry the same label colour
+    let two = mix(accent, on === '#000000' || lum(on) < lum(accent) ? '#ffffff' : '#000000', .25);
+    const px = (v) => v + 'px', css = `:root {
+  /* colours */
+  --bg: ${bg};
+  --surface: ${surface};
+  --raised: ${raised};
+  --line: ${line};
+  --text: ${text};
+  --muted: ${muted};
+  --accent: ${accent};
+  --accent-2: ${two};
+  --on-accent: ${on};
+  --on-text: ${onText};
+
+  /* type */
+  --font-head: ${stack(head)};
+  --font-body: ${stack(body)};
+  --text-display: clamp(${small}px, ${(h1 / 8.6).toFixed(1)}cqi, ${h1}px);
+  --text-h2: ${px(h2)};
+  --text-h3: ${px(h3)};
+  --text-body: 16px;
+  --text-small: 14px;
+
+  /* spacing */
+${S.map((v, i) => `  --space-${i + 1}: ${v}px;`).join('\n')}
+
+  /* corners */
+  --radius-card: ${px(d.card)};
+  --radius-button: ${px(d.btn)};
+  --radius-field: ${px(d.btn > 40 ? 24 : d.btn)};
+}
+
+.page { container-type: inline-size; background: var(--bg); color: var(--text); font: ${weight(body) > 500 ? 400 : weight(body)} var(--text-body)/1.55 var(--font-body); }
+.display, .h2, .h3 { margin: 0; font-family: var(--font-head); font-weight: ${weight(head)}; letter-spacing: ${ls}em;${caps ? ' text-transform: uppercase;' : ''} text-wrap: balance; }
+.display { font-size: var(--text-display); line-height: ${lh}; }
+.h2 { font-size: var(--text-h2); line-height: ${Math.max(lh, 1.12)}; }
+.h3 { font-size: var(--text-h3); line-height: 1.3; letter-spacing: ${Math.min(ls, .04)}em; }
+.muted { color: var(--muted); }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 0 var(--space-5); border: 1px solid ${btn[2]}; border-radius: var(--radius-button);
+  background: ${btn[0]}; color: ${btn[1]}; font: 600 15px/1 var(--font-body); cursor: pointer;
+  transition: transform .2s ease-out, opacity .2s ease-out;
+}
+.button:hover { opacity: .88; }
+.button:active { transform: scale(.98); }
+.button.second { background: transparent; border-color: var(--line); color: var(--text); }
+.button:focus-visible, .field:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+.card {
+  padding: var(--space-5); border: ${card[1]}; border-radius: var(--radius-card);
+  background: ${card[0]}; box-shadow: ${card[2]};${card[3]}
+}
+.field {
+  width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 var(--space-4);
+  border: 1px solid var(--line); border-radius: var(--radius-field);
+  background: var(--raised); color: var(--text); font: 400 16px/1 var(--font-body);
+}
+.field::placeholder { color: var(--muted); opacity: 1; }
+.tag { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius-button); font-size: var(--text-small); }`;
+    const surf = { glass: 'See-through panels with a soft blur and a thin line.', flat: 'Solid panels, one step lighter than the background, no shadow.', glow: 'Solid panels with a coloured line and a soft glow.', plate: 'Solid panels with a double thin frame.', plain: 'No boxes. Space and thin lines separate the parts.' }[d.surface], bt = { solid: 'Filled with the accent colour.', gradient: 'Filled with a soft gradient of the accent.', outline: 'Only a line in the accent colour.', light: 'Filled with the light text colour.' }[d.button];
+    const corner = (v) => (v === 0 ? 'square' : v > 40 ? 'fully round' : v + ' px');
+    const facts = [['Mood', d.mood], ['Type sizes', `Display ${h1}, title ${h2}, subtitle ${h3}, body 16, small 14 px. Headline line height ${lh}.`], ['Body font', body.stand ? 'Inter, a calm stand-in. The headline font is hard to read in small text.' : `${body.name}, for paragraphs, buttons and labels.`], ['Spacing', `${S.join(', ')} px`], ['Corners', `Cards ${corner(d.card)}, buttons ${corner(d.btn)}`], ['Panels', surf], ['Buttons', `${bt} The second button is an outline.`], ['Layout', d.layout], ['Icons', d.icons], ['Pictures', d.pictures]].filter((f) => f[1]);
+    return { css, facts, fit: (100 / (Math.max(...(head.text || t.title).split(/\s+/).map((w) => w.length), 4) * ((caps ? .8 : .62) + Math.max(0, ls)))).toFixed(1), sample: { head: head.text || t.title, body: d.mood }, check: { text: contrast(text, bg), muted: contrast(muted, raised), button: d.button === 'light' ? contrast(onText, text) : d.button === 'outline' ? contrast(text, bg) : Math.min(contrast(on, accent), d.button === 'gradient' ? contrast(on, two) : 99) } };
+  }
+  function text(t, jobs) {
+    const s = build(t, jobs), line = (x) => x.replace(/[\r\n]+/g, ' ');
+    return `# ${line(t.title)}: design system
+
+Follow this system for every page and component. Use only these colours, fonts, sizes and corners.
+
+## Rules
+${s.facts.map(([k, v]) => `- ${k}: ${line(v)}`).join('\n')}
+
+## Colours in the original design
+${jobs.map((c) => `- ${c.hex}: ${c.job}`).join('\n')}
+
+## Fonts
+${(t.fonts || []).map((f) => `- ${f.name} ${f.weight}, for ${line(f.role).toLowerCase()}. ${line(f.note)} https://fonts.google.com/?query=${encodeURIComponent(f.name)}`).join('\n') || '- Not read from the picture yet. Inter stands in for now.'}
+
+## Keep it right
+- One accent colour, used for the main action and the one thing that matters.
+- Text needs a contrast of at least 4.5 to 1 against what is behind it.
+- Buttons and fields are at least 44 px high, with a visible focus outline.
+- Motion is short and soft, 200 to 600 ms, and stops when the visitor asks for reduced motion.
+
+## Tokens and components
+\`\`\`css
+${s.css}
+\`\`\`
+`;
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // the preview lives in its own root, so it runs exactly the copied CSS and nothing leaks out
+  function show(host, t, jobs) {
+    const s = build(t, jobs), r = host.shadowRoot || host.attachShadow({ mode: 'open' }), st = document.createElement('style'), box = document.createElement('div');
+    st.textContent = s.css.replace(':root', ':host') + '\n.page{padding:var(--space-6) var(--space-5);border-radius:16px;overflow:hidden}.row{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}.two{display:grid;gap:var(--space-4);margin-top:var(--space-6)}@container (min-width:460px){.two{grid-template-columns:1fr 1fr}}p{margin:var(--space-3) 0 0}.card .field{margin-top:var(--space-3)}.tag+.h3{margin-top:var(--space-3)}';
+    box.className = 'page'; box.innerHTML = `<div class="display" dir="auto" style="font-size:min(var(--text-display),${s.fit}cqi)">${esc(s.sample.head)}</div><p class="muted">${esc(s.sample.body)}</p><div class="row"><button class="button" type="button">Main button</button><button class="button second" type="button">Second</button></div><div class="two"><div class="card"><span class="tag">Label</span><p class="h3">Card title</p><p class="muted">Text inside a card.</p></div><div class="card"><p class="h3" style="margin:0">Form</p><input class="field" aria-label="Sample field" placeholder="Your email"></div></div>`;
+    r.replaceChildren(st, box); return s;
+  }
+  return { build, text, show, tidy };
+})();

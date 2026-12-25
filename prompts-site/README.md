@@ -14,3 +14,7 @@ Font: Inter (OFL). Tool logos: Simple Icons.
 Templates (`js/templates.js`): design pictures in `media/templates/`, listed in `tools/templates.json` and written to `js/templates-data.js`. Colours are measured from the pixels in the browser; for a visitor's own picture Claude names the closest Google Fonts on request, and the picture stays in that browser. Bundled sample faces are OFL.
 
 Best match: on the templates page a visitor's picture is ranked against every palette in the browser, then Claude picks four from `media/templates/sheet.webp`, the numbered overview. Run `python3 tools/sheet.py` after any change to `tools/templates.json`, because the numbers follow its order.
+
+## Design systems
+
+`js/system.js` turns a template into a full design system (tokens, type sizes, spacing, corners, buttons, cards, fields, rules). The preview on the page runs the same CSS that is copied. The traits of each template (corners, panels, button style, mood, layout) are read by eye and kept in `tools/systems.py`; add a line there for every new template and run it after the colours are measured. For a visitor's own picture, Claude reads the traits.
