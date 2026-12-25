@@ -1,5 +1,709 @@
 [
  {
+  "id": "elite",
+  "title": "Elite Rankers poster",
+  "kind": "Poster",
+  "src": "media/templates/elite.webp",
+  "w": 1080,
+  "h": 1350,
+  "colors": [
+   {
+    "hex": "#090607",
+    "share": 67.6
+   },
+   {
+    "hex": "#2b2724",
+    "share": 16.4
+   },
+   {
+    "hex": "#875758",
+    "share": 4.2
+   },
+   {
+    "hex": "#4b4746",
+    "share": 4.2
+   },
+   {
+    "hex": "#980305",
+    "share": 2.8
+   },
+   {
+    "hex": "#f7c8c7",
+    "share": 2.1
+   },
+   {
+    "hex": "#d61617",
+    "share": 1.6
+   },
+   {
+    "hex": "#faf9f9",
+    "share": 1.1
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Large word",
+    "name": "Anton",
+    "weight": "400",
+    "note": "Heavy capitals, two letters in red, the last one drawn by hand.",
+    "text": "MARKETING",
+    "sure": "medium"
+   },
+   {
+    "role": "Small lines",
+    "name": "Poppins",
+    "weight": "500",
+    "note": "Sentence case, spread across the top.",
+    "text": "Smarter campaigns.",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "raze",
+  "title": "RAZE modeling agency",
+  "kind": "Agency site",
+  "src": "media/templates/raze.webp",
+  "w": 1080,
+  "h": 1920,
+  "colors": [
+   {
+    "hex": "#361418",
+    "share": 33.3
+   },
+   {
+    "hex": "#050202",
+    "share": 28.6
+   },
+   {
+    "hex": "#77131c",
+    "share": 22.6
+   },
+   {
+    "hex": "#a85b65",
+    "share": 5.3
+   },
+   {
+    "hex": "#494448",
+    "share": 3.7
+   },
+   {
+    "hex": "#ec2713",
+    "share": 3.3
+   },
+   {
+    "hex": "#f6c1c6",
+    "share": 2
+   },
+   {
+    "hex": "#fcfae9",
+    "share": 1.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and text",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Light and semibold lines mixed, first letters enlarged. The RAZE logo is custom drawn, not a font.",
+    "text": "We redefine the standards of modeling",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "survive",
+  "title": "Checkmate, survive the chaos",
+  "kind": "App screen",
+  "src": "media/templates/survive.webp",
+  "w": 1080,
+  "h": 1920,
+  "colors": [
+   {
+    "hex": "#03080b",
+    "share": 41.7
+   },
+   {
+    "hex": "#172728",
+    "share": 18.8
+   },
+   {
+    "hex": "#d6c6a9",
+    "share": 11.5
+   },
+   {
+    "hex": "#454b47",
+    "share": 9.5
+   },
+   {
+    "hex": "#b29d78",
+    "share": 7.8
+   },
+   {
+    "hex": "#2d7468",
+    "share": 6.8
+   },
+   {
+    "hex": "#46a595",
+    "share": 2.5
+   },
+   {
+    "hex": "#fbf1d8",
+    "share": 1.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headline",
+    "name": "Permanent Marker",
+    "weight": "400",
+    "note": "Dry brush capitals, slightly tilted, line height about 1.",
+    "text": "SURVIVE THE CHAOS.",
+    "sure": "low"
+   },
+   {
+    "role": "Quote",
+    "name": "Newsreader",
+    "weight": "400",
+    "note": "Line height about 1.4.",
+    "text": "A single move won’t win the game.",
+    "sure": "medium"
+   },
+   {
+    "role": "Handwritten lines",
+    "name": "Kalam",
+    "weight": "400",
+    "note": "Used for short mottos only.",
+    "text": "Discipline today, freedom tomorrow.",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "megalodon",
+  "title": "Megalodon underwater camera",
+  "kind": "Product page",
+  "src": "media/templates/megalodon.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#031519",
+    "share": 67.6
+   },
+   {
+    "hex": "#023a45",
+    "share": 16.8
+   },
+   {
+    "hex": "#056776",
+    "share": 7.7
+   },
+   {
+    "hex": "#798488",
+    "share": 2.8
+   },
+   {
+    "hex": "#03a9b2",
+    "share": 2
+   },
+   {
+    "hex": "#88d5da",
+    "share": 1
+   },
+   {
+    "hex": "#d7f3f5",
+    "share": 1
+   },
+   {
+    "hex": "#a4a9ab",
+    "share": 0.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Bebas Neue",
+    "weight": "400",
+    "note": "All capitals with a worn texture, line height about 1.",
+    "text": "CAPTURE. EXPLORE. CONQUER.",
+    "sure": "medium"
+   },
+   {
+    "role": "Body and lists",
+    "name": "Roboto",
+    "weight": "400",
+    "note": "Line height about 1.5.",
+    "text": "Engineered for extreme conditions.",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "orb",
+  "title": "Home Assistant, orb garden",
+  "kind": "Smart home panel",
+  "src": "media/templates/orb.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#191926",
+    "share": 55.8
+   },
+   {
+    "hex": "#363758",
+    "share": 17.3
+   },
+   {
+    "hex": "#86848b",
+    "share": 8
+   },
+   {
+    "hex": "#566798",
+    "share": 5.7
+   },
+   {
+    "hex": "#753b1a",
+    "share": 4.7
+   },
+   {
+    "hex": "#fbe8d8",
+    "share": 4.3
+   },
+   {
+    "hex": "#863b78",
+    "share": 2.2
+   },
+   {
+    "hex": "#a75924",
+    "share": 2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Clock",
+    "name": "Michroma",
+    "weight": "400",
+    "note": "Wide digits with an amber glow.",
+    "text": "23:41",
+    "sure": "medium"
+   },
+   {
+    "role": "Titles and labels",
+    "name": "Figtree",
+    "weight": "400",
+    "note": "For Cyrillic text use Montserrat, because Figtree has none.",
+    "text": "Home Assistant",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "narcun",
+  "title": "Narcun space dashboard",
+  "kind": "Dashboard",
+  "src": "media/templates/narcun.webp",
+  "w": 1199,
+  "h": 1803,
+  "colors": [
+   {
+    "hex": "#151626",
+    "share": 78.8
+   },
+   {
+    "hex": "#373748",
+    "share": 12.1
+   },
+   {
+    "hex": "#670978",
+    "share": 2.1
+   },
+   {
+    "hex": "#65646a",
+    "share": 1.8
+   },
+   {
+    "hex": "#2b4b86",
+    "share": 1.6
+   },
+   {
+    "hex": "#9a1796",
+    "share": 1.4
+   },
+   {
+    "hex": "#357bc6",
+    "share": 1.3
+   },
+   {
+    "hex": "#a7e4ed",
+    "share": 0.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Logo",
+    "name": "Zen Dots",
+    "weight": "400",
+    "note": "Lowercase and wide. The rest of the text in this picture is not readable.",
+    "text": "narcun",
+    "sure": "low"
+   }
+  ]
+ },
+ {
+  "id": "velocity",
+  "title": "Velocity car app",
+  "kind": "App screens",
+  "src": "media/templates/velocity.webp",
+  "w": 1024,
+  "h": 1536,
+  "colors": [
+   {
+    "hex": "#060707",
+    "share": 75.5
+   },
+   {
+    "hex": "#272727",
+    "share": 16.6
+   },
+   {
+    "hex": "#575758",
+    "share": 2.3
+   },
+   {
+    "hex": "#76290a",
+    "share": 1.8
+   },
+   {
+    "hex": "#767778",
+    "share": 1.5
+   },
+   {
+    "hex": "#f46a26",
+    "share": 0.9
+   },
+   {
+    "hex": "#b84918",
+    "share": 0.7
+   },
+   {
+    "hex": "#d6d6d7",
+    "share": 0.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Greeting",
+    "name": "Newsreader",
+    "weight": "400",
+    "note": "Large name, smaller line above it.",
+    "text": "Good Evening, Areeba",
+    "sure": "medium"
+   },
+   {
+    "role": "Titles, labels and numbers",
+    "name": "Figtree",
+    "weight": "400",
+    "note": "Sentence case, regular weight throughout.",
+    "text": "Same roads. Higher standards.",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "nova",
+  "title": "Nova discipline app",
+  "kind": "App screens",
+  "src": "media/templates/nova.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#05080b",
+    "share": 65.5
+   },
+   {
+    "hex": "#252728",
+    "share": 27.9
+   },
+   {
+    "hex": "#55575a",
+    "share": 3.6
+   },
+   {
+    "hex": "#74777a",
+    "share": 1.3
+   },
+   {
+    "hex": "#a9854a",
+    "share": 0.7
+   },
+   {
+    "hex": "#d7a957",
+    "share": 0.4
+   },
+   {
+    "hex": "#ead49b",
+    "share": 0.3
+   },
+   {
+    "hex": "#a5a7a9",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Poster lines",
+    "name": "Barlow Semi Condensed",
+    "weight": "500",
+    "note": "Italic capitals, line height about 1.4.",
+    "text": "THE GRIND LOOKS LONELY",
+    "sure": "medium"
+   },
+   {
+    "role": "Titles and labels",
+    "name": "Roboto",
+    "weight": "400",
+    "note": "Capitals with tracking about 5%.",
+    "text": "BECOME UNSTOPPABLE",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "nexa",
+  "title": "Nexa smart homes",
+  "kind": "Property site",
+  "src": "media/templates/nexa.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#021536",
+    "share": 67.2
+   },
+   {
+    "hex": "#032876",
+    "share": 10.2
+   },
+   {
+    "hex": "#475877",
+    "share": 7.2
+   },
+   {
+    "hex": "#35384a",
+    "share": 4.8
+   },
+   {
+    "hex": "#0867c7",
+    "share": 4.5
+   },
+   {
+    "hex": "#27c7f4",
+    "share": 3.3
+   },
+   {
+    "hex": "#e5e6ec",
+    "share": 1.7
+   },
+   {
+    "hex": "#4737f6",
+    "share": 1.1
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headline",
+    "name": "Zen Dots",
+    "weight": "400",
+    "note": "Wide letters, cyan to violet gradient on the second line.",
+    "text": "The Future of Living",
+    "sure": "low"
+   },
+   {
+    "role": "Titles and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Section titles at 500, body small at line height 1.5.",
+    "text": "Exclusive Smart Homes",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "morgan",
+  "title": "Alex Morgan portfolio",
+  "kind": "Portfolio",
+  "src": "media/templates/morgan.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#272727",
+    "share": 32.7
+   },
+   {
+    "hex": "#040404",
+    "share": 30.6
+   },
+   {
+    "hex": "#575757",
+    "share": 14
+   },
+   {
+    "hex": "#a78778",
+    "share": 9.6
+   },
+   {
+    "hex": "#d3ac9a",
+    "share": 7
+   },
+   {
+    "hex": "#e6dcd4",
+    "share": 6.1
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Name",
+    "name": "League Gothic",
+    "weight": "400",
+    "note": "Tall capitals, silver gradient, very tight tracking.",
+    "text": "ALEX MORGAN",
+    "sure": "medium"
+   },
+   {
+    "role": "Text and buttons",
+    "name": "Figtree",
+    "weight": "400",
+    "note": "Buttons are bold capitals with wide tracking.",
+    "text": "Creative Designer & Illustrator",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "eclipse",
+  "title": "Eclipse weather app",
+  "kind": "App screen",
+  "src": "media/templates/eclipse.webp",
+  "w": 853,
+  "h": 1706,
+  "colors": [
+   {
+    "hex": "#020b15",
+    "share": 63.1
+   },
+   {
+    "hex": "#162c44",
+    "share": 23.2
+   },
+   {
+    "hex": "#385676",
+    "share": 7.6
+   },
+   {
+    "hex": "#786969",
+    "share": 1.7
+   },
+   {
+    "hex": "#4a88a8",
+    "share": 1.5
+   },
+   {
+    "hex": "#89a9c7",
+    "share": 1.3
+   },
+   {
+    "hex": "#b9d4ea",
+    "share": 1.1
+   },
+   {
+    "hex": "#f8f9fa",
+    "share": 0.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Greeting and temperature",
+    "name": "Lora",
+    "weight": "400",
+    "note": "Very large number, thin contrast.",
+    "text": "Areeba 18°C",
+    "sure": "medium"
+   },
+   {
+    "role": "Labels and forecast",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Sentence case, line height about 1.4.",
+    "text": "Temperature Forecast",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "antarikfox",
+  "title": "Antarikfox smart home",
+  "kind": "Smart home panel",
+  "src": "media/templates/antarikfox.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#090808",
+    "share": 62.3
+   },
+   {
+    "hex": "#272627",
+    "share": 22.2
+   },
+   {
+    "hex": "#585758",
+    "share": 4.4
+   },
+   {
+    "hex": "#873806",
+    "share": 3.2
+   },
+   {
+    "hex": "#777778",
+    "share": 3.2
+   },
+   {
+    "hex": "#e88818",
+    "share": 1.8
+   },
+   {
+    "hex": "#b95608",
+    "share": 1.5
+   },
+   {
+    "hex": "#d7d7d8",
+    "share": 1.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Logo",
+    "name": "Exo 2",
+    "weight": "600",
+    "note": "Wide italic capitals.",
+    "text": "ANTARIKFOX",
+    "sure": "low"
+   },
+   {
+    "role": "Titles and labels",
+    "name": "Roboto",
+    "weight": "500",
+    "note": "Has Cyrillic, labels at 400.",
+    "text": "Mass Effect Theme",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
   "id": "axolotl",
   "title": "Axolotl energy drink",
   "kind": "Product page",
@@ -9,35 +713,35 @@
   "colors": [
    {
     "hex": "#366858",
-    "share": 31.7
+    "share": 36.3
    },
    {
-    "hex": "#194638",
-    "share": 29.9
+    "hex": "#273826",
+    "share": 30.1
    },
    {
     "hex": "#091608",
-    "share": 18.3
+    "share": 13.9
    },
    {
-    "hex": "#689689",
-    "share": 12.5
+    "hex": "#3c9487",
+    "share": 10
    },
    {
-    "hex": "#5a7716",
-    "share": 2.9
+    "hex": "#95a96a",
+    "share": 2.7
    },
    {
-    "hex": "#a5bbc7",
-    "share": 2.8
+    "hex": "#9cb5c2",
+    "share": 2.7
    },
    {
-    "hex": "#b5c787",
-    "share": 0.9
+    "hex": "#698509",
+    "share": 2.5
    },
    {
-    "hex": "#f7f9f6",
-    "share": 0.9
+    "hex": "#c8d9e5",
+    "share": 1.8
    }
   ],
   "fonts": [
@@ -73,31 +777,31 @@
    },
    {
     "hex": "#473757",
-    "share": 28.3
+    "share": 25.8
    },
    {
-    "hex": "#896ab4",
-    "share": 10.6
+    "hex": "#785546",
+    "share": 10.9
    },
    {
-    "hex": "#574a95",
-    "share": 9.2
-   },
-   {
-    "hex": "#b58bc5",
+    "hex": "#9a78c5",
     "share": 8.7
    },
    {
     "hex": "#f9c8a8",
-    "share": 7.3
+    "share": 8
+   },
+   {
+    "hex": "#5a55a3",
+    "share": 7.9
+   },
+   {
+    "hex": "#c79be7",
+    "share": 5.4
    },
    {
     "hex": "#faf9fb",
     "share": 3.3
-   },
-   {
-    "hex": "#d6aaf5",
-    "share": 2.5
    }
   ],
   "fonts": [
@@ -129,35 +833,35 @@
   "colors": [
    {
     "hex": "#0b1713",
-    "share": 69.4
+    "share": 71.4
    },
    {
-    "hex": "#29332a",
-    "share": 11.4
-   },
-   {
-    "hex": "#4a534a",
-    "share": 7
+    "hex": "#343c36",
+    "share": 13.9
    },
    {
     "hex": "#777867",
-    "share": 3.6
+    "share": 4.8
    },
    {
-    "hex": "#7a9757",
+    "hex": "#476619",
     "share": 3.1
    },
    {
-    "hex": "#ead7b6",
+    "hex": "#b49c76",
+    "share": 3
+   },
+   {
+    "hex": "#e1ceb1",
     "share": 2
    },
    {
-    "hex": "#a3c864",
-    "share": 1.7
+    "hex": "#a1c85e",
+    "share": 0.9
    },
    {
-    "hex": "#666619",
-    "share": 1.6
+    "hex": "#779945",
+    "share": 0.7
    }
   ],
   "fonts": [
@@ -181,27 +885,23 @@
   "colors": [
    {
     "hex": "#090909",
-    "share": 79.6
+    "share": 82.2
    },
    {
-    "hex": "#282625",
-    "share": 9.9
+    "hex": "#383737",
+    "share": 11.4
    },
    {
-    "hex": "#474747",
-    "share": 6.3
+    "hex": "#695439",
+    "share": 3.9
    },
    {
-    "hex": "#896538",
-    "share": 2.8
+    "hex": "#a6773a",
+    "share": 1.8
    },
    {
-    "hex": "#b58747",
-    "share": 0.9
-   },
-   {
-    "hex": "#e4b664",
-    "share": 0.5
+    "hex": "#e3b35d",
+    "share": 0.6
    }
   ],
   "fonts": [
@@ -233,31 +933,35 @@
   "colors": [
    {
     "hex": "#061419",
-    "share": 43.5
+    "share": 51.7
    },
    {
-    "hex": "#07343a",
-    "share": 23.8
+    "hex": "#273a45",
+    "share": 21.8
    },
    {
-    "hex": "#07545a",
-    "share": 13.5
+    "hex": "#076b74",
+    "share": 10.3
    },
    {
-    "hex": "#178994",
-    "share": 8.4
+    "hex": "#079aa4",
+    "share": 6.3
    },
    {
-    "hex": "#17c6ca",
-    "share": 5.5
+    "hex": "#b8c4ca",
+    "share": 3.2
    },
    {
-    "hex": "#f7f9fb",
-    "share": 2.8
+    "hex": "#dcebf2",
+    "share": 2.4
    },
    {
     "hex": "#07f6fb",
-    "share": 2.4
+    "share": 2.2
+   },
+   {
+    "hex": "#07c5ca",
+    "share": 2.1
    }
   ],
   "fonts": [
@@ -285,27 +989,31 @@
    },
    {
     "hex": "#262729",
-    "share": 17.9
+    "share": 22.7
    },
    {
-    "hex": "#474647",
-    "share": 9.7
+    "hex": "#575758",
+    "share": 8.6
    },
    {
-    "hex": "#676768",
-    "share": 5.7
+    "hex": "#a56839",
+    "share": 2.1
    },
    {
-    "hex": "#b78668",
-    "share": 2.5
+    "hex": "#888888",
+    "share": 2
    },
    {
-    "hex": "#a7a7a8",
-    "share": 1.3
+    "hex": "#c8936c",
+    "share": 1.8
    },
    {
-    "hex": "#e9b688",
-    "share": 1.2
+    "hex": "#f4b97c",
+    "share": 0.7
+   },
+   {
+    "hex": "#fce7c6",
+    "share": 0.2
    }
   ],
   "fonts": [

@@ -17,9 +17,11 @@ window.TEMPLATE_PAGES = ({ $, $$, main, esc, copy, toast, store, I, P, watch, us
     for (let i = 0; i < d.length; i += 4) { const k = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | d[i + 2] >> 4; let b = bins.get(k); if (!b) bins.set(k, b = [0, 0, 0, 0]); b[0] += d[i]; b[1] += d[i + 1]; b[2] += d[i + 2]; b[3]++; }
     const list = [...bins.values()].map(([r, g, b, c]) => { const q = [r / c, g / c, b / c], l = lab(...q); return { q, l, c, chroma: Math.hypot(l[1], l[2]) }; }), out = [];
     const pick = (score, gap, stop) => { for (const x of [...list].sort((a, b) => score(b) - score(a))) { if (out.length >= stop || score(x) <= 0) break; if (out.every((o) => far(o.l, x.l) > gap)) out.push(x); } };
-    pick((x) => x.c, .11, 4);                                              // the large areas
-    pick((x) => (x.c / n > .0006 ? x.chroma * Math.cbrt(x.c) : 0), .1, 7);  // small vivid accents
-    pick((x) => (x.c / n > .0004 && x.l[0] > .86 ? x.l[0] * Math.cbrt(x.c) : 0), .12, 8); // the light text
+    for (const x of list) { x.near = 0; for (const y of list) if (far(x.l, y.l) < .055) x.near += y.c; x.near /= n; }   // a glow spreads over many near shades, so count them together
+    pick((x) => x.c, .13, 3);                                                                       // the large areas
+    pick((x) => (x.near > .0015 && x.c / n > .0003 && x.chroma > .025 ? x.chroma ** 1.7 * x.near ** .22 : 0), .12, 6);  // the accents, brightest first
+    pick((x) => (x.near > .001 && x.l[0] > .86 ? x.l[0] * Math.cbrt(x.near) : 0), .12, 7);          // the light text
+    pick((x) => (x.near > .002 ? x.c : 0), .11, 8);
     const sum = out.map(() => 0); for (const x of list) { let m = 0; out.forEach((o, i) => { if (far(o.l, x.l) < far(out[m].l, x.l)) m = i; }); sum[m] += x.c; }
     return out.map((o, i) => ({ hex: hex(...o.q), share: +(sum[i] / n * 100).toFixed(1) })).sort((a, b) => b.share - a.share);
   }
@@ -73,7 +75,7 @@ Rules: one entry for each clearly different typeface or role, at most 4, largest
     const d = $('[data-del]'); if (d) d.onclick = () => { if (d.dataset.sure) { B[t.id]?.busy?.abort(); own = own.filter((x) => x.id !== t.id); keep(); location.hash = 'templates'; } else { d.dataset.sure = 1; d.textContent = 'Press again to remove'; } };
   }
   const chip = (h, n) => `<button type="button" data-hex="${h}" aria-label="Copy ${h}"><i style="background:${h}"></i><b>${h}</b><span>${n}</span></button>`;
-  const HERE = ['Barlow Semi Condensed', 'Inter', 'Figtree', 'Caveat', 'Rajdhani', 'Barlow', 'Bebas Neue', 'Newsreader'];   // bundled, so their sample is drawn in the real face
+  const HERE = ['Barlow Semi Condensed', 'Inter', 'Figtree', 'Caveat', 'Rajdhani', 'Barlow', 'Bebas Neue', 'Newsreader', 'Permanent Marker', 'Kalam', 'Michroma', 'Zen Dots', 'Lora', 'League Gothic', 'Roboto', 'Exo 2', 'Anton', 'Poppins'];   // bundled, so their sample is drawn in the real face
   function fontBox(t) {
     const s = $('#fonts'); if (!s || $('#tpl').dataset.id !== t.id) return; const b = B[t.id] || { msg: '' }, f = t.fonts;
     s.innerHTML = `<h2>Fonts</h2>${f?.length ? `<ul class="faces">${f.map((x) => `<li><p class="set"${HERE.includes(x.name) ? ` style="font-family:'${x.name}';font-weight:${parseInt(x.weight, 10) || 400}"` : ''}>${esc(x.text || x.name)}</p><p><b>${esc(x.name)}</b> ${esc(x.weight)}<span>${esc(x.role)}</span></p><p class="nt">${esc(x.note)}${x.sure === 'high' ? '' : x.sure === 'low' ? ' Unsure match.' : ' Close match.'}</p><a href="https://fonts.google.com/?query=${encodeURIComponent(x.name)}" target="_blank" rel="noopener">Find ${esc(x.name)} on Google Fonts</a></li>`).join('')}</ul>` : `<p class="nt">${b.busy ? 'Reading the letters…' : 'Claude looks at the letters and names the closest free fonts. It uses your Claude account.'}</p>`}
