@@ -9,6 +9,7 @@
 
   const I = {
     mark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-6-4.500-6 4.500z"/></svg>',
+    pic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l4.500-4.500 4 4 3-3L20 17M15.500 9.200h.01"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h14v-3M13 5h6v6M19 5l-9 9"/></svg>',
     pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg>', play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.800 14 8 4 14.200z"/></svg>',
   };
@@ -56,7 +57,7 @@
     const cat = CATS.find((c) => c.toLowerCase() === view), sv = view === 'saved';
     let list = sv ? saved.map(by) : cat ? S.filter((s) => s.cat === cat) : S; if (query) list = list.filter(match);
     const chip = (h, n, on) => `<a class="chip" href="#${h}"${on ? ' aria-current="page"' : ''}>${n}</a>`;
-    main.innerHTML = `<div class="in"><div class="top"><h1>${sv ? 'Saved prompts' : 'Moving websites, and the prompt behind each one'}</h1><nav class="chips" aria-label="Categories">${chip('all', 'All', !cat && !sv)}${CATS.map((c) => chip(c.toLowerCase(), c, c === cat)).join('')}</nav></div><div id="list"></div></div>`;
+    main.innerHTML = `<div class="in"><div class="top"><h1>${sv ? 'Saved prompts' : 'Moving websites, and the prompt behind each one'}</h1><a class="ghost pic" href="#image">${I.pic}Get a prompt from your image</a><nav class="chips" aria-label="Categories">${chip('all', 'All', !cat && !sv)}${CATS.map((c) => chip(c.toLowerCase(), c, c === cat)).join('')}</nav></div><div id="list"></div></div>`;
     fill(list, sv); document.title = 'Nuskha: website prompt library';
   }
   function fill(list, sv) {
@@ -84,12 +85,64 @@
     $('[data-save]').onclick = (e) => { const k = saved.includes(s.id); saved = k ? saved.filter((x) => x !== s.id) : [s.id, ...saved]; store.set('saved', saved); count(); e.currentTarget.setAttribute('aria-pressed', !k); $('span', e.currentTarget).textContent = k ? 'Save' : 'Saved'; toast(k ? 'Removed from saved' : 'Saved in this browser'); };
   }
 
+  /* ---------- a prompt from the visitor's own picture ---------- */
+  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', note: '', text: '', done: '', busy: null, msg: '' };
+  { const o = store.get('image', null); if (o && typeof o.done === 'string' && P.KINDS[o.kind]) { W.done = o.done; W.kind = o.kind; } }
+  const RULES = (S[0].prompt.match(/## BUILD RULES[\s\S]*$/) || [''])[0].trim();
+  function fromImage() {
+    document.title = 'Prompt from your image';
+    main.innerHTML = `<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><b aria-current="page">From your image</b></nav>
+    <div class="mk"><form id="mk"><h1>Get a prompt from your image</h1><p class="desc">Claude looks at the picture and writes the prompt that would make it.</p>
+      <label class="drop" id="drop"><input id="file" type="file" accept="image/*" class="sr"><span id="dropin"></span></label>
+      <fieldset><legend>What should the prompt make?</legend><div class="kinds">${Object.entries(P.KINDS).map(([k, v]) => `<label><input class="sr" type="radio" name="kind" value="${k}"${k === W.kind ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
+      <label class="note" for="note">Anything to change or add? <i>Optional, any language</i></label><textarea id="note" rows="2" maxlength="600" dir="auto" placeholder="Same look, but for a coffee brand"></textarea>
+      <button class="white" id="goimg" type="submit"></button><p class="msg" id="msg" role="status"></p></form>
+      <section class="out" id="out" aria-label="Suggested prompt"></section></div></div>`;
+    const f = $('#file'), d = $('#drop'), note = $('#note'); note.value = W.note; note.oninput = () => { W.note = note.value; };
+    f.onchange = () => { if (f.files[0]) take(f.files[0]); f.value = ''; };
+    ['dragenter', 'dragover'].forEach((n) => d.addEventListener(n, () => d.classList.add('over'))); ['dragleave', 'drop'].forEach((n) => d.addEventListener(n, () => d.classList.remove('over')));
+    $$('[name=kind]').forEach((x) => { x.onchange = () => { W.kind = x.value; }; });
+    $('#mk').onsubmit = (e) => { e.preventDefault(); W.busy ? W.busy.abort() : write(); };
+    face(); show(); P.ready().then((s) => { if (!s && !W.msg) { W.msg = 'Writing works on the artifact page at claude.ai, when you are signed in.'; face(); } });
+  }
+  function face() {
+    if (!$('#mk')) return; const p = W.pic;
+    $('#dropin').innerHTML = p ? `<img alt="Your picture" src="${p.url}"><em>Change picture</em>` : `${I.pic}<b>Choose a picture</b>or drop it here, or paste it`; $('#drop').classList.toggle('has', !!p);
+    const b = $('#goimg'); b.textContent = W.busy ? 'Stop' : W.text || W.done ? 'Write a new prompt' : 'Write the prompt'; b.disabled = !p && !W.busy; $('#msg').textContent = W.msg;
+  }
+  async function take(file) {
+    if (W.busy) return; W.msg = '';
+    try { if (!/^image\//.test(file.type)) throw 0; const p = await P.shrink(file); if (W.pic) URL.revokeObjectURL(W.pic.url); W.pic = p; } catch { W.msg = 'This file cannot be opened as a picture. Try a JPG, PNG or WebP.'; }
+    if (here() !== 'image') location.hash = 'image'; else face();
+  }
+  function show() {
+    const o = $('#out'); if (!o) return; const t = W.busy ? W.text : W.done;
+    if (!t) { o.innerHTML = W.busy ? '<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Looking at your picture</p>' : '<p class="idle">The prompt appears here.</p>'; return; }
+    const tools = W.kind === 'website' && !W.busy ? `<div class="in5"><span>Open in</span>${T.map((x) => `<a href="${x.u}" target="_blank" rel="noopener" data-tool="${x.n}" aria-label="Copy the prompt and open ${x.n}" title="${x.n}"><svg viewBox="0 0 24 24" fill="${x.c}" aria-hidden="true"><path d="${x.d}"/></svg></a>`).join('')}</div>` : '';
+    o.innerHTML = `<div class="fh"><div><h2>Suggested prompt</h2><p>${W.busy ? 'Writing' : `${t.split(/\s+/).length} words`}</p></div>${W.busy ? '' : '<button class="white" type="button" data-copy>Copy prompt</button>'}</div>${tools}<div class="doc">${doc(t)}</div>`;
+    const no = 'Copying is blocked here. Select the text of the prompt below.', c = $('[data-copy]', o); if (c) c.onclick = async () => toast(await copy(t) ? 'Prompt copied' : no);
+    $$('[data-tool]', o).forEach((a) => { a.onclick = () => { copy(t).then((ok) => toast(ok ? `Prompt copied. Paste it in ${a.dataset.tool}.` : no)); }; });
+  }
+  async function write() {
+    const p = W.pic; if (!p || W.busy) return; const kind = W.kind, ac = W.busy = new AbortController(); W.text = ''; W.msg = ''; face(); show();
+    if (innerWidth < 1000) $('#out').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    try {
+      const s = await P.ready(); if (!s) { W.msg = 'Writing works on the artifact page at claude.ai, when you are signed in.'; return; }
+      let t0 = 0; const r = await s(P.build(kind, W.note.trim()), { images: [p.blob], signal: ac.signal, modelTier: 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
+      const out = P.clean(r.text || ''); if (!out) throw new Error('empty');
+      W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('image', { kind, done: W.done });
+    } catch (e) { W.msg = ac.signal.aborted ? 'Stopped.' : P.why(e); } finally { W.busy = null; W.text = ''; face(); show(); }
+  }
+  addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); take(f); } });
+  addEventListener('dragover', (e) => e.preventDefault());
+  addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) take(f); });
+
   /* ---------- moving between pages ---------- */
   const here = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; } return h === 'main' ? last || 'all' : h || 'all'; };
   function route(first) {
-    const h = here(), s = by(h); if (h === last) return; const back = by(last) && !s; eye.disconnect(); shut();
-    if (s) { if (last && !by(last)) gridY = scrollY; detail(s); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
-    if (!s) from = h; last = h; if (!first) main.focus({ preventScroll: true });
+    const h = here(), s = by(h); if (h === last) return; const back = (by(last) || last === 'image') && !s; eye.disconnect(); shut();
+    if (s || h === 'image') { if (last && !by(last) && last !== 'image') gridY = scrollY; s ? detail(s) : fromImage(); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
+    if (!s && h !== 'image') from = h; last = h; if (!first) main.focus({ preventScroll: true });
   }
   let from = 'all';
   addEventListener('hashchange', () => route());
@@ -106,14 +159,14 @@
   const menu = $('#menu'), mb = $('#openMenu'), sf = $('#search'), sb = $('#openSearch'), q = $('#q');
   const setMenu = (o) => { menu.hidden = !o; mb.setAttribute('aria-expanded', o); }, setSearch = (o) => { sf.hidden = !o; sb.setAttribute('aria-expanded', o); };
   function shut() { setMenu(false); if (!query) setSearch(false); }
-  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all">All prompts<span>${S.length}</span></a>${CATS.map((c) => `<a href="#${c.toLowerCase()}">${c}<span>${S.filter((s) => s.cat === c).length}</span></a>`).join('')}<a href="#saved">Saved<span>${saved.length}</span></a><hr><button type="button" id="mv" aria-pressed="${moving}">Moving previews<span>${moving ? 'On' : 'Off'}</span></button></div>`; };
+  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all">All prompts<span>${S.length}</span></a>${CATS.map((c) => `<a href="#${c.toLowerCase()}">${c}<span>${S.filter((s) => s.cat === c).length}</span></a>`).join('')}<a href="#saved">Saved<span>${saved.length}</span></a><a href="#image">From your image</a><hr><button type="button" id="mv" aria-pressed="${moving}">Moving previews<span>${moving ? 'On' : 'Off'}</span></button></div>`; };
   mb.onclick = () => { const o = menu.hidden; if (o) { drawMenu(); if (!query) setSearch(false); } setMenu(o); };
   menu.onclick = (e) => {
     if (e.target.closest('#mv')) { moving = !moving; store.set('moving', moving); drawMenu(); $('#mv').focus(); $$('.shot').forEach(run); const v = $('.media video'); if (v) moving ? v.play().catch(() => {}) : v.pause(); }
     if (e.target.closest('a')) { query = ''; q.value = ''; setSearch(false); if (e.target.closest('a').hash.slice(1) === here()) { last = ''; route(); } setMenu(false); }
   };
   sb.onclick = () => { const o = sf.hidden; setMenu(false); setSearch(o); if (o) q.focus(); else if (query) { query = ''; q.value = ''; find(); } };
-  function find() { const h = here(); if (by(h)) { location.hash = 'all'; return; } last = h; eye.disconnect(); const keep = document.activeElement === q; gallery(h); scrollTo(0, 0); if (keep) q.focus({ preventScroll: true }); }
+  function find() { const h = here(); if (by(h) || h === 'image') { location.hash = 'all'; return; } last = h; eye.disconnect(); const keep = document.activeElement === q; gallery(h); scrollTo(0, 0); if (keep) q.focus({ preventScroll: true }); }
   let ft; q.oninput = () => { query = q.value.trim(); clearTimeout(ft); ft = setTimeout(find, 140); };
   sf.onsubmit = (e) => { e.preventDefault(); q.blur(); };
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!menu.hidden) { setMenu(false); mb.focus(); } else if (!sf.hidden) { sb.onclick(); sb.focus(); } } if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (sf.hidden) sb.onclick(); else q.focus(); } });
