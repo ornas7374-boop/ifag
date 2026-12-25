@@ -1,5 +1,373 @@
 [
  {
+  "id": "tokyo",
+  "title": "Tokyo streetwear",
+  "kind": "Shop",
+  "src": "media/templates/tokyo.webp",
+  "w": 1080,
+  "h": 1920,
+  "colors": [
+   {
+    "hex": "#0e0e10",
+    "share": 80.8
+   },
+   {
+    "hex": "#363638",
+    "share": 13.2
+   },
+   {
+    "hex": "#666668",
+    "share": 3
+   },
+   {
+    "hex": "#868688",
+    "share": 1.5
+   },
+   {
+    "hex": "#b8b7b8",
+    "share": 1.1
+   },
+   {
+    "hex": "#e6e6e8",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Newsreader",
+    "weight": "400",
+    "note": "Tight capitals, one word in italic, line height about 1.",
+    "text": "REDEFINE YOUR EDGE",
+    "sure": "medium"
+   },
+   {
+    "role": "Titles, menu and body",
+    "name": "Barlow Semi Condensed",
+    "weight": "400",
+    "note": "Capitals for titles, small body text.",
+    "text": "FEATURED COLLECTION",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "arctic",
+  "title": "Arctic puffer collection",
+  "kind": "Shop",
+  "src": "media/templates/arctic.webp",
+  "w": 736,
+  "h": 1104,
+  "colors": [
+   {
+    "hex": "#4e697d",
+    "share": 49.7
+   },
+   {
+    "hex": "#adc6da",
+    "share": 23.2
+   },
+   {
+    "hex": "#6c96b5",
+    "share": 14.5
+   },
+   {
+    "hex": "#263847",
+    "share": 9.3
+   },
+   {
+    "hex": "#e4ecf5",
+    "share": 2.5
+   },
+   {
+    "hex": "#081727",
+    "share": 0.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Sofia Sans Extra Condensed",
+    "weight": "800",
+    "note": "Heavy capitals, tight tracking, line height about 0.9.",
+    "text": "COLLECTION ARTIC 01",
+    "sure": "medium"
+   },
+   {
+    "role": "Labels and prices",
+    "name": "Space Mono",
+    "weight": "400",
+    "note": "Small capitals labels, often in square brackets.",
+    "text": "ADD TO CART $899.99",
+    "sure": "low"
+   }
+  ]
+ },
+ {
+  "id": "daylog",
+  "title": "Daylog fashion store",
+  "kind": "Shop screen",
+  "src": "media/templates/daylog.webp",
+  "w": 735,
+  "h": 919,
+  "colors": [
+   {
+    "hex": "#191819",
+    "share": 79.9
+   },
+   {
+    "hex": "#443c34",
+    "share": 8.8
+   },
+   {
+    "hex": "#876b55",
+    "share": 5.4
+   },
+   {
+    "hex": "#c38d53",
+    "share": 3.9
+   },
+   {
+    "hex": "#d5bba5",
+    "share": 1.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles and prices",
+    "name": "Playfair Display",
+    "weight": "400",
+    "note": "Sentence case, line height about 1.15.",
+    "text": "Beige Trench Coat",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Small, line height about 1.6.",
+    "text": "Timeless and elegant trench coat",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "goldboard",
+  "title": "Black and gold dashboard",
+  "kind": "Dashboard",
+  "src": "media/templates/goldboard.webp",
+  "w": 1024,
+  "h": 1024,
+  "colors": [
+   {
+    "hex": "#272828",
+    "share": 38.1
+   },
+   {
+    "hex": "#c5b6a9",
+    "share": 26.1
+   },
+   {
+    "hex": "#978877",
+    "share": 14
+   },
+   {
+    "hex": "#75593c",
+    "share": 10.3
+   },
+   {
+    "hex": "#0c0e11",
+    "share": 5.8
+   },
+   {
+    "hex": "#573919",
+    "share": 5.1
+   },
+   {
+    "hex": "#f8d9a7",
+    "share": 0.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Numbers and labels",
+    "name": "Inter",
+    "weight": "500",
+    "note": "The words in this picture are not readable, so this is a safe choice, not a match.",
+    "text": "1025 / 3",
+    "sure": "low"
+   }
+  ]
+ },
+ {
+  "id": "forma",
+  "title": "Forma PDR car studio",
+  "kind": "Service site",
+  "src": "media/templates/forma.webp",
+  "w": 960,
+  "h": 1280,
+  "colors": [
+   {
+    "hex": "#0a0707",
+    "share": 78.1
+   },
+   {
+    "hex": "#292525",
+    "share": 6.7
+   },
+   {
+    "hex": "#670808",
+    "share": 5.1
+   },
+   {
+    "hex": "#4a4645",
+    "share": 4.1
+   },
+   {
+    "hex": "#981b23",
+    "share": 2.4
+   },
+   {
+    "hex": "#f66457",
+    "share": 1.6
+   },
+   {
+    "hex": "#d61915",
+    "share": 1.1
+   },
+   {
+    "hex": "#e3d4cd",
+    "share": 0.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and body",
+    "name": "Inter Tight",
+    "weight": "400",
+    "note": "Tight tracking, line height about 1. Has Cyrillic.",
+    "text": "FORMA PDR",
+    "sure": "medium"
+   },
+   {
+    "role": "Small labels",
+    "name": "JetBrains Mono",
+    "weight": "400",
+    "note": "Capitals with wide tracking. Has Cyrillic.",
+    "text": "PDR STUDIO 001",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "velaro",
+  "title": "Velaro Motors showroom",
+  "kind": "Car dealer site",
+  "src": "media/templates/velaro.webp",
+  "w": 736,
+  "h": 1307,
+  "colors": [
+   {
+    "hex": "#060507",
+    "share": 63.3
+   },
+   {
+    "hex": "#272526",
+    "share": 22.3
+   },
+   {
+    "hex": "#575657",
+    "share": 6.6
+   },
+   {
+    "hex": "#888687",
+    "share": 3.5
+   },
+   {
+    "hex": "#d8d6d7",
+    "share": 1.7
+   },
+   {
+    "hex": "#fa5304",
+    "share": 1.3
+   },
+   {
+    "hex": "#782513",
+    "share": 0.9
+   },
+   {
+    "hex": "#a74826",
+    "share": 0.4
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and body",
+    "name": "Wix Madefor Display",
+    "weight": "700",
+    "note": "Wide capitals for headlines, body at 400. Has Cyrillic.",
+    "text": "VELARO",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "midnight",
+  "title": "Midnight Coffee Club",
+  "kind": "Cafe site",
+  "src": "media/templates/midnight.webp",
+  "w": 1200,
+  "h": 1800,
+  "colors": [
+   {
+    "hex": "#151515",
+    "share": 88.5
+   },
+   {
+    "hex": "#393735",
+    "share": 4.7
+   },
+   {
+    "hex": "#696766",
+    "share": 3.3
+   },
+   {
+    "hex": "#c89567",
+    "share": 1.2
+   },
+   {
+    "hex": "#773b14",
+    "share": 0.9
+   },
+   {
+    "hex": "#a6591a",
+    "share": 0.7
+   },
+   {
+    "hex": "#dac2aa",
+    "share": 0.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Playfair Display",
+    "weight": "500",
+    "note": "Capitals, line height about 1.",
+    "text": "SIGNATURE ESPRESSO",
+    "sure": "medium"
+   },
+   {
+    "role": "Titles and body",
+    "name": "Cabin",
+    "weight": "500",
+    "note": "Titles in capitals with wide tracking.",
+    "text": "Artisan roasted, handcrafted pours",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
   "id": "elite",
   "title": "Elite Rankers poster",
   "kind": "Poster",
