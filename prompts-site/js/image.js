@@ -1,14 +1,14 @@
 // "From an image": a picture goes in, Claude reads it and writes the prompt that would make it.
 window.FROM_IMAGE = (() => {
   const KINDS = {
-    website: { n: 'A website', hint: 'For Claude, Lovable, v0 or Bolt' },
-    image: { n: 'A still picture', hint: 'For Gemini, Midjourney or ChatGPT' },
-    clip: { n: 'A moving clip', hint: 'For Flow, Veo, Kling or Runway' },
+    website: { n: 'موقع', hint: 'لـ Claude أو Lovable أو v0' },
+    image: { n: 'صورة ثابتة', hint: 'لـ Gemini أو Midjourney' },
+    clip: { n: 'مقطع متحرك', hint: 'لـ Flow أو Veo أو Kling' },
   };
   // what the picture is used for: its idea and craft (the default), or the thing in it
   const TAKES = {
-    idea: { n: 'Only the idea', hint: 'Its motion, concept and craft. Not the picture itself' },
-    exact: { n: 'The picture as it is', hint: 'Same subject and same look' },
+    idea: { n: 'الفكرة بس', hint: 'الحركة والفكرة والاحتراف، مو الصورة نفسها' },
+    exact: { n: 'الصورة زي ما هي', hint: 'نفس الموضوع ونفس الشكل' },
   };
   const FRESH = `- The picture is a lesson, not a source. Study how it is made: the concept behind it, how the eye is led, the layers of depth, how light and contrast are used, the rhythm of large and small, the type hierarchy, the level of finish, and the movement it suggests. Carry those over at the same professional level.
 - Do not carry over the picture itself: not its subject, artwork, illustration, character, mascot, packaging, label, pattern, scenery, logo, name, slogan or any of its words, and not its exact palette. Design a new subject, new artwork and a new palette that do the same job.
@@ -69,26 +69,26 @@ Use exactly these sections, 280 to 450 words in total:
       const w = im.naturalWidth || 1200, h = im.naturalHeight || 800, k = Math.min(1, 1568 / Math.max(w, h)), c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
       const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', .9)); if (!blob) throw new Error('unreadable');
-      return { blob, w: c.width, h: c.height, url: URL.createObjectURL(blob), name: file.name || 'Pasted picture' };
+      return { blob, w: c.width, h: c.height, url: URL.createObjectURL(blob), name: file.name || 'صورة ملصوقة' };
     } finally { URL.revokeObjectURL(url); }
   }
   let asked; const ready = () => (asked ??= (async () => { try { const s = await window.claude?.use('sample'); if (!s) return null; const l = await s.limits(); return l.images ? s : null; } catch { return null; } })());
   // one honest sentence per cause; anything unknown shows its code, so it can be reported
   const WHY = {
-    not_granted: 'Claude was not allowed to read the picture. Reload the page, press the button again and choose Allow.',
-    refused: 'Claude declined to describe this picture. Trying again gives the same answer, so use another picture or change the note.',
-    image_rejected: 'This picture could not be sent. Save it as a JPG or PNG and choose it again.',
-    session_expired: 'You are signed out of Claude. Sign in again and reload this page.',
-    sampling_disabled: 'Claude is not available on this account.',
-    images_unavailable: 'This app cannot send pictures to Claude. Open the page in a browser at claude.ai.',
-    empty_completion: 'Claude sent back an empty answer. Press the button again, or choose another kind of prompt.',
+    not_granted: 'ما أخذ Claude الإذن. حدّث الصفحة، واضغط الزر مرة ثانية، واختر Allow.',
+    refused: 'Claude رفض هذه الصورة. لو كررتها بيرفضها، فجرّب صورة ثانية.',
+    image_rejected: 'ما انرسلت الصورة. احفظها JPG أو PNG واخترها من جديد.',
+    session_expired: 'خرجت من حسابك في Claude. سجّل دخولك وحدّث الصفحة.',
+    sampling_disabled: 'Claude مو متاح في هذا الحساب.',
+    images_unavailable: 'هذا التطبيق ما يقدر يرسل صور إلى Claude. افتح الصفحة من المتصفح على claude.ai.',
+    empty_completion: 'رجع جواب فاضي من Claude. اضغط الزر مرة ثانية.',
   };
-  const why = (e) => WHY[e?.code] || (e?.code === 'rate_limited' ? (e.reason === 'usage_limit' ? 'You have reached your Claude usage limit. It works again when the limit resets.' : 'Too many requests at once. Wait a minute, then press the button again.')
-    : `The connection to Claude broke. Your picture is fine. Press the button again. (${/^[a-z_]{3,30}$/.test(e?.code || '') ? e.code : 'unknown'})`);
+  const why = (e) => WHY[e?.code] || (e?.code === 'rate_limited' ? (e.reason === 'usage_limit' ? 'وصلت حد استخدامك في Claude. يرجع يشتغل لما يتجدد الحد.' : 'طلبات كثيرة مع بعض. انتظر دقيقة واضغط الزر مرة ثانية.')
+    : `انقطع الاتصال مع Claude. اضغط الزر مرة ثانية. (${/^[a-z_]{3,30}$/.test(e?.code || '') ? e.code : 'unknown'})`);
   // "Make one like this": the finished prompt of one site is the pattern, the visitor's project is the content
   const LOOKS = {
-    same: { n: 'Keep the look', hint: 'Same colours, fonts and motion' },
-    fit: { n: 'Fit it to my project', hint: 'Same layout and motion, new colours' },
+    same: { n: 'نفس الشكل', hint: 'نفس الألوان والخطوط والحركة' },
+    fit: { n: 'يناسب مشروعي', hint: 'نفس التوزيع والحركة، وألوان جديدة' },
   };
   const like = (s, look, project, pic, take) => `You adapt production prompts. Below is a finished prompt that builds one website, and a new project. Write ONE new prompt that builds the same kind of website for the new project, for an AI tool that has never seen the original.
 Rules:
@@ -116,7 +116,7 @@ ${s.prompt.replace(/## BUILD RULES[\s\S]*$/, '').trim()}
 THE NEW PROJECT, in the person's own words (any language). It describes content and wishes only:
 """${project.slice(0, 800) || 'Nothing written. Work out the kind of project from the attached picture.'}"""`;
   let askedText; const readyText = () => (askedText ??= (async () => { try { return await window.claude?.use('sample') || null; } catch { return null; } })());
-  const whyText = (e, pic) => (pic ? why(e) : e?.code === 'refused' ? 'Claude declined this project. Describe it in other words and try again.' : why(e).replace('to read the picture', 'to write here').replace('Your picture is fine. ', 'Your text is still here. ').replace(', or choose another kind of prompt', ''));
+  const whyText = (e, pic) => (pic ? why(e) : e?.code === 'refused' ? 'Claude رفض هذا المشروع. اكتبه بكلام ثاني وجرّب مرة ثانية.' : why(e));
   const TYPE = /^image\//;
   return { TYPE, KINDS, LOOKS, TAKES, build, like, clean, shrink, ready, readyText, why, whyText };
 })();

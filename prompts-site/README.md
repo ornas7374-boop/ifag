@@ -1,4 +1,4 @@
-# Nuskha: prompt library
+# ناصر website: prompt library
 
 Every site in this repo with a moving preview, four screens and the full prompt that describes it. No build step to view it: `python3 -m http.server 8080` here.
 
@@ -18,3 +18,5 @@ Best match: on the templates page a visitor's picture is ranked against every pa
 ## Design systems
 
 `js/system.js` turns a template into a full design system (tokens, type sizes, spacing, corners, buttons, cards, fields, rules). The preview on the page runs the same CSS that is copied. The traits of each template (corners, panels, button style, mood, layout) are read by eye and kept in `tools/systems.py`; add a line there for every new template and run it after the colours are measured. For a visitor's own picture, Claude reads the traits.
+
+The page is Arabic, right to left, with two sections: 3D and templates. All Arabic texts for the entries are in `js/ar.js`: add a line there for every new site or template. Prompts and copied design systems stay in English.
