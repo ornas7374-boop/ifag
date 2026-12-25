@@ -18,7 +18,7 @@ Photoreal cut-outs on transparent background, front view, soft studio light from
 Background #e7e5e1, ink #121110, terracotta #c9654b, menu wall #d8bfa3. Headlines in tight stacked caps. Script words sit at an angle on top of the headline and never replace it. A white pill navigation in the centre, terracotta "Order" pill with a white round arrow on the right, "43 COFFEE CO." small on the left. Five dots on the right edge show the scene.
 
 ## STRUCTURE
-A 1000svh section with a sticky 100svh stage and one 10-second timeline scrubbed at 0.7. After it, a dark footer (#12110f) with "43 COFFEE CO." set across the screen, address, hours, and a script "see you soon".
+A 1000svh section with a sticky 100svh stage and one 10-second timeline scrubbed at 0.7. After it, a dark footer (#121110) with "43 COFFEE CO." set across the screen, address, hours, and a script "see you soon".
 
 ## MOTION TABLE (seconds on the 10 s timeline)
 | Time | What happens |

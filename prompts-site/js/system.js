@@ -14,6 +14,20 @@ window.SYSTEM = (() => {
   }
   const serif = (n) => /serif|playfair|newsreader|gilda|cinzel|spectral|crimson|caslon|oranienbaum|garamond|lora|bodoni|fraunces|cormorant|didone|italiana|old standard|marcellus/i.test(n) && !/sans/i.test(n);
   const SHOWY = /michroma|zen dots|anton|bebas|league gothic|great vibes|marker|kalam|caveat|cinzel|extra condensed|oranienbaum|orbitron|didone|italiana|script|pacifico|lobster/i;   // fine in a headline, tiring in a paragraph
+  // the closest Arabic partner of a headline font; none of the headline fonts has Arabic letters of its own
+  const BODY_AR = 'IBM Plex Sans Arabic';
+  function arabic(f) {
+    const w = parseInt(f.weight, 10) || 400, near = (l) => l.reduce((a, b) => (Math.abs(b - w) < Math.abs(a - w) ? b : a));
+    if (/vibes|kaushan|ruqaa/i.test(f.name)) return ['Aref Ruqaa', 400]; if (/marker|kalam|caveat/i.test(f.name)) return ['Marhey', 600];
+    if (/anton|bebas|league gothic|condensed/i.test(f.name)) return ['Cairo', 800]; if (serif(f.name)) return ['El Messiri', 600];
+    if (/michroma|zen dots|orbitron|exo|rajdhani|montserrat|outfit|urbanist/i.test(f.name)) return ['Alexandria', near([300, 400, 500, 600, 700])];
+    return [BODY_AR, near([300, 400, 500, 600, 700])];
+  }
+  // one stylesheet address for every font in the system
+  function sheet(t, head, body, ar) {
+    const m = new Map(), add = (n, w) => m.set(n, (m.get(n) || new Set()).add(+w || 400)); (t.fonts || []).forEach((f) => add(f.name, parseInt(f.weight, 10))); add(head.name, parseInt(head.weight, 10)); add(body.name, 400); add(...ar); add(BODY_AR, 400); add(BODY_AR, 600);
+    return 'https://fonts.googleapis.com/css2?' + [...m].map(([n, w]) => `family=${encodeURIComponent(n).replace(/%20/g, '+')}:${n === 'Instrument Serif' ? 'ital@0;1' : 'wght@' + [...w].sort((a, b) => a - b).join(';')}`).join('&') + '&display=swap';
+  }
   const stack = (f) => `"${f.name}", ${serif(f.name) ? 'serif' : 'sans-serif'}`, weight = (f) => num(parseInt(f?.weight, 10), 100, 900, 400);
   function build(t, jobs) {
     const d = t.ds, of = (k) => jobs.find((c) => c.key === k)?.hex, bg = d.bg || of('background'); let text = d.text || of('text') || '#ffffff'; if (contrast(text, bg) < 4.5) text = best(bg, [text]);
@@ -27,7 +41,7 @@ window.SYSTEM = (() => {
     const btn = { solid: ['var(--accent)', 'var(--on-accent)', 'var(--accent)'], gradient: ['linear-gradient(100deg, var(--accent), var(--accent-2))', 'var(--on-accent)', 'transparent'], outline: ['transparent', 'var(--text)', 'var(--accent)'], light: ['var(--text)', 'var(--on-text)', 'var(--text)'] }[d.button];
     // both ends of a gradient button must carry the same label colour
     let two = mix(accent, on === '#000000' || lum(on) < lum(accent) ? '#ffffff' : '#000000', .25);
-    const px = (v) => v + 'px', css = `:root {
+    const ar = arabic(head), px = (v) => v + 'px', css = `:root {
   /* colours */
   --bg: ${bg};
   --surface: ${surface};
@@ -86,14 +100,21 @@ ${S.map((v, i) => `  --space-${i + 1}: ${v}px;`).join('\n')}
   background: var(--raised); color: var(--text); font: 400 16px/1 var(--font-body);
 }
 .field::placeholder { color: var(--muted); opacity: 1; }
-.tag { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius-button); font-size: var(--text-small); }`;
-    const surf = { glass: 'See-through panels with a soft blur and a thin line.', flat: 'Solid panels, one step lighter than the background, no shadow.', glow: 'Solid panels with a coloured line and a soft glow.', plate: 'Solid panels with a double thin frame.', plain: 'No boxes. Space and thin lines separate the parts.' }[d.surface], bt = { solid: 'Filled with the accent colour.', gradient: 'Filled with a soft gradient of the accent.', outline: 'Only a line in the accent colour.', light: 'Filled with the light text colour.' }[d.button];
+.tag { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: var(--radius-button); font-size: var(--text-small); }
+
+/* Arabic pages: <html lang="ar" dir="rtl"> */
+[dir="rtl"] { --font-head: "${ar[0]}", ${serif(head.name) ? 'serif' : 'sans-serif'}; --font-body: "${BODY_AR}", sans-serif; }
+[dir="rtl"] :is(.display, .h2, .h3) { font-weight: ${ar[1]}; letter-spacing: 0; line-height: 1.3; text-transform: none; }`;
+    const surf = { glass: 'See-through panels with a soft blur and a thin line.', flat: 'Solid panels, one step lighter than the background, no shadow.', glow: 'Solid panels with a coloured line and a soft glow.', plate: 'Solid panels with a double thin frame.', plain: 'No boxes. Space and thin lines separate the parts.' }[d.surface], bt = { solid: 'Filled with the accent colour.', gradient: 'Filled with a soft gradient of the accent.', outline: 'Only a line in the accent colour.', light: 'Filled with the text colour.' }[d.button];
     const corner = (v) => (v === 0 ? 'square' : v > 40 ? 'fully round' : v + ' px');
-    const facts = [['Mood', d.mood], ['Type sizes', `Display ${h1}, title ${h2}, subtitle ${h3}, body 16, small 14 px. Headline line height ${lh}.`], ['Headline font', `${head.name} ${head.weight}. ${head.note || ''}`.trim() + (head.sure === 'low' ? ' Unsure match.' : '')], ['Body font', body.stand ? 'Inter, a calm stand-in. The headline font is hard to read in small text.' : `${body.name}, for paragraphs, buttons and labels.`], ['Spacing', `${S.join(', ')} px`], ['Corners', `Cards ${corner(d.card)}, buttons ${corner(d.btn)}`], ['Panels', surf], ['Buttons', `${bt} The second button is an outline.`], ['Layout', d.layout], ['Icons', d.icons], ['Picture treatment', d.light]].filter((f) => f[1]);
-    return { css, facts, fit: (100 / (Math.max(...(head.text || t.title).split(/\s+/).map((w) => w.length), 4) * ((caps ? .8 : .62) + Math.max(0, ls)))).toFixed(1), sample: { head: head.text || t.title, body: d.mood }, check: { text: contrast(text, bg), muted: contrast(muted, raised), button: d.button === 'light' ? contrast(onText, text) : d.button === 'outline' ? contrast(text, bg) : Math.min(contrast(on, accent), d.button === 'gradient' ? contrast(on, two) : 99) } };
+    const facts = [['Mood', d.mood], ['Type sizes', `Display ${h1}, title ${h2}, subtitle ${h3}, body 16, small 14 px. Headline line height ${lh}.${h1 >= 72 ? ` The display size is for up to 4 words; a longer headline uses ${Math.round(h1 * .62)} px, so the main button stays on the first screen.` : ''}`], ['Headline font', `${head.name} ${head.weight}. ${head.note || ''}`.trim() + (head.sure === 'low' ? ' Unsure match.' : '')], ['Body font', body.stand ? 'Inter, a calm stand-in. The headline font is hard to read in small text.' : `${body.name}, for paragraphs, buttons and labels.`], ['Spacing', `${S.join(', ')} px`], ['Corners', `Cards ${corner(d.card)}, buttons ${corner(d.btn)}`], ['Panels', surf], ['Buttons', `${bt} The second button is an outline.`], ['Layout', d.layout], ['Icons', d.icons], ['Picture treatment', d.light], ['Phones', `One column under 760 px: headline, main picture, text, button. ${/side menu|icon bar|category menu/i.test(d.layout) ? 'The side menu becomes a bar at the bottom.' : 'The menu folds behind one button.'}`], ['Arabic', `Right to left, everything mirrored. Headlines in ${ar[0]} ${ar[1]}, text in ${BODY_AR}. No letter spacing.`]].filter((f) => f[1]);
+    return { css, facts, accent, button: d.button, sheet: sheet(t, head, body, ar), fit: (100 / (Math.max(...(head.text || t.title).split(/\s+/).map((w) => w.length), 4) * ((caps ? .8 : .62) + Math.max(0, ls)))).toFixed(1), sample: { head: head.text || t.title, body: d.mood }, check: { text: contrast(text, bg), muted: contrast(muted, raised), button: d.button === 'light' ? contrast(onText, text) : d.button === 'outline' ? contrast(text, bg) : Math.min(contrast(on, accent), d.button === 'gradient' ? contrast(on, two) : 99) } };
   }
   function text(t, jobs) {
     const s = build(t, jobs), line = (x) => x.replace(/[\r\n]+/g, ' ');
+    // the list names the same accent and the same button as the CSS below it
+    const role = { solid: 'accent, for the main button', gradient: 'accent, for the main button', outline: 'accent, for the line of the main button', light: 'accent, for small highlights; the main button uses the text colour' }[s.button] + ' and the one thing that matters', part = (j) => j.match(/ \(.*\)$/)?.[0] || '';
+    const where = jobs.map((c) => `- ${c.hex}: ${c.key === 'accent' ? role.replace('; the main button uses the text colour and the one thing that matters', ' and the one thing that matters; the main button uses the text colour') + part(c.job) : c.job}`); if (!jobs.some((c) => c.hex === s.accent)) where.unshift(`- ${s.accent}: ${role.replace('; the main button uses the text colour and the one thing that matters', ' and the one thing that matters; the main button uses the text colour')}`);
     return `# Design system
 
 My project: [write what you are building and its name here]
@@ -111,15 +132,19 @@ Build my project with this system. Follow it for every page and component. Use o
 ${s.facts.map(([k, v]) => `- ${k}: ${line(v)}`).join('\n')}
 
 ## Where each colour goes
-${jobs.map((c) => `- ${c.hex}: ${c.job}`).join('\n')}
+${where.join('\n')}
 
 ## Fonts
 ${(t.fonts || []).map((f) => `- ${f.name} ${f.weight}, for ${line(f.role).toLowerCase()}. ${line(f.note)} https://fonts.google.com/?query=${encodeURIComponent(f.name)}`).join('\n') || '- Not read from the picture yet. Inter stands in for now.'}
+- Load them all with: <link rel="stylesheet" href="${s.sheet}">
 
 ## Keep it right
-- One accent colour, used for the main action and the one thing that matters.
+- One accent colour only, used rarely, in the places named above.
 - Text needs a contrast of at least 4.5 to 1 against what is behind it.
 - Buttons and fields are at least 44 px high, with a visible focus outline.
+- Content is at most 1200 px wide, with 20 px of space at the sides on phones. Nothing scrolls sideways at 390 px.
+- Small text never sits on top of large letters or a busy part of a picture.
+- If I write in Arabic, build the whole page in Arabic, right to left, with the Arabic fonts above.
 - Motion is short and soft, 200 to 600 ms, and stops when the visitor asks for reduced motion.
 
 ## Tokens and components

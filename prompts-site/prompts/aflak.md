@@ -12,7 +12,7 @@ Ink #f1f0f6 on #05060d. Small mono text in the corners like a control panel. The
 1. Tiled wall. Tiles are 0.54 by 0.56 units with thin gaps, each at its own random depth and brightness, with a finer 5 by 5 grid inside. Over them run thick zebra bands made from a warped distance field, slowly moving. The word AFLAK, 9.3 units wide, is printed across the tiles and broken up by them. A soft light follows the pointer.
 2. Glass triangle. Extruded, bevelled, with a triangular hole. The shader refracts the wall behind it 12 times with a rising index (1.16 to 1.46) and splits the samples into rainbow colours, adds streaky ripples as if the glass had been pulled while hot, a soft mist inside, and bright rims.
 3. Drum of screens. Curved pictures on a cylinder around the camera. The tiles pick up the colours of the picture in front of them in large blocks. The triangle turns orange or blue with it.
-4. White room #e9e9ee with the text "Websites that behave / like places, not pages, / built in real time" and "Move through them, / and they move back".
+4. White room #e9e9f2 with the text "Websites that behave / like places, not pages, / built in real time" and "Move through them, / and they move back".
 5. Slab and doorway: a thin black slab seen from its edge opens into a leaning quadrilateral that fills the screen.
 6. Service hall: near-black wall with blurred bright shapes, a grid with small plus signs every 1.24 units, and rows of the word SERVICE 3.1 units high sliding past. Strong colour fringing towards the edges. One curved panel at a time swings to the centre, then fills the screen.
 7. End: deep blue glow on a blueprint of thin lines, wordmark drawn stroke by stroke, "Start a project".
