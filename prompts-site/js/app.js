@@ -41,13 +41,21 @@
   }
 
   /* ---------- moving previews: only the ones on screen load and play ---------- */
-  const eye = new IntersectionObserver((es) => es.forEach((e) => { e.target._in = e.isIntersecting; run(e.target); }), { rootMargin: '80px 0px', threshold: .2 });
+  // media/<id>.webp is a moving picture, <id>-1.webp a still one
+  const eye = new IntersectionObserver((es) => es.forEach((e) => { e.target._in = e.isIntersecting; run(e.target); }), { rootMargin: '200px 0px' });
+  let noVideo = false;   // a phone in low power mode refuses to start videos; a moving picture still plays there
+  const swap = (shot, move) => { const m = $('img', shot), to = `media/${shot.closest('[data-id]').dataset.id}${move ? '' : '-1'}.webp`; if (m.getAttribute('src') !== to) m.src = to; };
+  function picture(shot) { if (!shot._in || !moving) return; const v = $('video', shot); shot._pic = true; v.pause(); v.classList.remove('ok'); swap(shot, true); }
   function run(shot) {
-    const v = $('video', shot); if (!v) return;
-    if (shot._in && moving) { if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('ok'), { once: true }); } v.play().catch(() => {}); } else if (v.src) v.pause();
-    if (!moving) v.classList.remove('ok'); else if (v.src && v.currentTime > 0) v.classList.add('ok');
+    const v = $('video', shot); if (!v) return; clearTimeout(shot._late);
+    if (!shot._in || !moving) { if (v.src) v.pause(); if (!moving) { v.classList.remove('ok'); swap(shot, false); } return; }
+    if (noVideo || shot._pic) { picture(shot); return; }
+    if (!v.src) { v.muted = true; v.src = v.dataset.src; v.addEventListener('playing', () => { clearTimeout(shot._late); if (!shot._pic) v.classList.add('ok'); }); }
+    v.play().catch((e) => { if (e.name === 'NotAllowedError') noVideo = true; if (e.name !== 'AbortError') picture(shot); });
+    shot._late = setTimeout(() => { if (v.currentTime === 0) picture(shot); }, 4000);
+    if (v.currentTime > 0) v.classList.add('ok');
   }
-  const card = (s) => `<li><a class="card" href="#${s.id}" data-id="${s.id}"><span class="shot"><i><img src="media/${s.id}.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><video data-src="media/${s.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></i><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Opening design…</span></span><span class="cap"><b>${esc(s.title)}</b><span>${esc(s.section)}</span></span></a></li>`;
+  const card = (s) => `<li><a class="card" href="#${s.id}" data-id="${s.id}"><span class="shot"><i><img src="media/${s.id}-1.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><video data-src="media/${s.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></i><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Opening design…</span></span><span class="cap"><b>${esc(s.title)}</b><span>${esc(s.section)}</span></span></a></li>`;
   function watch(root) {
     $$('.shot', root).forEach((e) => eye.observe(e));
     $$('.shot img', root).forEach((m) => { const f = () => m.classList.add('ok'); m.complete && m.naturalWidth ? f() : m.addEventListener('load', f); });
@@ -58,7 +66,7 @@
     const cat = CATS.find((c) => c.toLowerCase() === view), sv = view === 'saved';
     let list = sv ? saved.map(by) : cat ? S.filter((s) => s.cat === cat) : S; if (query) list = list.filter(match);
     const chip = (h, n, on) => `<a class="chip" href="#${h}"${on ? ' aria-current="page"' : ''}>${n}</a>`;
-    main.innerHTML = `<div class="in"><div class="top"><h1>${sv ? 'Saved prompts' : 'Moving websites, and the prompt behind each one'}</h1><a class="ghost pic" href="#image">${I.pic}Get a prompt from your image</a><nav class="chips" aria-label="Categories">${chip('all', 'All', !cat && !sv)}${CATS.map((c) => chip(c.toLowerCase(), c, c === cat)).join('')}${chip('templates', 'Templates')}</nav></div><div id="list"></div></div>`;
+    main.innerHTML = `<div class="in"><div class="top"><h1>${sv ? 'Saved prompts' : 'Moving websites, and the prompt behind each one'}</h1><a class="ghost pic" href="#image">${I.pic}Get a prompt from your image</a>${moving ? '' : '<button class="ghost pic" type="button" data-move>Play the previews</button>'}<nav class="chips" aria-label="Categories">${chip('all', 'All', !cat && !sv)}${CATS.map((c) => chip(c.toLowerCase(), c, c === cat)).join('')}${chip('templates', 'Templates')}</nav></div><div id="list"></div></div>`;
     fill(list, sv); document.title = 'Nuskha: website prompt library';
   }
   function fill(list, sv) {
@@ -69,7 +77,7 @@
   function detail(s) {
     const i = S.indexOf(s), rel = [...S.slice(i + 1), ...S.slice(0, i)].sort((a, b) => (b.cat === s.cat) - (a.cat === s.cat)).slice(0, 3), on = saved.includes(s.id);
     main.innerHTML = `<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><a href="#${s.cat.toLowerCase()}">${s.cat}</a><i>/</i><b aria-current="page">${esc(s.title)}</b></nav>
-    <article class="one"><div class="media"><div><video src="media/${s.id}.mp4" poster="media/${s.id}.webp" muted loop playsinline aria-label="Moving preview of ${esc(s.title)}"></video><button class="play" type="button"></button></div></div>
+    <article class="one"><div class="media"><div><video src="media/${s.id}.mp4" poster="media/${s.id}-1.webp" muted loop playsinline aria-label="Moving preview of ${esc(s.title)}"></video><button class="play" type="button"></button></div></div>
     <div class="info"><div class="tags"><span>Full prompt</span><span>Video</span><span>Live site</span></div><h1>${esc(s.title)}</h1><p class="sub">${s.cat} · ${esc(s.section)}</p><p class="desc">${esc(s.desc)}</p>
       <div class="get"><button class="white" type="button" data-copy>Copy prompt</button><a class="ghost" href="${s.live}" target="_blank" rel="noopener">${I.out}Open live site</a></div>
       <button class="ghost pic" type="button" data-like>${I.pen}Make one like this</button>
@@ -219,10 +227,11 @@
   const menu = $('#menu'), mb = $('#openMenu'), sf = $('#search'), sb = $('#openSearch'), q = $('#q');
   const setMenu = (o) => { menu.hidden = !o; mb.setAttribute('aria-expanded', o); }, setSearch = (o) => { sf.hidden = !o; sb.setAttribute('aria-expanded', o); };
   function shut() { setMenu(false); if (!query) setSearch(false); }
+  main.addEventListener('click', (e) => { const b = e.target.closest('[data-move]'); if (!b) return; b.remove(); moving = true; store.set('moving', true); $$('.shot').forEach(run); });
   const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all">All prompts<span>${S.length}</span></a>${CATS.map((c) => `<a href="#${c.toLowerCase()}">${c}<span>${S.filter((s) => s.cat === c).length}</span></a>`).join('')}<a href="#saved">Saved<span>${saved.length}</span></a><a href="#templates">Templates<span>${Q.count()}</span></a><a href="#image">From your image</a><hr><button type="button" id="mv" aria-pressed="${moving}">Moving previews<span>${moving ? 'On' : 'Off'}</span></button></div>`; };
   mb.onclick = () => { const o = menu.hidden; if (o) { drawMenu(); if (!query) setSearch(false); } setMenu(o); };
   menu.onclick = (e) => {
-    if (e.target.closest('#mv')) { moving = !moving; store.set('moving', moving); drawMenu(); $('#mv').focus(); $$('.shot').forEach(run); const v = $('.media video'); if (v) moving ? v.play().catch(() => {}) : v.pause(); }
+    if (e.target.closest('#mv')) { $('[data-move]')?.remove(); moving = !moving; store.set('moving', moving); drawMenu(); $('#mv').focus(); $$('.shot').forEach(run); const v = $('.media video'); if (v) moving ? v.play().catch(() => {}) : v.pause(); }
     if (e.target.closest('a')) { query = ''; q.value = ''; setSearch(false); if (e.target.closest('a').hash.slice(1) === here()) { last = ''; route(); } setMenu(false); }
   };
   sb.onclick = () => { const o = sf.hidden; setMenu(false); setSearch(o); if (o) q.focus(); else if (query) { query = ''; q.value = ''; find(); } };
