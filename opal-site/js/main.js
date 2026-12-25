@@ -25,11 +25,12 @@ function view(cv) {
     const n = T[p].length - 1; x = clamp(x, 0, n); const A = Math.floor(x), B = Math.min(n, A + 1), t = x - A, off = p === 'c0_' ? 0 : 0;
     const ka = near(p, A + off, n), kb = im[p + pad(B)]?.ok ? B : -1; if (ka < 0) return;
     const ta = T[p][ka], tb = T[p][Math.min(B, n)], q = [lerp(T[p][A][0], tb[0], t), lerp(T[p][A][1], tb[1], t), Math.exp(lerp(Math.log(T[p][A][2]), Math.log(tb[2]), t))];
+    const cover = k => { const m = T[p][k], s = m[2] / q[2], x = f.x + (q[0] - m[0] * s) * W * f.s, y = f.y + (q[1] - m[1] * s) * H * f.s, r = x + W * f.s * s, b = y + H * f.s * s, w = v.w / 2, h = v.h / 2; return Math.max(w / Math.max(1, w - x), h / Math.max(1, h - y), w / Math.max(1, r - w), h / Math.max(1, b - h)); };
     const put = (k, al) => { const m = T[p][k], s = m[2] / q[2]; v.draw(im[p + pad(k)], f, al, s, (q[0] - m[0] * s) * W, (q[1] - m[1] * s) * H); };
     const plain = ka !== A; if (plain) { v.draw(im[p + pad(ka)], f, a); return; }
     // the frame that needs enlarging covers the edges, so it goes first
     if (t < .001 || kb < 0) { v.draw(im[p + pad(A)], f, a); return; }
-    g.save(); v.draw(im[p + pad(t < .5 ? A : B)], f, a); put(A, a); put(B, a * t); g.restore();
+    g.save(); const e = Math.max(1, cover(A), cover(B)); if (e > 1) { g.translate(v.w / 2, v.h / 2); g.scale(e, e); g.translate(-v.w / 2, -v.h / 2); } put(A, a); put(B, a * t); g.restore();
   };
   return v;
 }
@@ -41,11 +42,11 @@ const copies = [...document.querySelectorAll('.copy')];
 let sec = 0, portrait = false;
 function film(t) {
   F.g.fillStyle = '#07090f'; F.g.fillRect(0, 0, F.w, F.h);
-  const m = key(MOON, t), h = key(HAND, t), c = ss(...CUT, t), breathe = 1 + .05 * ss(1.33, 2.35, t) * (1 - c);
+  const m = key(MOON, t), h = key(HAND, t), c = ss(...CUT, t), fill = ss(1.18, 1.4, t) * (1 - ss(2.38, 2.8, t)), breathe = 1 + .3 * fill + .05 * ss(1.33, 2.35, t) * (1 - c);
   const at = (p, x) => { const q = T[p], A = Math.floor(x), B = Math.min(q.length - 1, A + 1), u = x - A; return [lerp(q[A][0], q[B][0], u), lerp(q[A][1], q[B][1], u)]; };
   const fx = p => { const [x] = p; return portrait ? x : .5; };
   if (c < 1) F.pair('m', m, F.fit(portrait ? fx(at('m', m)) : .5, .5, 1, breathe));
-  if (c > 0) F.pair('h', h, F.fit(portrait ? fx(at('h', h)) : .5, .5, 1, 1 + .05 * (1 - ss(2.35, 2.8, t))), c);
+  if (c > 0) F.pair('h', h, F.fit(portrait ? fx(at('h', h)) : .5, .5, 1, 1 + .3 * fill + .05 * (1 - ss(2.35, 2.8, t))), c);
   $('#shade').style.opacity = 1 - ss(.95, 1.2, t);
   $('#veil').style.opacity = Math.max(ss(1.05, 1.15, t) * (1 - ss(1.28, 1.36, t)) * .9, ss(3.08, 3.3, t) * .92);
   copies.forEach((e, i) => {
@@ -97,7 +98,7 @@ function panel(k) {
 }
 async function go(k) {
   if (busy || open >= 0) return; busy = true; light(k); if (portrait) look(k);
-  if (Math.abs(topOf('#rings') - scrollY) > 2) await jump(topOf('#rings')); lock(true); open = k; S.k = k; $('#rings').classList.add('in'); panel(k);
+  if (Math.abs(topOf('#rings') - scrollY) > 1) { await jump(topOf('#rings')); if (Math.abs(topOf('#rings') - scrollY) > 1) await jump(topOf('#rings'), true); } lock(true); open = k; S.k = k; $('#rings').classList.add('in'); panel(k);
   await load2(k); await gsap.to(S, { z: 1, duration: still ? .3 : FLY, ease: 'power2.inOut', onUpdate: dirty });
   $('#panel').inert = false; $('#panel').scrollTop = 0; $('#panel').classList.add('on'); $('#panel .back').focus({ preventScroll: true }); busy = false;
 }
