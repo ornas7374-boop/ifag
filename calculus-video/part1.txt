@@ -1,0 +1,382 @@
+S 3.1 | Derivative at a Point, Differentiability, Continuity | المشتقة عند نقطة، وقابلية الاشتقاق، والاتصال
+C المشتقة عند نقطة هي ميل المماس للمنحنى عند هالنقطة. نحسبها بنهاية: ناخذ نقطتين، ونقرّب المسافة بينهم $h$ للصفر.
+T Derivative = المشتقة | Difference quotient = خارج قسمة الفرق | Limit = النهاية | Slope = الميل | Tangent line = المماس | Differentiable = قابلة للاشتقاق | Continuous = متصلة | Corner = ركن حاد | Cusp = ناب | Vertical tangent = مماس عمودي | Jump = قفزة
+R f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}
+R f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}
+K إذا الدالة `differentiable` فهي أكيد `continuous`. العكس غلط: ممكن تكون متصلة وما لها مشتقة.
+K ما فيه مشتقة عند: `corner` أو `cusp` أو `vertical tangent` أو أي انقطاع.
+K طريقة الحل ثابتة: عوّض، بسّط لين تختصر $h$ من المقام، ثم حط $h=0$.
+M لا تعوّض $h=0$ من البداية، بيطلع لك $\frac00$. اختصر $h$ أول.
+
+@1 Definition | Use the definition to find $f'(2)$ for $f(x)=x^{2}$. || استخدم التعريف عشان توجد $f'(2)$ للدالة.
+- نعوّض $a=2$ في التعريف :: f'(2)=\lim_{h\to0}\frac{(2+h)^{2}-4}{h}
+- نفك القوس، والـ 4 تروح مع 4 :: =\lim_{h\to0}\frac{4h+h^{2}}{h}
+- نختصر $h$، ثم نحط $h=0$ :: =\lim_{h\to0}(4+h)=4
+= f'(2)=4
+@2 Definition | Use the definition to find $f'(1)$ for $f(x)=\frac1x$. || استخدم التعريف عشان توجد $f'(1)$ للدالة.
+- نعوّض $a=1$ :: f'(1)=\lim_{h\to0}\frac{\frac{1}{1+h}-1}{h}
+- نوحّد المقامات في البسط :: \frac{1}{1+h}-1=\frac{1-(1+h)}{1+h}=\frac{-h}{1+h}
+- نختصر $h$، ثم نحط $h=0$ :: =\lim_{h\to0}\frac{-1}{1+h}=-1
+= f'(1)=-1
+@3 Definition | Use the definition to find $f'(4)$ for $f(x)=\sqrt{x}$. || استخدم التعريف عشان توجد $f'(4)$ للدالة.
+- نعوّض $a=4$، وجذر 4 يساوي 2 :: f'(4)=\lim_{h\to0}\frac{\sqrt{4+h}-2}{h}
+- فيه جذر، فنضرب في المرافق `conjugate` فوق وتحت :: \frac{\sqrt{4+h}-2}{h}\cdot\frac{\sqrt{4+h}+2}{\sqrt{4+h}+2}=\frac{(4+h)-4}{h(\sqrt{4+h}+2)}
+- نختصر $h$، ثم نحط $h=0$ :: =\lim_{h\to0}\frac{1}{\sqrt{4+h}+2}=\frac{1}{2+2}
+= f'(4)=\frac14
+@4 Definition | Find $f'(-1)$ for $f(x)=x^{2}$ using the equivalent $x\to a$ form. || أوجد $f'(-1)$ بالصيغة الثانية للتعريف.
+- نعوّض $a=-1$ و $f(-1)=1$ :: f'(-1)=\lim_{x\to-1}\frac{x^{2}-1}{x+1}
+- نحلل البسط: فرق بين مربعين :: =\lim_{x\to-1}\frac{(x-1)(x+1)}{x+1}
+- نختصر ثم نعوّض :: =\lim_{x\to-1}(x-1)=-2
+= f'(-1)=-2
+@5 Corner | Determine whether $f(x)=\lvert x\rvert$ is differentiable at $x=0$. || حدد هل الدالة قابلة للاشتقاق عند الصفر.
+- المشتقة من اليمين، $h$ موجب :: \lim_{h\to0^{+}}\frac{\lvert h\rvert}{h}=\frac{h}{h}=1
+- المشتقة من اليسار، $h$ سالب :: \lim_{h\to0^{-}}\frac{\lvert h\rvert}{h}=\frac{-h}{h}=-1
+- الجهتين ما تساووا، فما فيه مشتقة، مع إنها متصلة. الشكل حرف V، يعني `corner`
+= \text{Not differentiable at }x=0
+@6 Concept | Can a function with a jump discontinuity at $x=a$ be differentiable at $a$? || هل ممكن دالة فيها قفزة عند نقطة تكون قابلة للاشتقاق عندها؟
+- قابلية الاشتقاق تعني الاتصال، والقفزة تكسر الاتصال. فمستحيل
+= \text{No. A jump breaks continuity.}
+@7 Corner | Analyze $f(x)=\lvert x-1\rvert$ at $x=1$. || حلل الدالة عند $x=1$: هل هي متصلة؟ وهل لها مشتقة؟
+- نفس سؤال 5، بس الركن انتقل لـ $x=1$. الدالة متصلة هناك
+- نقارن الجهتين :: \text{Right}=1,\qquad \text{Left}=-1
+= \text{Continuous, not differentiable (corner)}
+
+S 3.2 | Derivative as a Function | المشتقة كدالة
+C بدل ما نحسب الميل عند رقم واحد، نخلي $x$ حرف ونطلع قانون يعطينا الميل عند أي نقطة.
+T Derivative function = دالة المشتقة | First principles = من التعريف | Domain = المجال
+R f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+K كلمة `from first principles` معناها: حل بالتعريف، ممنوع القواعد السريعة.
+K مجال $f'$ ممكن يكون أصغر من مجال $f$، وما يكون أكبر منه أبدًا.
+M في $f(x+h)$ حط $(x+h)$ مكان كل $x$ وبأقواس: $(x+h)^{2}$ مو $x^{2}+h$.
+
+@8 Definition | Derive $f'(x)$ for $f(x)=x^{2}$ from first principles. || أوجد المشتقة من التعريف.
+- نعوّض في التعريف :: f'(x)=\lim_{h\to0}\frac{(x+h)^{2}-x^{2}}{h}
+- نفك القوس :: =\lim_{h\to0}\frac{x^{2}+2xh+h^{2}-x^{2}}{h}
+- ناخذ $h$ عامل مشترك ونختصر :: =\lim_{h\to0}(2x+h)
+= f'(x)=2x
+@9 Definition | Derive $f'(x)$ for $f(x)=\frac1x,\ x\neq0$. || أوجد المشتقة من التعريف.
+- نعوّض :: f'(x)=\lim_{h\to0}\frac{\frac{1}{x+h}-\frac1x}{h}
+- نوحّد المقامات :: \frac{1}{x+h}-\frac1x=\frac{x-(x+h)}{x(x+h)}=\frac{-h}{x(x+h)}
+- نختصر $h$ ثم نحط $h=0$ :: =\lim_{h\to0}\frac{-1}{x(x+h)}
+= f'(x)=\frac{-1}{x^{2}},\quad x\neq0
+@10 Definition | Derive $f'(x)$ for $f(x)=\sqrt{x}$ at $x>0$. Then compare the domains of $f$ and $f'$. || أوجد المشتقة، ثم قارن مجال الدالة بمجال مشتقتها.
+- نعوّض :: f'(x)=\lim_{h\to0}\frac{\sqrt{x+h}-\sqrt{x}}{h}
+- نضرب في المرافق ونختصر $h$ :: =\lim_{h\to0}\frac{1}{\sqrt{x+h}+\sqrt{x}}=\frac{1}{2\sqrt{x}}
+- المجالات: الصفر داخل في $f$، بس في $f'$ يصير المقام صفر :: f:[0,\infty),\qquad f':(0,\infty)
+= f'(x)=\frac{1}{2\sqrt{x}},\quad x>0
+
+S 3.3 | Higher-Order and n-th Derivatives | المشتقات العليا والمشتقة النونية
+C تشتق الناتج مرة ثانية وثالثة وهكذا. الرقم يقول لك كم مرة اشتقيت.
+T Second derivative = المشتقة الثانية | n-th derivative = المشتقة النونية | Order = الرتبة | Factorial = المضروب | Polynomial = كثيرة حدود
+R f'=\frac{dy}{dx},\quad f''=\frac{d^{2}y}{dx^{2}},\quad f^{(n)}=\frac{d^{n}y}{dx^{n}}
+K كل اشتقاق ينقّص درجة كثيرة الحدود واحد. إذا اشتقيت أكثر من الدرجة، الناتج صفر.
+M $f^{(4)}$ يعني المشتقة الرابعة، مو $f$ أس 4.
+
+@11 Repeat | Starting from $f(x)=x^{3}$ and $f'(x)=3x^{2}$, list the next derivatives. || اكتب المشتقات اللي بعدها.
+- نشتق كل مرة الناتج اللي قبله :: f''=6x,\quad f'''=6,\quad f^{(4)}=0
+- مشتقة الثابت صفر، فكل اللي بعده صفر
+= f''=6x,\ f'''=6,\ f^{(4)}=0
+@12 Repeat | For $f(x)=x^{4}$, what is $f^{(4)}(3)$? || كم قيمة المشتقة الرابعة عند 3؟
+- نشتق 4 مرات :: 4x^{3}\to12x^{2}\to24x\to24
+- الناتج ثابت ما فيه $x$، فالتعويض بـ 3 ما يغيّره
+= f^{(4)}(3)=24
+@13 Pattern | State $f^{(n)}(x)$ for $f(x)=x^{5}$ for $0\le n\le5$, and for $n\ge6$. || اكتب قانون المشتقة النونية.
+- نشوف النمط: الأس ينزل ويضرب كل مرة :: 5x^{4},\ \ 5\cdot4x^{3},\ \ 5\cdot4\cdot3x^{2},\dots
+- هالضرب نكتبه بالمضروب :: 5\cdot4\cdots=\frac{5!}{(5-n)!}
+- بعد 5 مرات يصير ثابت، والسادسة صفر
+= f^{(n)}(x)=\frac{5!}{(5-n)!}\,x^{5-n},\qquad n\ge6:\ 0
+
+S 3.4 | Basic Differentiation Rules | قواعد الاشتقاق الأساسية
+C هنا ترتاح من التعريف. أي سؤال جبري ينحل بهالقواعد الست.
+T Constant = ثابت | Power Rule = قاعدة الأس | Sum/Difference = الجمع والطرح | Product Rule = قاعدة الضرب | Quotient Rule = قاعدة القسمة | Numerator = البسط | Denominator = المقام
+R (c)'=0,\qquad (x^{n})'=n\,x^{n-1}
+R (cf)'=c\,f',\qquad (f\pm g)'=f'\pm g'
+R (uv)'=u'v+uv'
+R \left(\frac uv\right)'=\frac{v\,u'-u\,v'}{v^{2}}
+K قبل ما تشتق، حوّل الجذر والكسر لأس: $\sqrt{x}=x^{1/2}$ و $\frac{1}{x^{2}}=x^{-2}$.
+K احفظ هذي لأنها تتكرر كثير: $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$.
+M مشتقة الضرب مو ضرب المشتقتين. وفي القسمة الترتيب مهم: المقام × مشتقة البسط أول، ثم ناقص.
+
+@14 Power | ?f(x)=x^{-3} ;; x\neq0
+- ننزّل الأس وننقص منه واحد: $-3-1=-4$ :: f'(x)=-3x^{-4}
+= f'(x)=\frac{-3}{x^{4}}
+@15 Power | ?f(x)=\sqrt{x}=x^{1/2} ;; x>0
+- ننزّل النص وننقص واحد من الأس :: f'(x)=\frac{1}{2}x^{-1/2}
+= f'(x)=\frac{1}{2\sqrt{x}}
+@16 Power + Sum | ?f(x)=4x^{5}-3x^{3}+7x-9
+- نشتق كل حد لحاله، ومشتقة $-9$ صفر :: f'(x)=4\cdot5x^{4}-3\cdot3x^{2}+7
+= f'(x)=20x^{4}-9x^{2}+7
+@17 Rewrite + Power | ?f(x)=3\sqrt{x}-\frac{2}{x^{2}}
+- نحوّل لأسس :: f(x)=3x^{1/2}-2x^{-2}
+- نشتق كل حد، وسالب في سالب يصير موجب :: f'(x)=\frac{3}{2}x^{-1/2}+4x^{-3}
+= f'(x)=\frac{3}{2\sqrt{x}}+\frac{4}{x^{3}}
+@18 Product | ?f(x)=x^{2}(x^{3}+1)
+- نحدد الطرفين :: u=x^{2},\ u'=2x,\quad v=x^{3}+1,\ v'=3x^{2}
+- نعوّض في القاعدة :: f'(x)=2x(x^{3}+1)+x^{2}(3x^{2})
+= f'(x)=5x^{4}+2x
+@19 Product | ?f(x)=x\sqrt{x} ;; x>0
+- مشتقة الأول × الثاني + الأول × مشتقة الثاني :: f'(x)=1\cdot\sqrt{x}+x\cdot\frac{1}{2\sqrt{x}}
+- نبسّط: $\frac{x}{\sqrt{x}}=\sqrt{x}$ :: f'(x)=\sqrt{x}+\frac{1}{2}\sqrt{x}
+= f'(x)=\frac{3}{2}\sqrt{x}
+@20 Product, 3 factors | ?f(x)=x(x+1)(x-2)
+- نجمع أول اثنين في واحد :: u=x(x+1)=x^{2}+x,\quad u'=2x+1
+- والثالث :: v=x-2,\quad v'=1
+- قاعدة الضرب :: f'(x)=(2x+1)(x-2)+(x^{2}+x)
+= f'(x)=3x^{2}-2x-2
+@21 Quotient | ?f(x)=\frac{x^{2}+1}{x-1} ;; x\neq1
+- نحدد البسط والمقام :: u=x^{2}+1,\ u'=2x,\quad v=x-1,\ v'=1
+- نعوّض :: f'(x)=\frac{(x-1)(2x)-(x^{2}+1)(1)}{(x-1)^{2}}
+= f'(x)=\frac{x^{2}-2x-1}{(x-1)^{2}}
+@22 Quotient | ?f(x)=\frac{\sqrt{x}}{x+1} ;; x>0
+- نحدد البسط والمقام :: u=\sqrt{x},\ u'=\frac{1}{2\sqrt{x}},\quad v=x+1,\ v'=1
+- نعوّض :: f'(x)=\frac{(x+1)\frac{1}{2\sqrt{x}}-\sqrt{x}}{(x+1)^{2}}
+- نضرب فوق وتحت في $2\sqrt{x}$، فيصير البسط $x+1-2x$
+= f'(x)=\frac{1-x}{2\sqrt{x}(x+1)^{2}}
+@23 Simplify first | ?f(x)=\frac{x^{2}-1}{x-1} ;; x\neq1
+- نحلل البسط ونختصر قبل الاشتقاق :: f(x)=\frac{(x-1)(x+1)}{x-1}=x+1
+- المشتقة 1، بس النقطة $x=1$ تبقى ممنوعة
+= f'(x)=1
+
+S 3.5 | Chain Rule and Nested Composite Functions | قاعدة السلسلة والدوال المركبة
+C إذا فيه دالة داخل دالة، تخيلها طبقات بصل. قشّر من برا لداخل: اشتق الخارج وخل الداخل زي ما هو، ثم اضرب في مشتقة الداخل.
+T Chain Rule = قاعدة السلسلة | Composite function = دالة مركبة | Outer / Inner = الخارجية / الداخلية | Nested = متداخلة | Layer = طبقة | Factor = عامل مشترك
+R \big[f(g(x))\big]'=f'(g(x))\cdot g'(x)
+R \big[(g(x))^{n}\big]'=n\,(g(x))^{n-1}\,g'(x)
+K كيف تعرف إنك تحتاجها؟ إذا اللي داخل القوس أو الجذر أي شي غير $x$ لحاله.
+K السؤال المخلوط: ابدأ بأكبر عملية. لو كله ضرب، ابدأ بـ `Product`. لو كله كسر، ابدأ بـ `Quotient`. لو كله مرفوع لأس، ابدأ بـ `Chain`.
+M أكثر غلط في الاختبار: تنسى تضرب في مشتقة الداخل.
+
+@24 Chain | ?y=(3x+1)^{5}
+- الخارج أس 5، والداخل $3x+1$ ومشتقته 3 :: y'=5(3x+1)^{4}\cdot3
+= y'=15(3x+1)^{4}
+@25 Chain | ?y=\sqrt{2x+5}
+- نحوّل الجذر لأس :: y=(2x+5)^{1/2}
+- نشتق، ومشتقة الداخل 2 :: y'=\frac{1}{2}(2x+5)^{-1/2}\cdot2
+= y'=\frac{1}{\sqrt{2x+5}}
+@26 Chain | ?y=(x^{3}-x)^{4}
+- ننزّل 4، والداخل مشتقته $3x^{2}-1$ :: y'=4(x^{3}-x)^{3}\cdot(3x^{2}-1)
+= y'=4(x^{3}-x)^{3}(3x^{2}-1)
+@27 Rewrite + Chain | ?y=\frac{1}{(x^{2}+1)^{2}}
+- نطلّع المقام فوق بأس سالب :: y=(x^{2}+1)^{-2}
+- نشتق :: y'=-2(x^{2}+1)^{-3}\cdot2x
+= y'=\frac{-4x}{(x^{2}+1)^{3}}
+@28 Chain, 3 layers | ?y=\left[1+(2x-1)^{2}\right]^{4}
+- الطبقة الأولى: أس 4 :: 4\left[1+(2x-1)^{2}\right]^{3}
+- الطبقة الثانية: مشتقة $1+(2x-1)^{2}$ :: 2(2x-1)
+- الطبقة الثالثة: مشتقة $2x-1$ هي 2. نضرب الثلاثة :: y'=4\left[1+(2x-1)^{2}\right]^{3}\cdot2(2x-1)\cdot2
+= y'=16(2x-1)\left[1+(2x-1)^{2}\right]^{3}
+@29 Chain, nested | ?y=\sqrt{1+(x-2)^{4}}
+- الجذر أس نص، ثم مشتقة الداخل $4(x-2)^{3}$ :: y'=\frac{1}{2}\left[1+(x-2)^{4}\right]^{-1/2}\cdot4(x-2)^{3}
+= y'=\frac{2(x-2)^{3}}{\sqrt{1+(x-2)^{4}}}
+@30 Chain, 3 layers | ?y=\left[1+(1+2x)^{3}\right]^{-2}
+- ثلاث طبقات: أس $-2$، ثم أس 3، ثم $1+2x$ :: y'=-2\left[1+(1+2x)^{3}\right]^{-3}\cdot3(1+2x)^{2}\cdot2
+- المقام ما يصير صفر، يعني $x\neq-1$
+= y'=\frac{-12(1+2x)^{2}}{\left[1+(1+2x)^{3}\right]^{3}}
+@31 Product + Chain | ?y=x^{2}(x+1)^{4}
+- العملية الكبيرة ضرب :: u=x^{2},\ u'=2x,\quad v=(x+1)^{4},\ v'=4(x+1)^{3}
+- نعوّض :: y'=2x(x+1)^{4}+4x^{2}(x+1)^{3}
+- ناخذ $2x(x+1)^{3}$ عامل مشترك، ويبقى $(x+1)+2x$
+= y'=2x(x+1)^{3}(3x+1)
+@32 Quotient + Chain | ?y=\frac{(x+1)^{3}}{(x^{2}+1)^{2}}
+- مشتقة البسط :: u=(x+1)^{3},\ u'=3(x+1)^{2}
+- مشتقة المقام :: v=(x^{2}+1)^{2},\ v'=4x(x^{2}+1)
+- نعوّض في القسمة :: y'=\frac{3(x+1)^{2}(x^{2}+1)^{2}-4x(x+1)^{3}(x^{2}+1)}{(x^{2}+1)^{4}}
+- نختصر $(x^{2}+1)$، وناخذ $(x+1)^{2}$ عامل، ويبقى $3(x^{2}+1)-4x(x+1)$
+= y'=\frac{(x+1)^{2}(-x^{2}-4x+3)}{(x^{2}+1)^{3}}
+@33 Simplify first | ?y=x^{2}\sqrt{x} ;; x>0
+- نجمع الأسس: $2+\frac12=\frac52$ :: y=x^{5/2}
+- قاعدة الأس، أسرع من `Product Rule`
+= y'=\frac{5}{2}x^{3/2}
+@34 Quotient + Product | ?y=\frac{(x^{2}+1)^{2}(x-3)}{x+2} ;; x\neq-2
+- نسمي البسط N ونشتقه بقاعدة الضرب :: N=(x^{2}+1)^{2}(x-3),\ N'=4x(x^{2}+1)(x-3)+(x^{2}+1)^{2}
+- قاعدة القسمة، والمقام مشتقته 1
+= y'=\frac{(x+2)N'-N}{(x+2)^{2}}
+@35 Chain + Quotient | ?y=\left[\frac{x^{2}+1}{x+1}\right]^{3} ;; x\neq-1
+- نسمي الداخل g ونشتقه بالقسمة :: g=\frac{x^{2}+1}{x+1},\ g'=\frac{2x(x+1)-(x^{2}+1)}{(x+1)^{2}}=\frac{x^{2}+2x-1}{(x+1)^{2}}
+- الخارج أس 3 :: y'=3g^{2}\cdot g'
+= y'=\frac{3(x^{2}+1)^{2}(x^{2}+2x-1)}{(x+1)^{4}}
+@36 Quotient + Product + Chain | ?y=\frac{(x^{2}+1)^{2}(2x-1)^{3}}{x} ;; x\neq0
+- نسمي البسط N :: N=(x^{2}+1)^{2}(2x-1)^{3}
+- نشتقه بالضرب والسلسلة :: N'=4x(x^{2}+1)(2x-1)^{3}+6(x^{2}+1)^{2}(2x-1)^{2}
+- قاعدة القسمة :: y'=\frac{xN'-N}{x^{2}}
+- ناخذ $(x^{2}+1)(2x-1)^{2}$ عامل مشترك
+= y'=\frac{(x^{2}+1)(2x-1)^{2}(12x^{3}-3x^{2}+4x+1)}{x^{2}}
+
+S 3.6 | Trigonometric Derivatives | مشتقات الدوال المثلثية
+C ست قوانين لازم تنحفظ. والزاوية لازم تكون بالراديان عشان تصح.
+T Sine / Cosine = جيب / جيب تمام | Tangent / Cotangent = ظل / ظل تمام | Secant / Cosecant = قاطع / قاطع تمام | Radian = راديان | Identity = متطابقة
+R (\sin u)'=\cos(u)\,u',\qquad (\cos u)'=-\sin(u)\,u'
+R (\tan u)'=\sec^{2}(u)\,u',\qquad (\cot u)'=-\csc^{2}(u)\,u'
+R (\sec u)'=\sec(u)\tan(u)\,u'
+R (\csc u)'=-\csc(u)\cot(u)\,u'
+K حيلة للحفظ: أي دالة تبدأ بحرف `c` مشتقتها سالبة (`cos`, `cot`, `csc`).
+K $\sin^{4}x$ معناها $(\sin x)^{4}$، فالخارج هو الأس.
+M فرّق بين $\sin(x^{2})$ و $\sin^{2}x$: الأولى خارجها `sin`، والثانية خارجها الأس.
+
+@37 Basic | ?y=2\sin x-1
+- الـ 2 تبقى، ومشتقة $-1$ صفر
+= y'=2\cos x
+@38 Basic | ?y=2-3\cos x
+- مشتقة `cos` سالبة، وسالب في سالب موجب :: y'=-3(-\sin x)
+= y'=3\sin x
+@39 Basic | ?f(x)=4\sin x-3\cos x
+- كل حد لحاله :: f'(x)=4\cos x-3(-\sin x)
+= f'(x)=4\cos x+3\sin x
+@40 Product | ?y=x^{2}\sin x
+- ضرب :: u=x^{2},\ u'=2x,\quad v=\sin x,\ v'=\cos x
+= y'=2x\sin x+x^{2}\cos x
+@41 Quotient | ?y=\frac{\cos x}{x} ;; x\neq0
+- المقام × مشتقة البسط، ناقص البسط × مشتقة المقام :: y'=\frac{x(-\sin x)-\cos x\cdot1}{x^{2}}
+= y'=\frac{-x\sin x-\cos x}{x^{2}}
+@42 Basic | ?y=3\tan x
+- قانون مباشر
+= y'=3\sec^{2}x
+@43 Basic | ?y=2\cot x-x
+- `cot` تبدأ بـ c، فالمشتقة سالبة
+= y'=-2\csc^{2}x-1
+@44 Basic | ?y=\sec x
+- قانون مباشر، بدون سالب
+= y'=\sec x\tan x
+@45 Basic | ?y=-4\csc x
+- سالب في سالب موجب :: y'=-4(-\csc x\cot x)
+= y'=4\csc x\cot x
+@46 Chain | ?y=\sin(3x^{2}+1)
+- الخارج `sin` والداخل مشتقته $6x$ :: y'=\cos(3x^{2}+1)\cdot6x
+= y'=6x\cos(3x^{2}+1)
+! في ملف الدكتور الحل مكتوب $6\cos(3x^{2}+1)$ وناقصه $x$. الصح $6x$، والرسمة رقم 17 في نفس الصفحة كاتبتها $6x$.
+@47 Chain | ?y=\sin(4x-1)
+- مشتقة الداخل 4 :: y'=\cos(4x-1)\cdot4
+= y'=4\cos(4x-1)
+@48 Chain | ?y=\cos(x^{2}+3)
+- مشتقة `cos` سالب `sin`، والداخل $2x$ :: y'=-\sin(x^{2}+3)\cdot2x
+= y'=-2x\sin(x^{2}+3)
+@49 Chain | ?y=\sin(x^{2})
+- الخارج `sin` والداخل $x^{2}$ :: y'=\cos(x^{2})\cdot2x
+= y'=2x\cos(x^{2})
+@50 Chain, 3 layers | ?y=\sin\left((x^{2}+1)^{3}\right)
+- ثلاث طبقات: `sin`، ثم أس 3، ثم $x^{2}+1$ :: y'=\cos\left((x^{2}+1)^{3}\right)\cdot3(x^{2}+1)^{2}\cdot2x
+= y'=6x(x^{2}+1)^{2}\cos\left((x^{2}+1)^{3}\right)
+@51 Chain | ?y=(\sin x)^{4}
+- هنا الخارج هو الأس، والداخل `sin x` :: y'=4(\sin x)^{3}\cdot\cos x
+= y'=4\sin^{3}x\cos x
+@52 Chain | ?y=\sqrt{1+\sin x}
+- الجذر أس نص، والداخل مشتقته `cos x` :: y'=\frac{1}{2}(1+\sin x)^{-1/2}\cos x
+- المشتقة ما لها قيمة إذا المقام صفر :: \sin x=-1\ \Rightarrow\ x=\frac{3\pi}{2}+2k\pi
+= y'=\frac{\cos x}{2\sqrt{1+\sin x}}
+
+S 3.7 | Inverse Trigonometric Derivatives | مشتقات الدوال المثلثية العكسية
+C الدالة العكسية تسأل: أي زاوية لها هالقيمة؟ المهم للاختبار: القوانين مع شرط المجال.
+T Inverse function = دالة عكسية | arcsin = معكوس الجيب | arctan = معكوس الظل | Principal branch = الفرع الأساسي | Absolute value = القيمة المطلقة
+R (\arcsin u)'=\frac{u'}{\sqrt{1-u^{2}}},\qquad (\arccos u)'=\frac{-u'}{\sqrt{1-u^{2}}}
+R (\arctan u)'=\frac{u'}{1+u^{2}},\qquad (\operatorname{arccot}u)'=\frac{-u'}{1+u^{2}}
+R (\operatorname{arcsec}u)'=\frac{u'}{\lvert u\rvert\sqrt{u^{2}-1}},\qquad (\operatorname{arccsc}u)'=\frac{-u'}{\lvert u\rvert\sqrt{u^{2}-1}}
+K احفظ 3 بس: `arcsin` و `arctan` و `arcsec`. الثلاث الباقية نفسها بسالب.
+K الشروط: `arcsin` و `arccos` تحتاج $\lvert u\rvert<1$، و `arcsec` و `arccsc` تحتاج $\lvert u\rvert>1$، و `arctan` بدون شرط.
+M $\sin^{-1}x$ معناها `arcsin x`، مو $\frac{1}{\sin x}$.
+
+@53 Basic | ?y=\arcsin x
+- قانون مباشر، بشرط $\lvert x\rvert<1$
+= y'=\frac{1}{\sqrt{1-x^{2}}}
+@54 Basic | ?y=\arccos x
+- نفس `arcsin` بس بسالب، بشرط $\lvert x\rvert<1$
+= y'=\frac{-1}{\sqrt{1-x^{2}}}
+@55 Basic | ?y=\arctan x
+- قانون مباشر، لكل الأعداد
+= y'=\frac{1}{1+x^{2}}
+@56 Basic | ?y=\operatorname{arcsec}x
+- قانون مباشر، بشرط $\lvert x\rvert>1$
+= y'=\frac{1}{\lvert x\rvert\sqrt{x^{2}-1}}
+@57 Chain | ?y=\arcsin(2x)
+- نحدد الداخل :: u=2x,\ u'=2,\quad u^{2}=4x^{2}
+- الشرط: $\lvert2x\rvert<1$ يعني $\lvert x\rvert<\frac12$
+= y'=\frac{2}{\sqrt{1-4x^{2}}}
+@58 Chain | ?y=\arctan(x^{2})
+- نحدد الداخل :: u=x^{2},\ u'=2x,\quad u^{2}=x^{4}
+= y'=\frac{2x}{1+x^{4}}
+@59 Chain | ?y=\arccos(3x-1)
+- نحدد الداخل :: u=3x-1,\ u'=3
+- الشرط :: -1<3x-1<1\ \Rightarrow\ 0<x<\frac23
+= y'=\frac{-3}{\sqrt{1-(3x-1)^{2}}}
+@60 Chain | ?y=\operatorname{arcsec}(2x)
+- نعوّض $u=2x$ :: y'=\frac{2}{\lvert2x\rvert\sqrt{4x^{2}-1}}
+- الـ 2 تختصر، والشرط $\lvert x\rvert>\frac12$
+= y'=\frac{1}{\lvert x\rvert\sqrt{4x^{2}-1}}
+@61 Chain | ?y=(\arctan(2x))^{2}
+- الخارج أس 2، والداخل مشتقته $\frac{2}{1+4x^{2}}$ :: y'=2\arctan(2x)\cdot\frac{2}{1+4x^{2}}
+= y'=\frac{4\arctan(2x)}{1+4x^{2}}
+@62 Product | ?y=x\arctan x
+- مشتقة $x$ هي 1 :: y'=1\cdot\arctan x+x\cdot\frac{1}{1+x^{2}}
+= y'=\arctan x+\frac{x}{1+x^{2}}
+@63 Product + Chain | ?y=(x^{2}+1)\sin(3x)
+- نحدد الطرفين :: u=x^{2}+1,\ u'=2x,\quad v=\sin(3x),\ v'=3\cos(3x)
+= y'=2x\sin(3x)+3(x^{2}+1)\cos(3x)
+@64 Quotient + Chain | ?y=\frac{\sec(2x)}{x+1} ;; x\neq-1
+- مشتقة البسط بالسلسلة :: u=\sec(2x),\ u'=2\sec(2x)\tan(2x)
+- قاعدة القسمة، والمقام مشتقته 1. ونستثني الزوايا اللي ما لها `sec`: $x\neq\frac{\pi}{4}+\frac{k\pi}{2}$
+= y'=\frac{2(x+1)\sec(2x)\tan(2x)-\sec(2x)}{(x+1)^{2}}
+@65 Chain | ?y=\sin(\cos x)
+- الخارج `sin` والداخل `cos x` :: y'=\cos(\cos x)\cdot(-\sin x)
+= y'=-\sin x\cos(\cos x)
+@66 Product | ?y=x^{2}\arcsin x ;; \lvert x\rvert<1
+- قاعدة الضرب :: u=x^{2},\ u'=2x,\quad v=\arcsin x,\ v'=\frac{1}{\sqrt{1-x^{2}}}
+= y'=2x\arcsin x+\frac{x^{2}}{\sqrt{1-x^{2}}}
+@67 Chain + Quotient | ?y=\arctan\left(\frac{x-1}{x+1}\right) ;; x\neq-1
+- نشتق الداخل بالقسمة :: u=\frac{x-1}{x+1},\ u'=\frac{(x+1)-(x-1)}{(x+1)^{2}}=\frac{2}{(x+1)^{2}}
+- نعوّض في قانون `arctan` :: y'=\frac{u'}{1+u^{2}}=\frac{2}{(x+1)^{2}+(x-1)^{2}}
+- المقام بعد الفك $2x^{2}+2$، والـ 2 تختصر
+= y'=\frac{1}{x^{2}+1}
+@68 Simplify first | ?y=\frac{\sin x}{\sec x}
+- $\frac{1}{\sec x}=\cos x$، فيصير ضرب :: y=\sin x\cos x
+- قاعدة الضرب :: y'=\cos^{2}x-\sin^{2}x
+- متطابقة ضعف الزاوية، ويبقى الشرط $x\neq\frac{\pi}{2}+k\pi$
+= y'=\cos(2x)
+
+S 3.8 | Exponential Derivatives | مشتقات الدوال الأسية
+C هنا المتغير فوق في الأس والأساس رقم. ودالة $e^{x}$ مشتقتها نفسها.
+T Exponential function = دالة أسية | Base = الأساس | Exponent = الأس | Natural = طبيعي
+R (e^{x})'=e^{x},\qquad (a^{x})'=a^{x}\ln a
+R (e^{u})'=e^{u}\,u',\qquad (a^{u})'=a^{u}\ln(a)\,u'
+K الدالة الأسية تنكتب زي ما هي أول، ثم تضرب في مشتقة الأس. وإذا الأساس مو $e$ تضرب بعد في `ln` الأساس.
+M $2^{x}$ مو مثل $x^{2}$. لا تستخدم قاعدة الأس وتكتب $x\,2^{x-1}$، هذا غلط.
+
+@69 Basic | ?y=e^{x}
+- مشتقتها نفسها
+= y'=e^{x}
+@70 Basic | ?y=2^{x}
+- نكتبها ونضرب في `ln` الأساس
+= y'=2^{x}\ln2
+@71 Basic | ?y=5^{x}
+- نفس الفكرة، الأساس 5
+= y'=5^{x}\ln5
+@72 Basic | ?y=4e^{x}-3^{x}
+- كل حد لحاله
+= y'=4e^{x}-3^{x}\ln3
+@73 Product | ?y=xe^{x}
+- مشتقة $x$ هي 1 :: y'=1\cdot e^{x}+x\cdot e^{x}
+- $e^{x}$ عامل مشترك
+= y'=e^{x}(x+1)
+@74 Quotient | ?y=\frac{e^{x}}{x+1} ;; x\neq-1
+- قاعدة القسمة :: y'=\frac{(x+1)e^{x}-e^{x}}{(x+1)^{2}}
+- ناخذ $e^{x}$ عامل، ويبقى $x+1-1=x$
+= y'=\frac{xe^{x}}{(x+1)^{2}}
+@75 Product | ?y=x^{2}2^{x}
+- قاعدة الضرب :: y'=2x\cdot2^{x}+x^{2}\cdot2^{x}\ln2
+= y'=2^{x}(2x+x^{2}\ln2)
+@76 Chain | ?y=e^{-x^{2}}
+- مشتقة الأس $-2x$ :: y'=e^{-x^{2}}\cdot(-2x)
+= y'=-2xe^{-x^{2}}
+@77 Chain | ?y=2^{x^{2}+1}
+- نكتبها، × `ln 2`، × مشتقة الأس :: y'=2^{x^{2}+1}\ln2\cdot2x
+= y'=2x\ln2\cdot2^{x^{2}+1}
+@78 Chain | ?y=5^{\sin x}
+- مشتقة الأس `cos x`
+= y'=5^{\sin x}\ln5\cdot\cos x
+@79 Chain | ?y=3^{1/x} ;; x\neq0
+- مشتقة $\frac1x$ هي $-\frac{1}{x^{2}}$ :: y'=3^{1/x}\ln3\cdot\left(-\frac{1}{x^{2}}\right)
+= y'=\frac{-3^{1/x}\ln3}{x^{2}}
+@80 Chain | ?y=e^{\sqrt{x+1}} ;; x>-1
+- مشتقة الجذر $\frac{1}{2\sqrt{x+1}}$ :: y'=e^{\sqrt{x+1}}\cdot\frac{1}{2\sqrt{x+1}}
+= y'=\frac{e^{\sqrt{x+1}}}{2\sqrt{x+1}}
+@81 Chain | ?y=e^{\tan x}
+- مشتقة `tan` هي $\sec^{2}x$
+= y'=e^{\tan x}\sec^{2}x

@@ -1,0 +1,316 @@
+S 3.9 | Logarithmic Derivatives and Differentiation | مشتقات اللوغاريتم والاشتقاق اللوغاريتمي
+C مشتقة `ln` بسيطة: مشتقة الداخل على الداخل. وإذا السؤال ضرب وقسمة وأسس كثيرة، ناخذ `ln` للطرفين عشان يصير جمع وطرح.
+T Natural logarithm (ln) = اللوغاريتم الطبيعي | Logarithmic differentiation = الاشتقاق اللوغاريتمي | Argument = اللي داخل اللوغاريتم | Expand = نفك | Substitute = نعوّض
+R (\ln u)'=\frac{u'}{u},\qquad (\log_{a}u)'=\frac{u'}{u\ln a}
+R \ln(AB)=\ln A+\ln B,\qquad \ln\frac AB=\ln A-\ln B
+R \ln(A^{n})=n\ln A,\qquad e^{\ln x}=x,\qquad \ln(e^{x})=x
+K خطوات `Logarithmic differentiation`: خذ `ln` للطرفين، فك بالقوانين، اشتق (اليسار يصير $\frac{y'}{y}$)، ثم اضرب في $y$.
+K اللي داخل اللوغاريتم لازم يكون أكبر من صفر.
+M ما فيه قانون لـ $\ln(A+B)$. لا تفكها.
+
+@82 Basic | ?y=\log_{2}x ;; x>0
+- قانون مباشر، الأساس 2
+= y'=\frac{1}{x\ln2}
+@83 Basic | ?y=3\ln x-\log_{5}x ;; x>0
+- كل حد لحاله
+= y'=\frac{3}{x}-\frac{1}{x\ln5}
+@84 Product | ?y=x\ln x ;; x>0
+- قاعدة الضرب، و $x\cdot\frac1x=1$ :: y'=1\cdot\ln x+x\cdot\frac{1}{x}
+= y'=\ln x+1
+@85 Quotient | ?y=\frac{\ln x}{x} ;; x>0
+- قاعدة القسمة :: y'=\frac{x\cdot\frac{1}{x}-\ln x\cdot1}{x^{2}}
+= y'=\frac{1-\ln x}{x^{2}}
+@86 Chain | ?y=\log_{5}(x^{3}+2) ;; x^{3}+2>0
+- مشتقة الداخل فوق، والداخل × `ln 5` تحت :: u=x^{3}+2,\ u'=3x^{2}
+= y'=\frac{3x^{2}}{(x^{3}+2)\ln5}
+@87 Chain | ?y=\ln(3x-1) ;; x>\frac13
+- مشتقة الداخل على الداخل
+= y'=\frac{3}{3x-1}
+@88 Chain | ?y=\ln(x^{2}+1)
+- مشتقة الداخل على الداخل
+= y'=\frac{2x}{x^{2}+1}
+@89 Simplify first | ?y=e^{\ln x} ;; x>0
+- `e` و `ln` يلغون بعض :: y=x
+= y'=1
+@90 Simplify first | ?y=\ln(e^{2x+1})
+- `ln` و `e` يلغون بعض، ويبقى الأس :: y=2x+1
+= y'=2
+@91 Simplify first | ?y=\ln(\sqrt{x^{2}+1})
+- الجذر أس نص، وينزل قدام :: y=\frac{1}{2}\ln(x^{2}+1)
+- نشتق :: y'=\frac{1}{2}\cdot\frac{2x}{x^{2}+1}
+= y'=\frac{x}{x^{2}+1}
+@92 Chain | ?y=\ln(\sin x) ;; \sin x>0
+- مشتقة الداخل على الداخل :: y'=\frac{\cos x}{\sin x}
+= y'=\cot x
+@93 Logarithmic | ?y=(x^{2}+1)^{3}(x^{2}+4)^{2}
+- ناخذ `ln`: الضرب صار جمع، والأسس نزلت :: \ln y=3\ln(x^{2}+1)+2\ln(x^{2}+4)
+- نشتق الطرفين :: \frac{y'}{y}=\frac{6x}{x^{2}+1}+\frac{4x}{x^{2}+4}
+- نضرب في $y$ ونكتبها بصورتها الأصلية
+= y'=(x^{2}+1)^{3}(x^{2}+4)^{2}\left[\frac{6x}{x^{2}+1}+\frac{4x}{x^{2}+4}\right]
+@94 Logarithmic | ?y=\frac{(x+1)^{2}\sqrt{x^{2}+1}}{(x+2)^{3}} ;; x>-1
+- اللي فوق جمع، واللي تحت طرح، والجذر نص :: \ln y=2\ln(x+1)+\frac{1}{2}\ln(x^{2}+1)-3\ln(x+2)
+- نشتق :: \frac{y'}{y}=\frac{2}{x+1}+\frac{x}{x^{2}+1}-\frac{3}{x+2}
+- نضرب في $y$
+= y'=\frac{(x+1)^{2}\sqrt{x^{2}+1}}{(x+2)^{3}}\left[\frac{2}{x+1}+\frac{x}{x^{2}+1}-\frac{3}{x+2}\right]
+@95 Logarithmic | ?y=\frac{(x^{2}+4)^{5}}{(x^{2}+1)^{2}}
+- ناخذ `ln` :: \ln y=5\ln(x^{2}+4)-2\ln(x^{2}+1)
+- نشتق :: \frac{y'}{y}=\frac{10x}{x^{2}+4}-\frac{4x}{x^{2}+1}
+- نضرب في $y$
+= y'=\frac{(x^{2}+4)^{5}}{(x^{2}+1)^{2}}\left[\frac{10x}{x^{2}+4}-\frac{4x}{x^{2}+1}\right]
+
+S 3.10 | Variable Powers and General Exponential Forms | متغير مرفوع لأس متغير
+C إذا $x$ موجود تحت في الأساس **و** فوق في الأس، لا قاعدة الأس تنفع ولا القاعدة الأسية. الحل دايم: خذ `ln`.
+T Variable power = أس متغير | Variable base = أساس متغير | General rule = القاعدة العامة
+R y=u^{v}\ \Rightarrow\ \ln y=v\ln u
+R y'=u^{v}\left[v'\ln u+v\,\frac{u'}{u}\right]
+K كيف تفرّق: $x^{3}$ قاعدة الأس، $3^{x}$ قاعدة أسية، $x^{x}$ ناخذ `ln`.
+K بعد `ln` يصير الطرف اليمين ضرب، فتستخدم `Product Rule` في كل أسئلة هالقسم.
+M لا تنسى آخر خطوة: الضرب في $y$ الأصلية.
+
+@96 Logarithmic | ?y=x^{x} ;; x>0
+- ناخذ `ln`، والأس ينزل :: \ln y=x\ln x
+- نشتق اليمين بالضرب :: \frac{y'}{y}=\ln x+1
+- نضرب في $y=x^{x}$
+= y'=x^{x}(\ln x+1)
+@97 Logarithmic | ?y=x^{\sin x} ;; x>0
+- ناخذ `ln` :: \ln y=\sin x\ln x
+- قاعدة الضرب :: \frac{y'}{y}=\cos x\ln x+\frac{\sin x}{x}
+= y'=x^{\sin x}\left[\cos x\ln x+\frac{\sin x}{x}\right]
+@98 Logarithmic | ?y=(x+1)^{x} ;; x>-1
+- ناخذ `ln` :: \ln y=x\ln(x+1)
+- قاعدة الضرب :: \frac{y'}{y}=\ln(x+1)+\frac{x}{x+1}
+= y'=(x+1)^{x}\left[\ln(x+1)+\frac{x}{x+1}\right]
+@99 Logarithmic | ?y=x^{x^{2}} ;; x>0
+- ناخذ `ln` :: \ln y=x^{2}\ln x
+- قاعدة الضرب، و $x^{2}\cdot\frac1x=x$ :: \frac{y'}{y}=2x\ln x+x
+= y'=x^{x^{2}}(2x\ln x+x)
+@100 Logarithmic | ?y=(e^{x}+1)^{x}
+- ناخذ `ln` :: \ln y=x\ln(e^{x}+1)
+- قاعدة الضرب، ومشتقة $e^{x}+1$ هي $e^{x}$ :: \frac{y'}{y}=\ln(e^{x}+1)+\frac{xe^{x}}{e^{x}+1}
+= y'=(e^{x}+1)^{x}\left[\ln(e^{x}+1)+\frac{xe^{x}}{e^{x}+1}\right]
+@101 Logarithmic | ?y=(x^{2}+1)^{3x}
+- ناخذ `ln` :: \ln y=3x\ln(x^{2}+1)
+- قاعدة الضرب :: \frac{y'}{y}=3\ln(x^{2}+1)+3x\cdot\frac{2x}{x^{2}+1}
+= y'=(x^{2}+1)^{3x}\left[3\ln(x^{2}+1)+\frac{6x^{2}}{x^{2}+1}\right]
+@102 Logarithmic | ?y=(\sin x)^{x} ;; \sin x>0
+- ناخذ `ln` :: \ln y=x\ln(\sin x)
+- قاعدة الضرب، و $\frac{\cos x}{\sin x}=\cot x$ :: \frac{y'}{y}=\ln(\sin x)+x\cot x
+= y'=(\sin x)^{x}\left[\ln(\sin x)+x\cot x\right]
+@103 Logarithmic | ?y=(x^{2}+1)^{e^{x}}
+- ناخذ `ln` :: \ln y=e^{x}\ln(x^{2}+1)
+- قاعدة الضرب :: \frac{y'}{y}=e^{x}\ln(x^{2}+1)+e^{x}\cdot\frac{2x}{x^{2}+1}
+- $e^{x}$ عامل مشترك، ثم نضرب في $y$
+= y'=(x^{2}+1)^{e^{x}}e^{x}\left[\ln(x^{2}+1)+\frac{2x}{x^{2}+1}\right]
+@104 Product + Chain | ?y=e^{x^{2}}\ln(x+1) ;; x>-1
+- هذا ضرب عادي، ما يحتاج `ln` :: u=e^{x^{2}},\ u'=2xe^{x^{2}},\quad v=\ln(x+1),\ v'=\frac{1}{x+1}
+- نعوّض :: y'=2xe^{x^{2}}\ln(x+1)+\frac{e^{x^{2}}}{x+1}
+= y'=e^{x^{2}}\left[2x\ln(x+1)+\frac{1}{x+1}\right]
+
+S 3.11 | Hyperbolic Functions | الدوال الزائدية
+C أسماءها تشبه المثلثية، بس هي مبنية من $e^{x}$ و $e^{-x}$. قوانينها قريبة من المثلثية مع فرق في الإشارات.
+T Hyperbolic function = دالة زائدية | sinh / cosh / tanh = جيب / جيب تمام / ظل زائدي | Even = زوجية | Odd = فردية | Evaluate = احسب القيمة | Verify = تحقق | Simplify = بسّط
+R \sinh x=\frac{e^{x}-e^{-x}}{2},\qquad \cosh x=\frac{e^{x}+e^{-x}}{2}
+R \cosh^{2}x-\sinh^{2}x=1
+R 1-\tanh^{2}x=\operatorname{sech}^{2}x,\qquad \coth^{2}x-1=\operatorname{csch}^{2}x
+R (\sinh u)'=\cosh(u)\,u',\qquad (\cosh u)'=\sinh(u)\,u'
+R (\tanh u)'=\operatorname{sech}^{2}(u)\,u',\qquad (\coth u)'=-\operatorname{csch}^{2}(u)\,u'
+R (\operatorname{sech}u)'=-\operatorname{sech}(u)\tanh(u)\,u'
+R (\operatorname{csch}u)'=-\operatorname{csch}(u)\coth(u)\,u'
+K حيلة للحفظ: أول ثلاث (`sinh`, `cosh`, `tanh`) موجبة، والثلاث الباقية سالبة.
+K الزوجية: `cosh` و `sech`. والباقي فردية.
+M الفرق عن المثلثية: مشتقة `cosh` موجبة، ومشتقة `sech` سالبة.
+
+@105 Evaluate | Evaluate $\sinh0,\ \cosh0$ and $\tanh0$. || احسب القيم عند الصفر.
+- $e^{0}=1$، نعوّض في التعريف :: \sinh0=\frac{1-1}{2}=0,\qquad \cosh0=\frac{1+1}{2}=1
+- `tanh` هي `sinh` على `cosh` :: \tanh0=\frac01=0
+= \sinh0=0,\ \cosh0=1,\ \tanh0=0
+@106 Evaluate | Evaluate $\sinh(\ln2)$. || احسب القيمة.
+- `e` و `ln` يلغون بعض :: e^{\ln2}=2,\qquad e^{-\ln2}=\frac12
+- نعوّض في التعريف :: \sinh(\ln2)=\frac{2-\frac12}{2}
+= \sinh(\ln2)=\frac34
+@107 Evaluate | Evaluate $\cosh(\ln2)$. || احسب القيمة.
+- نفس القيم، بس جمع :: \cosh(\ln2)=\frac{2+\frac12}{2}
+= \cosh(\ln2)=\frac54
+@108 Show | Show that $\sinh(-x)=-\sinh x$ and $\cosh(-x)=\cosh x$. || أثبت إن الأولى فردية والثانية زوجية.
+- نحط $-x$ مكان $x$ في التعريف :: \sinh(-x)=\frac{e^{-x}-e^{x}}{2}=-\sinh x
+- في الجمع الترتيب ما يفرق :: \cosh(-x)=\frac{e^{-x}+e^{x}}{2}=\cosh x
+= \sinh\text{ is odd},\quad \cosh\text{ is even}
+@109 Evaluate | Evaluate $\tanh(\ln2)$. || احسب القيمة.
+- ناخذ ناتج السؤالين 106 و 107 :: \tanh(\ln2)=\frac{3/4}{5/4}
+= \tanh(\ln2)=\frac35
+@110 Verify | Verify $\cosh^{2}x-\sinh^{2}x=1$ from the exponential definitions. || تحقق من المتطابقة من التعريف.
+- نعوّض ونوحّد المقام :: \frac{(e^{x}+e^{-x})^{2}-(e^{x}-e^{-x})^{2}}{4}
+- نفك المربعين، و $e^{x}e^{-x}=1$ :: =\frac{(e^{2x}+2+e^{-2x})-(e^{2x}-2+e^{-2x})}{4}
+- كل شي يروح ويبقى $2+2$ :: =\frac44
+= \cosh^{2}x-\sinh^{2}x=1
+@111 Simplify | Simplify $1-\tanh^{2}x$. || بسّط المقدار.
+- نقسم المتطابقة الأساسية على $\cosh^{2}x$ :: \frac{\cosh^{2}x}{\cosh^{2}x}-\frac{\sinh^{2}x}{\cosh^{2}x}=\frac{1}{\cosh^{2}x}
+= 1-\tanh^{2}x=\operatorname{sech}^{2}x
+@112 Simplify | Simplify $\coth^{2}x-\operatorname{csch}^{2}x$. || بسّط المقدار.
+- نقسم المتطابقة الأساسية على $\sinh^{2}x$، بشرط $x\neq0$ :: \coth^{2}x-1=\operatorname{csch}^{2}x
+= \coth^{2}x-\operatorname{csch}^{2}x=1
+@113 Rewrite | Write $\operatorname{sech}x$ using exponentials only. || اكتبها باستخدام $e$ بس.
+- مقلوب `cosh`، فنقلب الكسر :: \operatorname{sech}x=\frac{1}{\cosh x}
+= \operatorname{sech}x=\frac{2}{e^{x}+e^{-x}}
+@114 Evaluate | Evaluate $\operatorname{csch}(\ln2)$. || احسب القيمة.
+- مقلوب `sinh`، وناتجها من سؤال 106 :: \operatorname{csch}(\ln2)=\frac{1}{3/4}
+= \operatorname{csch}(\ln2)=\frac43
+@115 Basic | ?y=\sinh x
+- قانون مباشر
+= y'=\cosh x
+@116 Basic | ?y=\cosh x
+- موجبة، مو مثل `cos`
+= y'=\sinh x
+@117 Basic | ?y=\tanh x
+- قانون مباشر
+= y'=\operatorname{sech}^{2}x
+@118 Basic | ?y=3\sinh x-2\cosh x
+- كل حد لحاله
+= y'=3\cosh x-2\sinh x
+@119 Chain | ?y=\sinh(4x-1)
+- مشتقة الداخل 4
+= y'=4\cosh(4x-1)
+@120 Chain | ?y=\cosh(x^{2})
+- مشتقة الداخل $2x$
+= y'=2x\sinh(x^{2})
+@121 Basic | ?y=\coth x
+- من الثلاث السالبة
+= y'=-\operatorname{csch}^{2}x
+@122 Basic | ?y=\operatorname{sech}x
+- من الثلاث السالبة
+= y'=-\operatorname{sech}x\tanh x
+@123 Basic | ?y=\operatorname{csch}x
+- من الثلاث السالبة
+= y'=-\operatorname{csch}x\coth x
+@124 Chain | ?y=\operatorname{sech}(3x)
+- القانون × مشتقة الداخل 3
+= y'=-3\operatorname{sech}(3x)\tanh(3x)
+@125 Chain | ?y=\operatorname{csch}(x^{2}+1)
+- القانون × مشتقة الداخل $2x$
+= y'=-2x\operatorname{csch}(x^{2}+1)\coth(x^{2}+1)
+@126 Chain | ?y=\coth(\sqrt{x}) ;; x>0
+- مشتقة الداخل $\frac{1}{2\sqrt{x}}$ :: y'=-\operatorname{csch}^{2}(\sqrt{x})\cdot\frac{1}{2\sqrt{x}}
+= y'=\frac{-\operatorname{csch}^{2}(\sqrt{x})}{2\sqrt{x}}
+@127 Product | ?y=x\sinh x
+- قاعدة الضرب :: y'=1\cdot\sinh x+x\cdot\cosh x
+= y'=\sinh x+x\cosh x
+@128 Quotient | ?y=\frac{\sinh x}{x} ;; x\neq0
+- المقام × مشتقة البسط، ناقص البسط × 1
+= y'=\frac{x\cosh x-\sinh x}{x^{2}}
+@129 Chain | ?y=\tanh(2x)
+- مشتقة الداخل 2
+= y'=2\operatorname{sech}^{2}(2x)
+@130 Chain | ?y=(\sinh x)^{2}
+- الخارج أس 2، والداخل `sinh x`
+= y'=2\sinh x\cosh x
+@131 Chain | ?y=\ln(\cosh x)
+- مشتقة الداخل على الداخل :: y'=\frac{\sinh x}{\cosh x}
+= y'=\tanh x
+
+S 3.12 | Inverse Hyperbolic Functions | الدوال الزائدية العكسية
+C معكوس الدوال الزائدية. لأن الأصل مبني من $e$، المعكوس ينكتب بـ `ln`.
+T arsinh = معكوس الجيب الزائدي | arcosh = معكوس جيب التمام الزائدي | artanh = معكوس الظل الزائدي | Endpoint = طرف المجال | Real domain = المجال الحقيقي
+R \operatorname{arsinh}x=\ln\left(x+\sqrt{x^{2}+1}\right),\quad x\in\mathbb R
+R \operatorname{arcosh}x=\ln\left(x+\sqrt{x^{2}-1}\right),\quad x\ge1
+R \operatorname{artanh}x=\frac12\ln\frac{1+x}{1-x},\quad \lvert x\rvert<1
+R \operatorname{arcoth}x=\frac12\ln\frac{x+1}{x-1},\quad \lvert x\rvert>1
+R \operatorname{arsech}x=\operatorname{arcosh}\frac1x,\qquad \operatorname{arcsch}x=\operatorname{arsinh}\frac1x
+R (\operatorname{arsinh}u)'=\frac{u'}{\sqrt{1+u^{2}}},\qquad (\operatorname{arcosh}u)'=\frac{u'}{\sqrt{u^{2}-1}}
+R (\operatorname{artanh}u)'=\frac{u'}{1-u^{2}},\qquad (\operatorname{arcoth}u)'=\frac{u'}{1-u^{2}}
+R (\operatorname{arsech}u)'=\frac{-u'}{u\sqrt{1-u^{2}}},\qquad (\operatorname{arcsch}u)'=\frac{-u'}{\lvert u\rvert\sqrt{1+u^{2}}}
+K `artanh` و `arcoth` لهم نفس القانون بالضبط، والفرق في المجال بس.
+M $\sinh^{-1}x$ دالة عكسية، مو $\frac{1}{\sinh x}$.
+
+@132 Evaluate | Evaluate $\operatorname{arsinh}0$. || احسب القيمة.
+- نعوّض في صيغة `ln` :: \ln(0+\sqrt{0+1})=\ln1
+= \operatorname{arsinh}0=0
+@133 Evaluate | Evaluate $\operatorname{arcosh}1$. || احسب القيمة.
+- نعوّض :: \ln(1+\sqrt{1-1})=\ln1
+= \operatorname{arcosh}1=0
+@134 Evaluate | Evaluate $\operatorname{artanh}\frac12$. || احسب القيمة.
+- نعوّض $x=\frac12$ :: \frac12\ln\frac{3/2}{1/2}
+= \operatorname{artanh}\frac12=\frac12\ln3
+@135 Evaluate | Evaluate $\operatorname{arcoth}2$. || احسب القيمة.
+- نعوّض $x=2$ :: \frac12\ln\frac{2+1}{2-1}
+= \operatorname{arcoth}2=\frac12\ln3
+@136 Evaluate | Evaluate $\operatorname{arsech}1$ and $\operatorname{arcsch}1$. || احسب القيمتين.
+- مقلوب 1 هو 1، فنستخدم `arcosh` و `arsinh` :: \operatorname{arcosh}1=\ln1,\qquad \operatorname{arsinh}1=\ln(1+\sqrt{1+1})
+= \operatorname{arsech}1=0,\quad \operatorname{arcsch}1=\ln(1+\sqrt2)
+@137 Chain | ?y=\operatorname{arsinh}(3x)
+- نحدد الداخل :: u=3x,\ u'=3,\quad u^{2}=9x^{2}
+= y'=\frac{3}{\sqrt{1+9x^{2}}}
+@138 Chain | ?y=\operatorname{arcosh}(2x) ;; x>\frac12
+- نحدد الداخل :: u=2x,\ u'=2,\quad u^{2}=4x^{2}
+= y'=\frac{2}{\sqrt{4x^{2}-1}}
+@139 Chain | ?y=\operatorname{artanh}(x^{2}) ;; \lvert x\rvert<1
+- نحدد الداخل :: u=x^{2},\ u'=2x,\quad u^{2}=x^{4}
+= y'=\frac{2x}{1-x^{4}}
+@140 Chain | ?y=\operatorname{arcoth}(2x) ;; \lvert x\rvert>\frac12
+- نفس قانون `artanh`، والداخل مشتقته 2
+= y'=\frac{2}{1-4x^{2}}
+@141 Chain | ?y=\operatorname{arsech}(2x) ;; 0<x<\frac12
+- نعوّض $u=2x$، والـ 2 تختصر :: y'=\frac{-2}{2x\sqrt{1-4x^{2}}}
+= y'=\frac{-1}{x\sqrt{1-4x^{2}}}
+@142 Chain | ?y=\operatorname{arcsch}(2x) ;; x\neq0
+- نعوّض $u=2x$، والـ 2 تختصر :: y'=\frac{-2}{\lvert2x\rvert\sqrt{1+4x^{2}}}
+= y'=\frac{-1}{\lvert x\rvert\sqrt{1+4x^{2}}}
+
+S 3.13 | Implicit Functions and First-Derivative Strategy | الاشتقاق الضمني
+C هنا $y$ مخلوطة مع $x$ وما نقدر نعزلها بسهولة. نشتق الطرفين، وكل مرة نشتق $y$ نضرب في $y'$.
+T Implicit = ضمني | Explicit = صريح | Both sides = الطرفين | Collect = نجمع الحدود | Solve for y' = نعزل y' | Curve = منحنى | Ellipse = قطع ناقص
+R \frac{d}{dx}\left[y^{n}\right]=n\,y^{n-1}\,y'
+R \frac{d}{dx}\left[xy\right]=y+x\,y'
+R \frac{d}{dx}\left[g(y)\right]=g'(y)\,y'
+K الخطوات: اشتق الطرفين، اجمع حدود $y'$ في طرف، خذها عامل مشترك، ثم اقسم.
+K لـ $y''$: اشتق المعادلة مرة ثانية، وعوّض قيمة $y'$ اللي عندك.
+M مشتقة الرقم صفر. مشتقة 25 هي 0، لا تتركها 25.
+
+@143 Implicit | Differentiate implicitly: $x^{2}+y^{2}=25$. || اشتق ضمنيًا.
+- نشتق الطرفين :: 2x+2y\,y'=0
+- ننقل ونقسم على $2y$، بشرط $y\neq0$ :: y'=\frac{-2x}{2y}
+= y'=\frac{-x}{y}
+@144 Implicit | Differentiate implicitly: $x^{3}+y^{3}=6xy$. || اشتق ضمنيًا.
+- اليمين ضرب :: 3x^{2}+3y^{2}y'=6y+6x\,y'
+- نجمع $y'$ في طرف :: y'(3y^{2}-6x)=6y-3x^{2}
+- نقسم، ونختصر 3
+= y'=\frac{2y-x^{2}}{y^{2}-2x}
+@145 Implicit + Product | Differentiate implicitly: $y^{2}(x+1)=x^{3}$. || اشتق ضمنيًا.
+- اليسار ضرب :: 2y\,y'(x+1)+y^{2}=3x^{2}
+- ننقل $y^{2}$ ثم نقسم
+= y'=\frac{3x^{2}-y^{2}}{2y(x+1)}
+@146 Implicit + Product | Differentiate implicitly: $xy^{2}+x^{2}y=6$. || اشتق ضمنيًا.
+- كل حد ضرب لحاله :: (y^{2}+2xy\,y')+(2xy+x^{2}y')=0
+- نجمع $y'$ :: y'(2xy+x^{2})=-y^{2}-2xy
+- ناخذ عوامل مشتركة فوق وتحت
+= y'=\frac{-y(2x+y)}{x(x+2y)}
+@147 Simplify first | Given $\frac{xy}{x+y}=1,\ x+y\neq0$, find $y'$. || أوجد $y'$.
+- نشيل الكسر أول بالضرب في المقام :: xy=x+y
+- نشتق :: y+x\,y'=1+y'
+- نجمع $y'$ :: y'(x-1)=1-y
+= y'=\frac{1-y}{x-1}
+@148 Second derivative | For $x^{2}+y^{2}=25$, find $y''$. || أوجد المشتقة الثانية.
+- من سؤال 143 :: y'=\frac{-x}{y}
+- نشتقها بالقسمة :: y''=\frac{y(-1)-(-x)y'}{y^{2}}=\frac{-y+x\,y'}{y^{2}}
+- نعوّض $y'$ ونضرب فوق وتحت في $y$ :: y''=\frac{-(x^{2}+y^{2})}{y^{3}}
+- من المعادلة الأصلية، $x^{2}+y^{2}$ هي 25
+= y''=\frac{-25}{y^{3}}
+@149 Second derivative | For $\frac{x^{2}}{9}+\frac{y^{2}}{4}=1$, find $y''$ at $\left(\frac{3}{\sqrt2},\sqrt2\right)$. || أوجد المشتقة الثانية عند النقطة.
+- نشتق :: \frac{2x}{9}+\frac{y\,y'}{2}=0\ \Rightarrow\ y'=\frac{-4x}{9y}
+- نعوّض النقطة :: y'=\frac{-4\cdot3/\sqrt2}{9\sqrt2}=-\frac23
+- نشتق مرة ثانية :: \frac29+\frac{(y')^{2}+y\,y''}{2}=0\ \Rightarrow\ y''=\frac{-\frac49-(y')^{2}}{y}
+- نعوّض $(y')^{2}=\frac49$ :: y''=\frac{-\frac89}{\sqrt2}
+= y''=\frac{-8}{9\sqrt2}
+@150 Second derivative | For $y^{2}=x^{3}+x$, find $y''$ at $(1,\sqrt2)$. || أوجد المشتقة الثانية عند النقطة.
+- نشتق ونعوّض :: 2y\,y'=3x^{2}+1\ \Rightarrow\ y'=\frac{4}{2\sqrt2}=\sqrt2
+- نشتق مرة ثانية :: 2(y')^{2}+2y\,y''=6x\ \Rightarrow\ y''=\frac{3x-(y')^{2}}{y}
+- نعوّض :: y''=\frac{3-2}{\sqrt2}
+= y''=\frac{1}{\sqrt2}
+@151 Second derivative | For $x^{3}+y^{3}=6xy$, find $y''$ at $(3,3)$. || أوجد المشتقة الثانية عند النقطة.
+- من سؤال 144 :: y'=\frac{2\cdot3-9}{9-6}=-1
+- نشتق $3x^{2}+3y^{2}y'=6y+6xy'$ مرة ثانية :: 6x+6y(y')^{2}+3y^{2}y''=12y'+6x\,y''
+- نجمع $y''$ :: (3y^{2}-6x)y''=12y'-6x-6y(y')^{2}
+- نعوّض :: 9y''=-12-18-18=-48
+= y''=\frac{-16}{3}
+@152 Chain | ?y=e^{\sinh x}
+- الدالة زي ما هي × مشتقة الأس `cosh x`
+= y'=e^{\sinh x}\cosh x

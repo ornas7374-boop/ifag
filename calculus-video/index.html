@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Chapter 3: Derivatives</title>
+<link rel="stylesheet" href="../waves-video/fonts/fonts.css" />
+<link rel="stylesheet" href="katex/katex.min.css" />
+<style>
+  :root { --bg:#0d1015; --ink:#f3efe7; --mute:#99a1ae; --line:#262c36; --hot:#ff7a3d; --blue:#4ea8ff; --gold:#f2c14e; --ok:#7fd18b; --red:#ff6b62; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:var(--bg); }
+  body { position:relative; color:var(--ink); font-family:'IBM Plex Sans Arabic','DejaVu Sans',sans-serif; }
+  #glow { position:absolute; inset:0; background:radial-gradient(900px 700px at 50% 32%, rgba(78,168,255,.08), transparent 70%); }
+  #stage { position:absolute; left:0; top:330px; }
+  #head { position:absolute; top:84px; left:80px; right:80px; display:flex; justify-content:space-between; align-items:center; font:600 27px/1 'IBM Plex Sans Arabic'; color:var(--mute); }
+  #cnt { color:var(--ink); } #bar { position:absolute; left:80px; right:80px; top:128px; height:3px; background:var(--line); } #bar i { display:block; height:100%; width:0; background:var(--ink); }
+  .title { position:absolute; top:158px; left:80px; right:80px; visibility:hidden; display:flex; align-items:center; justify-content:space-between; }
+  .title .no { white-space:nowrap; flex:none; font:500 italic 92px/1.1 'STIX Two Text',serif; } .title .no small { font:600 36px/1 'IBM Plex Sans Arabic'; color:var(--gold); margin-left:20px; }
+  .title .rule { white-space:nowrap; text-align:right; font:600 37px/1.35 'IBM Plex Sans Arabic'; color:var(--ink); } .title .rule span { display:block; direction:rtl; color:var(--gold); font-size:.94em; }
+  .big { position:absolute; top:158px; left:80px; right:80px; text-align:center; visibility:hidden; }
+  .big .en { font:500 italic 60px/1.18 'STIX Two Text',serif; } .big .en b { font-weight:500; color:var(--hot); margin-right:16px; } .big .ar { font:600 42px/1.5 'IBM Plex Sans Arabic'; color:var(--gold); direction:rtl; }
+  .item { position:absolute; left:80px; right:80px; top:850px; visibility:hidden; }
+  .ask { direction:ltr; font:600 46px/1.5 'IBM Plex Sans Arabic'; } .ask .katex { font-size:1.16em; }
+  .askar { direction:rtl; text-align:right; font:600 40px/1.6 'IBM Plex Sans Arabic'; color:var(--gold); padding-bottom:16px; margin-bottom:20px; border-bottom:2px solid var(--line); }
+  .nt { direction:rtl; text-align:right; font:600 41px/1.55 'IBM Plex Sans Arabic'; color:#d4dae3; margin-top:12px; }
+  .eq { direction:ltr; padding:12px 0 10px; font-size:49px; white-space:nowrap; } .eq > span, .ans > span { display:inline-block; }
+  .ans { direction:ltr; margin-top:24px; border:3px solid var(--ok); border-radius:18px; padding:18px 30px; font-size:54px; white-space:nowrap; width:max-content; max-width:920px; background:rgba(127,209,139,.09); }
+  .warn { direction:rtl; text-align:right; font:600 38px/1.6 'IBM Plex Sans Arabic'; color:var(--red); margin-top:24px; }
+  .w { display:inline-block; white-space:pre; } .t { color:var(--blue); direction:ltr; unicode-bidi:isolate; } .katex { font-size:1.08em; } .mm { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+  .p { direction:rtl; text-align:right; font:600 45px/1.7 'IBM Plex Sans Arabic'; margin-bottom:26px; } .p.k { padding-right:36px; position:relative; } .p.k::before { content:''; position:absolute; right:0; top:.72em; width:14px; height:14px; border-radius:50%; background:var(--hot); }
+  .lab { direction:rtl; text-align:right; font:700 47px/1.5 'IBM Plex Sans Arabic'; color:var(--gold); margin-bottom:22px; } .lab.r { color:var(--red); margin-top:34px; margin-bottom:10px; }
+  .fm { direction:ltr; font-size:50px; padding:17px 0; border-bottom:2px solid var(--line); white-space:nowrap; } .fm > span { display:inline-block; }
+  .tr { display:flex; justify-content:space-between; gap:30px; align-items:baseline; padding:15px 0; border-bottom:2px solid var(--line); font:600 42px/1.35 'IBM Plex Sans Arabic'; } .tr > span:first-child { color:var(--blue); } .tr > span:last-child { direction:rtl; }
+  .think { position:absolute; left:80px; right:80px; top:1850px; height:9px; border-radius:4px; background:var(--line); overflow:hidden; visibility:hidden; } .think i { display:block; height:100%; background:var(--gold); transform-origin:0 50%; }
+  .try { direction:rtl; text-align:center; font:700 50px/1.5 'IBM Plex Sans Arabic'; color:var(--gold); margin-top:60px; }
+  .cover { position:absolute; inset:0; text-align:center; padding-top:880px; visibility:hidden; } .cover .c { font:600 38px/1 'IBM Plex Sans Arabic'; color:var(--mute); } .cover .t1 { font:500 italic 172px/1.1 'STIX Two Text'; margin-top:26px; } .cover .a { padding:18px 60px 0; font:700 66px/1.5 'IBM Plex Sans Arabic'; color:var(--gold); direction:rtl; }
+</style>
+</head>
+<body>
+<div id="glow"></div><canvas id="stage" width="1080" height="500"></canvas>
+<div id="head"><span id="sec"></span><span id="cnt"></span></div><div id="bar"><i></i></div>
+<div class="cover" id="c1"><div class="c">MATH 1050, Chapter 3</div><div class="t1">Derivatives</div><div class="a">المشتقات: شرح وحل 152 سؤال</div></div>
+<div class="cover" id="c2"><div class="c">End of Chapter 3</div><div class="t1">Derivatives</div><div class="a">خلصت الفصل كامل. بالتوفيق!</div></div>
+<div id="root"></div>
+<script src="../waves-video/vendor/gsap.min.js"></script><script src="katex/katex.min.js"></script>
+<script src="data.js"></script><script src="viz.js"></script><script src="main.js"></script>
+</body>
+</html>
