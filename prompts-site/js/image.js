@@ -52,6 +52,17 @@ Use exactly these sections, 280 to 450 words in total:
     } finally { URL.revokeObjectURL(url); }
   }
   let asked; const ready = () => (asked ??= (async () => { try { const s = await window.claude?.use('sample'); if (!s) return null; const l = await s.limits(); return l.images ? s : null; } catch { return null; } })());
-  const why = (e) => e?.code === 'not_granted' ? 'Claude was not allowed to read the picture. Press the button again and choose Allow.' : e?.code === 'rate_limited' ? 'You have reached your Claude limit for now. Wait a little, then try again.' : 'Claude could not finish this one. Try again, or use a clearer picture.';
+  // one honest sentence per cause; anything unknown shows its code, so it can be reported
+  const WHY = {
+    not_granted: 'Claude was not allowed to read the picture. Reload the page, press the button again and choose Allow.',
+    refused: 'Claude declined to describe this picture. Trying again gives the same answer, so use another picture or change the note.',
+    image_rejected: 'This picture could not be sent. Save it as a JPG or PNG and choose it again.',
+    session_expired: 'You are signed out of Claude. Sign in again and reload this page.',
+    sampling_disabled: 'Claude is not available on this account.',
+    images_unavailable: 'This app cannot send pictures to Claude. Open the page in a browser at claude.ai.',
+    empty_completion: 'Claude sent back an empty answer. Press the button again, or choose another kind of prompt.',
+  };
+  const why = (e) => WHY[e?.code] || (e?.code === 'rate_limited' ? (e.reason === 'usage_limit' ? 'You have reached your Claude usage limit. It works again when the limit resets.' : 'Too many requests at once. Wait a minute, then press the button again.')
+    : `The connection to Claude broke. Your picture is fine. Press the button again. (${/^[a-z_]{3,30}$/.test(e?.code || '') ? e.code : 'unknown'})`);
   return { KINDS, build, clean, shrink, ready, why };
 })();

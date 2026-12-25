@@ -1,5 +1,36 @@
 [
  {
+  "id": "barq",
+  "title": "Barq: Opal Ring Film and Shop",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film and ring shop",
+  "added": "Dec 25, 2026",
+  "live": "https://claude.ai/artifact/HzdmxmPKR81NME1gLwwDkv",
+  "rec": "opal",
+  "desc": "An opal ring in a moon crater. The camera dives into the stone, comes out on a hand, and ends in a rock cave where you choose your ring.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "rome-explorer",
+  "title": "Rome Explorer: Spatial Glass Carousel",
+  "cat": "Studio",
+  "section": "Web app",
+  "builds": "One-screen landmark browser",
+  "added": "Dec 25, 2026",
+  "live": "https://claude.ai/artifact/KkMCeuSuYLkbvEajC7HbYB",
+  "rec": "rome",
+  "desc": "Seven landmarks of Rome float as tall glass cards in a room at dusk. Turn the fan, open a photo to full screen, and save your favourites.",
+  "stack": [
+   "CSS 3D",
+   "JavaScript"
+  ]
+ },
+ {
   "id": "talla",
   "title": "TALLA: Four Property Explorers",
   "cat": "Property",

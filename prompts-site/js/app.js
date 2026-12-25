@@ -128,10 +128,14 @@
     if (innerWidth < 1000) $('#out').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     try {
       const s = await P.ready(); if (!s) { W.msg = 'Writing works on the artifact page at claude.ai, when you are signed in.'; return; }
-      let t0 = 0; const r = await s(P.build(kind, W.note.trim()), { images: [p.blob], signal: ac.signal, modelTier: 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
+      let t0 = 0; const r = await s(P.build(kind, W.note.trim()), { images: [p.blob], signal: ac.signal, modelTier: W.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
       const out = P.clean(r.text || ''); if (!out) throw new Error('empty');
-      W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('image', { kind, done: W.done });
-    } catch (e) { W.msg = ac.signal.aborted ? 'Stopped.' : P.why(e); } finally { W.busy = null; W.text = ''; face(); show(); }
+      W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('image', { kind, done: W.done }); W.light = false;
+    } catch (e) {
+      W.msg = ac.signal.aborted ? 'Stopped.' : P.why(e);
+      // after a break the next press uses the lighter, faster model, and a long half stays readable
+      if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { W.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { W.done = half + '\n'; W.msg += ' The part already written is kept, but it is not complete.'; } }
+    } finally { W.busy = null; W.text = ''; face(); show(); }
   }
   addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); take(f); } });
   addEventListener('dragover', (e) => e.preventDefault());
