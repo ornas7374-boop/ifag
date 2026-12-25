@@ -90,22 +90,24 @@
   }
 
   /* ---------- a prompt from the visitor's own picture ---------- */
-  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', note: '', text: '', done: '', busy: null, msg: '' };
+  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', take: 'idea', note: '', text: '', done: '', busy: null, msg: '' };
   { const o = store.get('image', null); if (o && typeof o.done === 'string' && P.KINDS[o.kind]) { W.done = o.done; W.kind = o.kind; } }
   const RULES = (S[0].prompt.match(/## BUILD RULES[\s\S]*$/) || [''])[0].trim();
   function fromImage() {
     document.title = 'Prompt from your image';
     main.innerHTML = `<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><b aria-current="page">From your image</b></nav>
-    <div class="mk"><form id="mk"><h1>Get a prompt from your image</h1><p class="desc">Claude looks at the picture and writes the prompt that would make it.</p>
+    <div class="mk"><form id="mk"><h1>Get a prompt from your image</h1><p class="desc">Claude studies the picture, takes its idea, motion and level of craft, and writes a prompt for something new.</p>
       <label class="drop" id="drop"><input id="file" type="file" accept="image/*" class="sr"><span id="dropin"></span></label>
       <fieldset><legend>What should the prompt make?</legend><div class="kinds">${Object.entries(P.KINDS).map(([k, v]) => `<label><input class="sr" type="radio" name="kind" value="${k}"${k === W.kind ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
-      <label class="note" for="note">Anything to change or add? <i>Optional, any language</i></label><textarea id="note" rows="2" maxlength="600" dir="auto" placeholder="Same look, but for a coffee brand"></textarea>
+      <fieldset><legend>What should Claude take from the picture?</legend><div class="kinds two">${Object.entries(P.TAKES).map(([k, v]) => `<label><input class="sr" type="radio" name="take" value="${k}"${k === W.take ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
+      <label class="note" for="note">Anything to change or add? <i>Optional, any language</i></label><textarea id="note" rows="2" maxlength="600" dir="auto" placeholder="Make it for a coffee brand called Dallah"></textarea>
       <button class="white" id="goimg" type="submit"></button><p class="msg" id="msg" role="status"></p></form>
       <section class="out" id="out" aria-label="Suggested prompt"></section></div></div>`;
     const f = $('#file'), d = $('#drop'), note = $('#note'); note.value = W.note; note.oninput = () => { W.note = note.value; };
     f.onchange = () => { if (f.files[0]) take(f.files[0]); f.value = ''; };
     ['dragenter', 'dragover'].forEach((n) => d.addEventListener(n, () => d.classList.add('over'))); ['dragleave', 'drop'].forEach((n) => d.addEventListener(n, () => d.classList.remove('over')));
     $$('[name=kind]').forEach((x) => { x.onchange = () => { W.kind = x.value; }; });
+    $$('[name=take]').forEach((x) => { x.onchange = () => { W.take = x.value; }; });
     $('#mk').onsubmit = (e) => { e.preventDefault(); W.busy ? W.busy.abort() : write(); };
     face(); show(); P.ready().then((s) => { if (!s && !W.msg) { W.msg = 'Writing works on the artifact page at claude.ai, when you are signed in.'; face(); } });
   }
@@ -134,15 +136,16 @@
 
   /* ---------- the same site for the visitor's own project ---------- */
   const LK = {}, AWAY = 'Writing works on the artifact page at claude.ai, when you are signed in.';
-  const lk = (id) => (LK[id] ??= (() => { const o = store.get('like-' + id, null) || {}, str = (x) => (typeof x === 'string' ? x : ''); return { note: str(o.note), look: P.LOOKS[o.look] ? o.look : 'same', done: str(o.done), text: '', busy: null, msg: '', pic: null }; })());
+  const lk = (id) => (LK[id] ??= (() => { const o = store.get('like-' + id, null) || {}, str = (x) => (typeof x === 'string' ? x : ''); return { note: str(o.note), look: P.LOOKS[o.look] ? o.look : 'same', take: P.TAKES[o.take] ? o.take : 'idea', done: str(o.done), text: '', busy: null, msg: '', pic: null }; })());
   function likeForm(s) {
     const L = lk(s.id), box = $('#like'); box.dataset.id = s.id;
-    box.innerHTML = `<div class="mk"><form><h2>Make one like this</h2><p class="desc">Write what your project is, add a picture of it, or both. Claude rewrites the prompt of ${esc(s.title.split(':')[0])} for it, with the same scenes and timing.</p>
+    box.innerHTML = `<div class="mk"><form><h2>Make one like this</h2><p class="desc">Write what your project is, add a picture, or both. Claude rewrites the prompt of ${esc(s.title.split(':')[0])} for it, with the same scenes and timing.</p>
       <label class="note" for="project">Your project <i>Any language</i></label><textarea id="project" rows="3" maxlength="800" dir="auto" placeholder="A watch shop called Waqt. Steel and leather watches, calm and dark."></textarea>
-      <div class="note" id="piclab">A picture of your product or place <i>Optional</i></div><div class="addpic"><label class="drop mini"><input type="file" accept="image/*" class="sr" aria-labelledby="piclab"><span class="dropin"></span></label><button class="ghost" type="button" data-nopic hidden>Remove picture</button></div>
+      <div class="note" id="piclab">A picture you like, or your product <i>Optional</i></div><div class="addpic"><label class="drop mini"><input type="file" accept="image/*" class="sr" aria-labelledby="piclab"><span class="dropin"></span></label><button class="ghost" type="button" data-nopic hidden>Remove picture</button></div>
+      <fieldset data-take hidden><legend>What should Claude take from the picture?</legend><div class="kinds two">${Object.entries(P.TAKES).map(([k, v]) => `<label><input class="sr" type="radio" name="take" value="${k}"${k === L.take ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <fieldset><legend>How close should it stay?</legend><div class="kinds">${Object.entries(P.LOOKS).map(([k, v]) => `<label><input class="sr" type="radio" name="look" value="${k}"${k === L.look ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <button class="white go" type="submit"></button><p class="msg" role="status"></p></form><section class="out" aria-label="Suggested prompt"></section></div>`;
-    const n = $('#project'); n.value = L.note; n.oninput = () => { L.note = n.value; likeFace(s.id); }; $$('[name=look]', box).forEach((x) => { x.onchange = () => { L.look = x.value; }; });
+    const n = $('#project'); n.value = L.note; n.oninput = () => { L.note = n.value; likeFace(s.id); }; $$('[name=look]', box).forEach((x) => { x.onchange = () => { L.look = x.value; }; }); $$('[name=take]', box).forEach((x) => { x.onchange = () => { L.take = x.value; }; });
     $('form', box).onsubmit = (e) => { e.preventDefault(); L.busy ? L.busy.abort() : likeWrite(s); };
     const f = $('[type=file]', box), d = $('.drop', box); f.onchange = () => { if (f.files[0]) likeTake(s.id, f.files[0]); f.value = ''; };
     ['dragenter', 'dragover'].forEach((k) => d.addEventListener(k, () => d.classList.add('over'))); ['dragleave', 'drop'].forEach((k) => d.addEventListener(k, () => d.classList.remove('over')));
@@ -156,29 +159,29 @@
   }
   const mine = (id) => { const b = $('#like'); return b && b.dataset.id === id ? b : null; };
   function likeFace(id) { const b = mine(id), L = LK[id]; if (!b) return; const g = $('.go', b); g.textContent = L.busy ? 'Stop' : L.done ? 'Write a new prompt' : 'Write the prompt'; g.disabled = !L.busy && !L.pic && L.note.trim().length < 3; $('.msg', b).textContent = L.msg;
-    $('[data-nopic]', b).hidden = !L.pic; $('.drop', b).classList.toggle('has', !!L.pic); const i = $('.dropin', b), u = L.pic?.url || ''; if (i.dataset.u !== u || !i.innerHTML) { i.dataset.u = u; i.innerHTML = u ? `<img alt="Your picture" src="${u}"><em>Change picture</em>` : `${I.pic}<b>Add a picture</b>`; } }
+    $('[data-nopic]', b).hidden = $('[data-take]', b).hidden = !L.pic; $('.drop', b).classList.toggle('has', !!L.pic); const i = $('.dropin', b), u = L.pic?.url || ''; if (i.dataset.u !== u || !i.innerHTML) { i.dataset.u = u; i.innerHTML = u ? `<img alt="Your picture" src="${u}"><em>Change picture</em>` : `${I.pic}<b>Add a picture</b>`; } }
   function likeShow(id) { const b = mine(id), L = LK[id]; if (b) result($('.out', b), { t: L.busy ? L.text : L.done, busy: L.busy, tools: true, wait: L.pic ? 'Looking at your picture' : 'Rewriting it for your project' }); }
   async function likeWrite(s) {
-    const L = lk(s.id), project = L.note.trim(); if (L.busy || (!L.pic && project.length < 3)) return; const { look, pic } = L, ac = L.busy = new AbortController(); L.text = L.msg = ''; likeFace(s.id); likeShow(s.id);
+    const L = lk(s.id), project = L.note.trim(); if (L.busy || (!L.pic && project.length < 3)) return; const { look, pic, take } = L, ac = L.busy = new AbortController(); L.text = L.msg = ''; likeFace(s.id); likeShow(s.id);
     if (innerWidth < 1000) $('.out', mine(s.id)).scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     try {
       const f = await P.readyText(); if (!f) { L.msg = AWAY; return; } if (pic && !await P.ready()) throw { code: 'images_unavailable' };
-      let t0 = 0; const r = await f(P.like(s, look, project, !!pic), { ...(pic && { images: [pic.blob] }), signal: ac.signal, cache: false, modelTier: L.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; L.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; likeShow(s.id); } } });
+      let t0 = 0; const r = await f(P.like(s, look, project, !!pic, take), { ...(pic && { images: [pic.blob] }), signal: ac.signal, cache: false, modelTier: L.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; L.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; likeShow(s.id); } } });
       const out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
-      L.done = `${out}\n\n${RULES}\n`; L.light = false; if (r.truncated) L.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('like-' + s.id, { note: L.note, look, done: L.done });
+      L.done = `${out}\n\n${RULES}\n`; L.light = false; if (r.truncated) L.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('like-' + s.id, { note: L.note, look, take, done: L.done });
     } catch (e) {
       L.msg = ac.signal.aborted ? 'Stopped.' : P.whyText(e, pic);
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { L.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { L.done = half + '\n'; L.msg += ' The part already written is kept, but it is not complete.'; } }
     } finally { L.busy = null; L.text = ''; likeFace(s.id); likeShow(s.id); }
   }
   async function write() {
-    const p = W.pic; if (!p || W.busy) return; const kind = W.kind, ac = W.busy = new AbortController(); W.text = ''; W.msg = ''; face(); show();
+    const p = W.pic; if (!p || W.busy) return; const { kind, take } = W, ac = W.busy = new AbortController(); W.text = ''; W.msg = ''; face(); show();
     if (innerWidth < 1000) $('#out').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     try {
       const s = await P.ready(); if (!s) { W.msg = 'Writing works on the artifact page at claude.ai, when you are signed in.'; return; }
-      let t0 = 0; const r = await s(P.build(kind, W.note.trim()), { images: [p.blob], signal: ac.signal, modelTier: W.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
+      let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take), { images: [p.blob], signal: ac.signal, modelTier: W.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
       const out = P.clean(r.text || ''); if (!out) throw new Error('empty');
-      W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('image', { kind, done: W.done }); W.light = false;
+      W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('image', { kind, take, done: W.done }); W.light = false;
     } catch (e) {
       W.msg = ac.signal.aborted ? 'Stopped.' : P.why(e);
       // after a break the next press uses the lighter, faster model, and a long half stays readable
