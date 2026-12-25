@@ -1,5 +1,741 @@
 [
  {
+  "id": "outcast",
+  "title": "Outcast chrome ring",
+  "kind": "Jewellery site",
+  "src": "media/templates/outcast.webp",
+  "w": 758,
+  "h": 470,
+  "colors": [
+   {
+    "hex": "#0728b7",
+    "share": 18.1
+   },
+   {
+    "hex": "#010103",
+    "share": 15.9
+   },
+   {
+    "hex": "#076bf2",
+    "share": 14.6
+   },
+   {
+    "hex": "#050138",
+    "share": 12.9
+   },
+   {
+    "hex": "#090177",
+    "share": 11.7
+   },
+   {
+    "hex": "#0aa5fb",
+    "share": 9.7
+   },
+   {
+    "hex": "#b7daea",
+    "share": 8.8
+   },
+   {
+    "hex": "#f9fcfd",
+    "share": 8.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter Tight",
+    "weight": "700",
+    "note": "Capitals with very tight tracking, line height about 0.9.",
+    "text": "DESTINED TO BE STANDOUT",
+    "sure": "medium"
+   },
+   {
+    "role": "Small labels and body",
+    "name": "Inter Tight",
+    "weight": "700",
+    "note": "Tiny capitals, line height about 1.1.",
+    "text": "ORDINARY: DISCONTINUED",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 0,
+   "button": "light",
+   "surface": "plain",
+   "line": "none",
+   "space": "airy",
+   "h1": 88,
+   "mood": "Rebellious and electric; chrome on deep blue.",
+   "layout": "One object in the centre, a giant line above and another below, tiny labels on every edge.",
+   "icons": "Only a two-line menu sign.",
+   "pictures": "One chrome ring, a black to blue to white fade with grain, and a huge handwritten word behind.",
+   "bg": "#0728b7",
+   "accent": "#0aa5fb",
+   "text": "#f9fcfd"
+  }
+ },
+ {
+  "id": "elepinio",
+  "title": "Elepinio voice AI",
+  "kind": "AI site",
+  "src": "media/templates/elepinio.webp",
+  "w": 1139,
+  "h": 885,
+  "colors": [
+   {
+    "hex": "#010102",
+    "share": 82.6
+   },
+   {
+    "hex": "#041a37",
+    "share": 6.7
+   },
+   {
+    "hex": "#976958",
+    "share": 3.4
+   },
+   {
+    "hex": "#552a26",
+    "share": 2.6
+   },
+   {
+    "hex": "#083368",
+    "share": 2
+   },
+   {
+    "hex": "#cdd4d7",
+    "share": 1.1
+   },
+   {
+    "hex": "#0c4ea2",
+    "share": 0.9
+   },
+   {
+    "hex": "#fbfbfa",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter Tight",
+    "weight": "400",
+    "note": "Centred sentence case, tight tracking, line height about 1.",
+    "text": "A World Without Borders",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Poppins",
+    "weight": "400",
+    "note": "Small and light, line height about 1.4.",
+    "text": "Speak naturally",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 999,
+   "button": "outline",
+   "surface": "glass",
+   "line": "accent",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Futuristic and calm; blue light in the dark.",
+   "layout": "Person in the middle, centred headline over them, glowing curves on both sides, logos along the bottom.",
+   "icons": "Small round glass badges.",
+   "pictures": "A person with glowing blue glasses on black.",
+   "bg": "#010102",
+   "accent": "#0c4ea2",
+   "text": "#fbfbfa"
+  }
+ },
+ {
+  "id": "flowfix",
+  "title": "FlowFix glowing pipes",
+  "kind": "Service site",
+  "src": "media/templates/flowfix.webp",
+  "w": 913,
+  "h": 725,
+  "colors": [
+   {
+    "hex": "#0b1319",
+    "share": 66.9
+   },
+   {
+    "hex": "#283946",
+    "share": 15.3
+   },
+   {
+    "hex": "#386c94",
+    "share": 3.7
+   },
+   {
+    "hex": "#fafdfc",
+    "share": 3.4
+   },
+   {
+    "hex": "#99c7e5",
+    "share": 3.4
+   },
+   {
+    "hex": "#5b93b9",
+    "share": 2.9
+   },
+   {
+    "hex": "#665749",
+    "share": 2.9
+   },
+   {
+    "hex": "#a89788",
+    "share": 1.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter",
+    "weight": "800",
+    "note": "Capitals, line height about 1.25.",
+    "text": "WHEN WATER STOPS, LIFE DOES",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu, buttons and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "The line above the headline is light with wide spacing, line height about 1.4.",
+    "text": "Fast response, clean work",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Strong and reliable; glowing water in dark steel.",
+   "layout": "Object on the right, headline and two buttons low on the left, a small review card in the corner.",
+   "icons": "Simple white line logo and stars.",
+   "pictures": "Clear pipes full of glowing water in a wet dark room.",
+   "bg": "#0b1319",
+   "accent": "#99c7e5",
+   "text": "#fafdfc"
+  }
+ },
+ {
+  "id": "aeroforce",
+  "title": "AeroForce jet",
+  "kind": "Aviation site",
+  "src": "media/templates/aeroforce.webp",
+  "w": 1267,
+  "h": 948,
+  "colors": [
+   {
+    "hex": "#45738b",
+    "share": 31.9
+   },
+   {
+    "hex": "#0b1d2c",
+    "share": 17.8
+   },
+   {
+    "hex": "#234d64",
+    "share": 15.3
+   },
+   {
+    "hex": "#e6e9eb",
+    "share": 14.8
+   },
+   {
+    "hex": "#7699ab",
+    "share": 9.1
+   },
+   {
+    "hex": "#a7bac5",
+    "share": 6.4
+   },
+   {
+    "hex": "#030405",
+    "share": 3.8
+   },
+   {
+    "hex": "#917164",
+    "share": 0.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter Tight",
+    "weight": "600",
+    "note": "Sentence case, tight tracking, line height about 1.05.",
+    "text": "What the Future holds for Air Superiority",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Small, line height about 1.4.",
+    "text": "Advanced stealth technology",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 2,
+   "btn": 2,
+   "button": "light",
+   "surface": "flat",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Powerful and precise; cold sky blue.",
+   "layout": "The name huge and faint behind the object, text low on the left, one small white card on the right.",
+   "icons": "A thin line with one small dot.",
+   "pictures": "A jet from the front above misty blue mountains.",
+   "bg": "#234d64",
+   "accent": "#7699ab",
+   "text": "#e6e9eb"
+  }
+ },
+ {
+  "id": "nexora",
+  "title": "Nexora headphones",
+  "kind": "Audio site",
+  "src": "media/templates/nexora.webp",
+  "w": 1267,
+  "h": 948,
+  "colors": [
+   {
+    "hex": "#05070a",
+    "share": 37.8
+   },
+   {
+    "hex": "#e4ecf4",
+    "share": 32.7
+   },
+   {
+    "hex": "#182537",
+    "share": 18.2
+   },
+   {
+    "hex": "#662919",
+    "share": 3.1
+   },
+   {
+    "hex": "#3b5574",
+    "share": 2.5
+   },
+   {
+    "hex": "#8d9399",
+    "share": 2.5
+   },
+   {
+    "hex": "#875a45",
+    "share": 1.8
+   },
+   {
+    "hex": "#5a7597",
+    "share": 1.4
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Hanken Grotesk",
+    "weight": "300",
+    "note": "Light, sentence case, tight tracking, line height about 1.1.",
+    "text": "Adaptive Audio For Every Moment",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Hanken Grotesk",
+    "weight": "400",
+    "note": "Small, line height about 1.4, labels in spaced capitals.",
+    "text": "Engineered for clarity.",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 8,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "airy",
+   "h1": 64,
+   "mood": "Focused and premium; soft moonlight on navy.",
+   "layout": "Portrait on the left, headline and two buttons on the right, page numbers along the edge, partners below.",
+   "icons": "Thin arrows, a play sign in a circle.",
+   "pictures": "A side portrait with headphones, lit by one cold light.",
+   "bg": "#05070a",
+   "accent": "#a9b8ec",
+   "text": "#e4ecf4"
+  }
+ },
+ {
+  "id": "limuncam",
+  "title": "LimunCam camera",
+  "kind": "Product site",
+  "src": "media/templates/limuncam.webp",
+  "w": 1139,
+  "h": 534,
+  "colors": [
+   {
+    "hex": "#060603",
+    "share": 65.9
+   },
+   {
+    "hex": "#1a2427",
+    "share": 14.4
+   },
+   {
+    "hex": "#474848",
+    "share": 13.1
+   },
+   {
+    "hex": "#3a7c92",
+    "share": 2.9
+   },
+   {
+    "hex": "#979897",
+    "share": 1.5
+   },
+   {
+    "hex": "#5ad0ed",
+    "share": 1
+   },
+   {
+    "hex": "#e6e8e8",
+    "share": 0.6
+   },
+   {
+    "hex": "#bdc2bc",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and numbers",
+    "name": "DM Serif Display",
+    "weight": "400",
+    "note": "Sentence case, line height about 1.2.",
+    "text": "Own Your Vision, Shape Your Future.",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Small, line height about 1.5.",
+    "text": "Hand-assembled mechanics",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 8,
+   "btn": 6,
+   "button": "solid",
+   "surface": "plain",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Crafted and classic with one fresh blue.",
+   "layout": "Text and three numbers on the left, product on the right with thin callout lines.",
+   "icons": "None; dots and curved lines point at the details.",
+   "pictures": "One camera on black, flowing dark cloth behind.",
+   "bg": "#060603",
+   "accent": "#5ad0ed",
+   "text": "#e6e8e8"
+  }
+ },
+ {
+  "id": "turbine",
+  "title": "Turbine live energy",
+  "kind": "Energy platform",
+  "src": "media/templates/turbine.webp",
+  "w": 1267,
+  "h": 948,
+  "colors": [
+   {
+    "hex": "#1a2a36",
+    "share": 37.4
+   },
+   {
+    "hex": "#01090d",
+    "share": 35.2
+   },
+   {
+    "hex": "#475867",
+    "share": 12.9
+   },
+   {
+    "hex": "#5b83a4",
+    "share": 5.5
+   },
+   {
+    "hex": "#e9d5c8",
+    "share": 3.9
+   },
+   {
+    "hex": "#98a9bb",
+    "share": 3.7
+   },
+   {
+    "hex": "#d69666",
+    "share": 1.1
+   },
+   {
+    "hex": "#448df7",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines, numbers and body",
+    "name": "Inter",
+    "weight": "500",
+    "note": "Sentence case, tight tracking, line height about 1.1, second line in a blue to green blend.",
+    "text": "Smarter Energy. Real-Time.",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 999,
+   "button": "outline",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 72,
+   "mood": "Intelligent and clean; blue to green energy at sunset.",
+   "layout": "Hero in a rounded frame, text on the left, live data cards floating over the photo, three points below.",
+   "icons": "Thin line icons in blue and green.",
+   "pictures": "A wind turbine up close at sunset.",
+   "bg": "#01090d",
+   "accent": "#448df7",
+   "text": "#f4f8fb"
+  }
+ },
+ {
+  "id": "volterra",
+  "title": "Volterra electric cars",
+  "kind": "Car site",
+  "src": "media/templates/volterra.webp",
+  "w": 1267,
+  "h": 948,
+  "colors": [
+   {
+    "hex": "#090d15",
+    "share": 36.5
+   },
+   {
+    "hex": "#77838a",
+    "share": 29.1
+   },
+   {
+    "hex": "#4a4746",
+    "share": 13.8
+   },
+   {
+    "hex": "#24272b",
+    "share": 12.6
+   },
+   {
+    "hex": "#132e71",
+    "share": 6.6
+   },
+   {
+    "hex": "#eaeef1",
+    "share": 0.7
+   },
+   {
+    "hex": "#c2c8cc",
+    "share": 0.4
+   },
+   {
+    "hex": "#246af9",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Manrope",
+    "weight": "600",
+    "note": "Sentence case, line height about 1.1.",
+    "text": "The future moves with you",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Manrope",
+    "weight": "400",
+    "note": "Small, line height about 1.5.",
+    "text": "Electric vehicles, bikes and boats",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 6,
+   "btn": 6,
+   "button": "solid",
+   "surface": "plain",
+   "line": "light",
+   "space": "airy",
+   "h1": 60,
+   "mood": "Quiet confidence; grey sea and one clear blue.",
+   "layout": "One full photo, headline on top left, text and two buttons in the bottom corners.",
+   "icons": "None.",
+   "pictures": "A car by the sea under a cloudy sky.",
+   "bg": "#24272b",
+   "accent": "#246af9",
+   "text": "#eaeef1"
+  }
+ },
+ {
+  "id": "audi",
+  "title": "Blue car in the tunnel",
+  "kind": "Car site",
+  "src": "media/templates/audi.webp",
+  "w": 1138,
+  "h": 821,
+  "colors": [
+   {
+    "hex": "#0a131a",
+    "share": 64.5
+   },
+   {
+    "hex": "#023966",
+    "share": 19.9
+   },
+   {
+    "hex": "#0468a8",
+    "share": 6.3
+   },
+   {
+    "hex": "#555566",
+    "share": 3.2
+   },
+   {
+    "hex": "#95627d",
+    "share": 2.4
+   },
+   {
+    "hex": "#69a3d9",
+    "share": 2.3
+   },
+   {
+    "hex": "#0785f9",
+    "share": 0.8
+   },
+   {
+    "hex": "#e7e9ea",
+    "share": 0.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Merriweather Sans",
+    "weight": "300",
+    "note": "Light, centred sentence case, line height about 1.15.",
+    "text": "Audi Is Here",
+    "sure": "low"
+   },
+   {
+    "role": "Menu, buttons and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Small, line height about 1.4.",
+    "text": "Drive performance all the way home.",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Cinematic and sleek; blue headlights in fog.",
+   "layout": "Rounded menu in the middle, centred headline with two buttons, the car fills the lower half.",
+   "icons": "None.",
+   "pictures": "A blue car in a dark tunnel with mist and light beams.",
+   "bg": "#0a131a",
+   "accent": "#0785f9",
+   "text": "#e7e9ea"
+  }
+ },
+ {
+  "id": "findevor",
+  "title": "Findevor AI robot",
+  "kind": "AI site",
+  "src": "media/templates/findevor.webp",
+  "w": 1137,
+  "h": 886,
+  "colors": [
+   {
+    "hex": "#151823",
+    "share": 56.9
+   },
+   {
+    "hex": "#3d4664",
+    "share": 33.1
+   },
+   {
+    "hex": "#676d84",
+    "share": 3.7
+   },
+   {
+    "hex": "#8c93a4",
+    "share": 2.4
+   },
+   {
+    "hex": "#cdd2d9",
+    "share": 2.3
+   },
+   {
+    "hex": "#f9fcfc",
+    "share": 1.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and body",
+    "name": "Open Sans",
+    "weight": "400",
+    "note": "Sentence case, first line smaller and grey, line height about 1.15.",
+    "text": "Agentic AI Insights",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 0,
+   "button": "outline",
+   "surface": "glass",
+   "line": "none",
+   "space": "airy",
+   "h1": 96,
+   "mood": "Calm intelligence; steel blue and white.",
+   "layout": "A giant centred headline behind the figure, square buttons stuck to the corners, short text low on the right.",
+   "icons": "A thin arrow pointing down.",
+   "pictures": "A white robot lit from one side, with faint circuit lines behind.",
+   "bg": "#151823",
+   "accent": "#8fe6f7",
+   "text": "#f9fcfc"
+  }
+ },
+ {
   "id": "smashx",
   "title": "Smashx burger hero",
   "kind": "Burger site",
