@@ -8,6 +8,7 @@
   if (!Array.isArray(saved)) saved = []; saved = saved.filter(by);
 
   const I = {
+    pen: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5"/></svg>',
     mark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-6-4.500-6 4.500z"/></svg>',
     pic: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l4.500-4.500 4 4 3-3L20 17M15.500 9.200h.01"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h14v-3M13 5h6v6M19 5l-9 9"/></svg>',
@@ -71,17 +72,20 @@
     <article class="one"><div class="media"><div><video src="media/${s.id}.mp4" poster="media/${s.id}.webp" muted loop playsinline aria-label="Moving preview of ${esc(s.title)}"></video><button class="play" type="button"></button></div></div>
     <div class="info"><div class="tags"><span>Full prompt</span><span>Video</span><span>Live site</span></div><h1>${esc(s.title)}</h1><p class="sub">${s.cat} · ${esc(s.section)}</p><p class="desc">${esc(s.desc)}</p>
       <div class="get"><button class="white" type="button" data-copy>Copy prompt</button><a class="ghost" href="${s.live}" target="_blank" rel="noopener">${I.out}Open live site</a></div>
+      <button class="ghost pic" type="button" data-like>${I.pen}Make one like this</button>
       <div class="in5"><span>Open in</span>${T.map((t) => `<a href="${t.u}" target="_blank" rel="noopener" data-tool="${t.n}" aria-label="Copy the prompt and open ${t.n}" title="${t.n}"><svg viewBox="0 0 24 24" fill="${t.c}" aria-hidden="true"><path d="${t.d}"/></svg></a>`).join('')}</div>
       <button class="ghost" type="button" data-save aria-pressed="${on}">${I.mark}<span>${on ? 'Saved' : 'Save'}</span></button>
       <dl class="facts"><dt>Category</dt><dd>${s.cat}</dd><dt>Section</dt><dd>${esc(s.section)}</dd><dt>Builds</dt><dd>${esc(s.builds)}</dd><dt>Made with</dt><dd>${esc(s.stack.join(', '))}</dd><dt>Added</dt><dd>${s.added}</dd></dl></div></article>
     <div class="stills" aria-label="Screens" role="group">${[1, 2, 3, 4].map((k) => `<img src="media/${s.id}-${k}.webp" alt="${esc(s.title)}, screen ${k} of 4" width="1120" height="700" loading="lazy">`).join('')}</div>
+    <section class="like" id="like"></section>
     <section class="full"><div class="fh"><div><h2>The full prompt</h2><p>${s.words.toLocaleString('en')} words</p></div><button class="white" type="button" data-copy>Copy prompt</button></div><div class="doc">${doc(s.prompt)}</div></section>
     <section class="more"><h2>More like this</h2><ul class="grid">${rel.map(card).join('')}</ul></section></div>`;
-    document.title = s.title + ' | Nuskha'; watch($('.more'));
+    document.title = s.title + ' | Nuskha'; watch($('.more')); likeForm(s);
+    $('[data-like]').onclick = () => { $('#like').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); $('#project').focus({ preventScroll: true }); };
     const v = $('.media video'), b = $('.play'), show = () => { b.innerHTML = v.paused ? I.play : I.pause; b.setAttribute('aria-label', v.paused ? 'Play preview' : 'Pause preview'); };
     v.onplay = v.onpause = show; show(); b.onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause()); if (moving) v.play().catch(() => {});
-    $$('[data-copy]').forEach((c) => { c.onclick = async () => { const ok = await copy(s.prompt); toast(ok ? 'Prompt copied' : 'Copying is blocked here. Select the text of the prompt below.'); if (ok) { c.style.minWidth = c.offsetWidth + 'px'; c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy prompt'; }, 1800); } }; });
-    $$('[data-tool]').forEach((a) => { a.onclick = () => { copy(s.prompt).then((ok) => toast(ok ? `Prompt copied. Paste it in ${a.dataset.tool}.` : 'Copying is blocked here. Select the text of the prompt below.')); }; });
+    $$('.get [data-copy],.full [data-copy]').forEach((c) => { c.onclick = async () => { const ok = await copy(s.prompt); toast(ok ? 'Prompt copied' : 'Copying is blocked here. Select the text of the prompt below.'); if (ok) { c.style.minWidth = c.offsetWidth + 'px'; c.textContent = 'Copied'; setTimeout(() => { c.textContent = 'Copy prompt'; }, 1800); } }; });
+    $$('.info [data-tool]').forEach((a) => { a.onclick = () => { copy(s.prompt).then((ok) => toast(ok ? `Prompt copied. Paste it in ${a.dataset.tool}.` : 'Copying is blocked here. Select the text of the prompt below.')); }; });
     $('[data-save]').onclick = (e) => { const k = saved.includes(s.id); saved = k ? saved.filter((x) => x !== s.id) : [s.id, ...saved]; store.set('saved', saved); count(); e.currentTarget.setAttribute('aria-pressed', !k); $('span', e.currentTarget).textContent = k ? 'Save' : 'Saved'; toast(k ? 'Removed from saved' : 'Saved in this browser'); };
   }
 
@@ -115,13 +119,47 @@
     try { if (!/^image\//.test(file.type)) throw 0; const p = await P.shrink(file); if (W.pic) URL.revokeObjectURL(W.pic.url); W.pic = p; } catch { W.msg = 'This file cannot be opened as a picture. Try a JPG, PNG or WebP.'; }
     if (here() !== 'image') location.hash = 'image'; else face();
   }
-  function show() {
-    const o = $('#out'); if (!o) return; const t = W.busy ? W.text : W.done;
-    if (!t) { o.innerHTML = W.busy ? '<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>Looking at your picture</p>' : '<p class="idle">The prompt appears here.</p>'; return; }
-    const tools = W.kind === 'website' && !W.busy ? `<div class="in5"><span>Open in</span>${T.map((x) => `<a href="${x.u}" target="_blank" rel="noopener" data-tool="${x.n}" aria-label="Copy the prompt and open ${x.n}" title="${x.n}"><svg viewBox="0 0 24 24" fill="${x.c}" aria-hidden="true"><path d="${x.d}"/></svg></a>`).join('')}</div>` : '';
-    o.innerHTML = `<div class="fh"><div><h2>Suggested prompt</h2><p>${W.busy ? 'Writing' : `${t.split(/\s+/).length} words`}</p></div>${W.busy ? '' : '<button class="white" type="button" data-copy>Copy prompt</button>'}</div>${tools}<div class="doc">${doc(t)}</div>`;
-    const no = 'Copying is blocked here. Select the text of the prompt below.', c = $('[data-copy]', o); if (c) c.onclick = async () => toast(await copy(t) ? 'Prompt copied' : no);
-    $$('[data-tool]', o).forEach((a) => { a.onclick = () => { copy(t).then((ok) => toast(ok ? `Prompt copied. Paste it in ${a.dataset.tool}.` : no)); }; });
+  function show() { if ($('#mk')) result($('#out'), { t: W.busy ? W.text : W.done, busy: W.busy, tools: W.kind === 'website', wait: 'Looking at your picture' }); }
+  function result(o, { t, busy, tools, wait }) {
+    if (!o) return; const live = $('[data-stop]', o);
+    if (busy && live && t && $('.doc', o)) { $('.fh p', o).textContent = `Writing, ${t.split(/\s+/).length} words`; $('.doc', o).innerHTML = doc(t); return; }   // the Stop button stays the same element while the text grows
+    const stop = busy ? '<button class="ghost" type="button" data-stop>Stop</button>' : '';
+    const arm = () => { const b = $('[data-stop]', o); if (b) b.onclick = () => busy.abort(); };
+    if (!t) { o.innerHTML = busy ? `<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>${wait}${stop}</p>` : '<p class="idle">The prompt appears here.</p>'; arm(); return; }
+    const bar = tools && !busy ? `<div class="in5"><span>Open in</span>${T.map((x) => `<a href="${x.u}" target="_blank" rel="noopener" data-tool="${x.n}" aria-label="Copy the prompt and open ${x.n}" title="${x.n}"><svg viewBox="0 0 24 24" fill="${x.c}" aria-hidden="true"><path d="${x.d}"/></svg></a>`).join('')}</div>` : '';
+    o.innerHTML = `<div class="fh"><div><h2>Suggested prompt</h2><p>${busy ? 'Writing, a few words' : `${t.split(/\s+/).length} words`}</p></div>${busy ? stop : '<button class="white" type="button" data-copy>Copy prompt</button>'}</div>${bar}<div class="doc">${doc(t)}</div>`;
+    arm(); const no = 'Copying is blocked here. Select the text of the prompt below.', c = $('[data-copy]', o); if (c) c.onclick = async () => toast(await copy(t) ? 'Prompt copied' : no);
+    $$('[data-tool]', o).forEach((x) => { x.onclick = () => { copy(t).then((ok) => toast(ok ? `Prompt copied. Paste it in ${x.dataset.tool}.` : no)); }; });
+  }
+
+  /* ---------- the same site for the visitor's own project ---------- */
+  const LK = {}, AWAY = 'Writing works on the artifact page at claude.ai, when you are signed in.';
+  const lk = (id) => (LK[id] ??= (() => { const o = store.get('like-' + id, null) || {}, str = (x) => (typeof x === 'string' ? x : ''); return { note: str(o.note), look: P.LOOKS[o.look] ? o.look : 'same', done: str(o.done), text: '', busy: null, msg: '' }; })());
+  function likeForm(s) {
+    const L = lk(s.id), box = $('#like'); box.dataset.id = s.id;
+    box.innerHTML = `<div class="mk"><form><h2>Make one like this</h2><p class="desc">Say what your project is. Claude rewrites the prompt of ${esc(s.title.split(':')[0])} for it, with the same scenes and timing.</p>
+      <label class="note" for="project">Your project <i>Any language</i></label><textarea id="project" rows="3" maxlength="800" dir="auto" placeholder="A watch shop called Waqt. Steel and leather watches, calm and dark."></textarea>
+      <fieldset><legend>How close should it stay?</legend><div class="kinds">${Object.entries(P.LOOKS).map(([k, v]) => `<label><input class="sr" type="radio" name="look" value="${k}"${k === L.look ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
+      <button class="white go" type="submit"></button><p class="msg" role="status"></p></form><section class="out" aria-label="Suggested prompt"></section></div>`;
+    const n = $('#project'); n.value = L.note; n.oninput = () => { L.note = n.value; likeFace(s.id); }; $$('[name=look]', box).forEach((x) => { x.onchange = () => { L.look = x.value; }; });
+    $('form', box).onsubmit = (e) => { e.preventDefault(); L.busy ? L.busy.abort() : likeWrite(s); };
+    likeFace(s.id); likeShow(s.id); P.readyText().then((x) => { if (!x && !L.msg) { L.msg = AWAY; likeFace(s.id); } });
+  }
+  const mine = (id) => { const b = $('#like'); return b && b.dataset.id === id ? b : null; };
+  function likeFace(id) { const b = mine(id), L = LK[id]; if (!b) return; const g = $('.go', b); g.textContent = L.busy ? 'Stop' : L.done ? 'Write a new prompt' : 'Write the prompt'; g.disabled = !L.busy && L.note.trim().length < 3; $('.msg', b).textContent = L.msg; }
+  function likeShow(id) { const b = mine(id), L = LK[id]; if (b) result($('.out', b), { t: L.busy ? L.text : L.done, busy: L.busy, tools: true, wait: 'Rewriting it for your project' }); }
+  async function likeWrite(s) {
+    const L = lk(s.id), project = L.note.trim(); if (L.busy || project.length < 3) return; const { look } = L, ac = L.busy = new AbortController(); L.text = L.msg = ''; likeFace(s.id); likeShow(s.id);
+    if (innerWidth < 1000) $('.out', mine(s.id)).scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    try {
+      const f = await P.readyText(); if (!f) { L.msg = AWAY; return; }
+      let t0 = 0; const r = await f(P.like(s, look, project), { signal: ac.signal, cache: false, modelTier: L.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; L.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; likeShow(s.id); } } });
+      const out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
+      L.done = `${out}\n\n${RULES}\n`; L.light = false; if (r.truncated) L.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('like-' + s.id, { note: L.note, look, done: L.done });
+    } catch (e) {
+      L.msg = ac.signal.aborted ? 'Stopped.' : P.whyText(e);
+      if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { L.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { L.done = half + '\n'; L.msg += ' The part already written is kept, but it is not complete.'; } }
+    } finally { L.busy = null; L.text = ''; likeFace(s.id); likeShow(s.id); }
   }
   async function write() {
     const p = W.pic; if (!p || W.busy) return; const kind = W.kind, ac = W.busy = new AbortController(); W.text = ''; W.msg = ''; face(); show();

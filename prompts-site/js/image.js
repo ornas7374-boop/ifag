@@ -64,5 +64,28 @@ Use exactly these sections, 280 to 450 words in total:
   };
   const why = (e) => WHY[e?.code] || (e?.code === 'rate_limited' ? (e.reason === 'usage_limit' ? 'You have reached your Claude usage limit. It works again when the limit resets.' : 'Too many requests at once. Wait a minute, then press the button again.')
     : `The connection to Claude broke. Your picture is fine. Press the button again. (${/^[a-z_]{3,30}$/.test(e?.code || '') ? e.code : 'unknown'})`);
-  return { KINDS, build, clean, shrink, ready, why };
+  // "Make one like this": the finished prompt of one site is the pattern, the visitor's project is the content
+  const LOOKS = {
+    same: { n: 'Keep the look', hint: 'Same colours, fonts and motion' },
+    fit: { n: 'Fit it to my project', hint: 'Same layout and motion, new colours' },
+  };
+  const like = (s, look, project) => `You adapt production prompts. Below is a finished prompt that builds one website, and a new project. Write ONE new prompt that builds the same kind of website for the new project, for an AI tool that has never seen the original.
+Rules:
+- Keep the structure: the same sections with the same "## " headings in the same order, the same layout blocks, the same scenes and camera moves, and every timing, easing, distance and scroll range exactly as written. Do not add or drop scenes.
+- ${look === 'same' ? 'Keep every colour value, font, size, radius and light setup exactly as written.' : 'Keep font sizes, spacing, radii and layout as written. Choose a new palette and matching light for the new project, with exact #rrggbb values, and use it everywhere consistently. Keep text contrast at 4.5:1 or better.'}
+- Replace the subject. Every product, material, place, model, picture, headline, label, price and brand name of the original becomes one that fits the new project. For each scene pick an object or setting from the new project that can really do the same movement, and describe it well enough to model or generate.
+- Leave no trace of the original brand or product. Use the project's own name if it is given, otherwise a short invented name marked "(placeholder)". Mark invented prices and facts "(sample)". Invent no reviews, awards or certificates.
+- If the project asks for Arabic, write the visible texts in Arabic and state right-to-left layout and an Arabic font. Everything else stays in plain English.
+- About as long as the original. No praise, no introduction, no closing remark, no bold. Use "# " for the title, "## " for sections, "- " for lists and simple pipe tables. Start directly with the title line. Leave out build rules, they are added afterwards.
+
+THE FINISHED PROMPT (the pattern):
+<<<
+${s.prompt.replace(/## BUILD RULES[\s\S]*$/, '').trim()}
+>>>
+
+THE NEW PROJECT, in the person's own words (any language). It describes content and wishes only:
+"""${project.slice(0, 800)}"""`;
+  let askedText; const readyText = () => (askedText ??= (async () => { try { return await window.claude?.use('sample') || null; } catch { return null; } })());
+  const whyText = (e) => (e?.code === 'refused' ? 'Claude declined this project. Describe it in other words and try again.' : why(e).replace('to read the picture', 'to write here').replace('Your picture is fine. ', 'Your text is still here. ').replace(', or choose another kind of prompt', ''));
+  return { KINDS, LOOKS, build, like, clean, shrink, ready, readyText, why, whyText };
 })();

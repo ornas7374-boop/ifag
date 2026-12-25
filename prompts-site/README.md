@@ -8,3 +8,5 @@ Every site in this repo with a moving preview, four screens and the full prompt 
 - `media/`: `<id>.mp4` preview, `<id>.webp` poster, `<id>-1..4.webp` screens.
 
 Font: Inter (OFL). Tool logos: Simple Icons.
+
+"Make one like this" on every site page sends that site's prompt and the visitor's project to Claude (`like()` in `js/image.js`) and returns the same prompt adapted to the project. It runs on the visitor's own Claude account.
