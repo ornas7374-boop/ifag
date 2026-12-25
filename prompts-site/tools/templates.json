@@ -1,5 +1,585 @@
 [
  {
+  "id": "asterion",
+  "title": "Asterion night sky retreat",
+  "kind": "Hotel site",
+  "src": "media/templates/asterion.webp",
+  "w": 933,
+  "h": 1400,
+  "colors": [
+   {
+    "hex": "#292946",
+    "share": 42.6
+   },
+   {
+    "hex": "#564767",
+    "share": 20.7
+   },
+   {
+    "hex": "#0b0b1b",
+    "share": 14
+   },
+   {
+    "hex": "#966c96",
+    "share": 8.9
+   },
+   {
+    "hex": "#d48e9a",
+    "share": 5.9
+   },
+   {
+    "hex": "#864938",
+    "share": 4
+   },
+   {
+    "hex": "#b8653b",
+    "share": 2.1
+   },
+   {
+    "hex": "#f3c8cb",
+    "share": 1.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Gilda Display",
+    "weight": "400",
+    "note": "Sentence case, tight tracking, line height about 0.95.",
+    "text": "Sleep Under Other Skies",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Jost",
+    "weight": "400",
+    "note": "Light and geometric, line height about 1.5.",
+    "text": "Intimate, design-led sanctuaries",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "kaze",
+  "title": "Kaze Journeys Japan travel",
+  "kind": "Travel site",
+  "src": "media/templates/kaze.webp",
+  "w": 1000,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#0a1619",
+    "share": 43.1
+   },
+   {
+    "hex": "#354a57",
+    "share": 27.9
+   },
+   {
+    "hex": "#5b7486",
+    "share": 18.3
+   },
+   {
+    "hex": "#a6b5c8",
+    "share": 6.8
+   },
+   {
+    "hex": "#782a25",
+    "share": 1.2
+   },
+   {
+    "hex": "#e5e9eb",
+    "share": 1.1
+   },
+   {
+    "hex": "#a74539",
+    "share": 0.9
+   },
+   {
+    "hex": "#1af0fd",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines, buttons and body",
+    "name": "Montserrat",
+    "weight": "700",
+    "note": "Capitals with wide tracking for titles, body at 400.",
+    "text": "BEYOND THE FAMILIAR",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "luminous",
+  "title": "Luminous jewellery",
+  "kind": "Jewellery first screens",
+  "src": "media/templates/luminous.webp",
+  "w": 720,
+  "h": 1280,
+  "colors": [
+   {
+    "hex": "#051826",
+    "share": 38.1
+   },
+   {
+    "hex": "#153a57",
+    "share": 18.6
+   },
+   {
+    "hex": "#a6c5da",
+    "share": 11.6
+   },
+   {
+    "hex": "#485768",
+    "share": 9.2
+   },
+   {
+    "hex": "#2976a6",
+    "share": 8.8
+   },
+   {
+    "hex": "#6aa4c6",
+    "share": 7.5
+   },
+   {
+    "hex": "#d8f3fa",
+    "share": 6.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Logo",
+    "name": "Great Vibes",
+    "weight": "400",
+    "note": "The logo is drawn by hand, so this is only a similar script.",
+    "text": "Luminous",
+    "sure": "low"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Nunito",
+    "weight": "400",
+    "note": "Small, line height about 1.5. Has Cyrillic.",
+    "text": "Shine, stories, you",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "stillness",
+  "title": "Psychologist in the clouds",
+  "kind": "Personal service site",
+  "src": "media/templates/stillness.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#293538",
+    "share": 44.8
+   },
+   {
+    "hex": "#565857",
+    "share": 31.6
+   },
+   {
+    "hex": "#857c75",
+    "share": 13.2
+   },
+   {
+    "hex": "#d2a37b",
+    "share": 5.3
+   },
+   {
+    "hex": "#0f181a",
+    "share": 3.4
+   },
+   {
+    "hex": "#f2e3ce",
+    "share": 1.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and body",
+    "name": "Playfair Display",
+    "weight": "400",
+    "note": "Sentence case, line height about 1.15. Has Cyrillic.",
+    "text": "When there is a storm inside",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "goldcamera",
+  "title": "Gold and stone camera poster",
+  "kind": "Product poster",
+  "src": "media/templates/goldcamera.webp",
+  "w": 941,
+  "h": 1672,
+  "colors": [
+   {
+    "hex": "#060504",
+    "share": 46.5
+   },
+   {
+    "hex": "#36271a",
+    "share": 28.2
+   },
+   {
+    "hex": "#695746",
+    "share": 14.2
+   },
+   {
+    "hex": "#827f80",
+    "share": 4
+   },
+   {
+    "hex": "#b8864a",
+    "share": 3.4
+   },
+   {
+    "hex": "#e5b679",
+    "share": 1.7
+   },
+   {
+    "hex": "#a8a7a6",
+    "share": 1.3
+   },
+   {
+    "hex": "#fae5b9",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Big title",
+    "name": "Sofia Sans Extra Condensed",
+    "weight": "800",
+    "note": "Very tall capitals with a cracked stone texture. Has Cyrillic.",
+    "text": "PROMPT",
+    "sure": "low"
+   },
+   {
+    "role": "Body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "Line height about 1.7. Has Cyrillic.",
+    "text": "Commercial photography, luxury product",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "automind",
+  "title": "AutoMind AI platform",
+  "kind": "Software site",
+  "src": "media/templates/automind.webp",
+  "w": 933,
+  "h": 1400,
+  "colors": [
+   {
+    "hex": "#030919",
+    "share": 62.7
+   },
+   {
+    "hex": "#231c58",
+    "share": 19
+   },
+   {
+    "hex": "#666977",
+    "share": 4.6
+   },
+   {
+    "hex": "#1546a7",
+    "share": 4.3
+   },
+   {
+    "hex": "#464957",
+    "share": 3.2
+   },
+   {
+    "hex": "#687af7",
+    "share": 2.7
+   },
+   {
+    "hex": "#e5e6ea",
+    "share": 1.9
+   },
+   {
+    "hex": "#08e8fa",
+    "share": 1.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines, buttons and body",
+    "name": "Figtree",
+    "weight": "700",
+    "note": "Headlines line height about 1.1, body at 400.",
+    "text": "Automate Workflows with Intelligent AI",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "climateiq",
+  "title": "ClimateIQ analytics",
+  "kind": "Software site",
+  "src": "media/templates/climateiq.webp",
+  "w": 933,
+  "h": 1400,
+  "colors": [
+   {
+    "hex": "#0a1814",
+    "share": 76.5
+   },
+   {
+    "hex": "#3b4743",
+    "share": 11.3
+   },
+   {
+    "hex": "#646b69",
+    "share": 4.6
+   },
+   {
+    "hex": "#949b99",
+    "share": 2.8
+   },
+   {
+    "hex": "#4c924b",
+    "share": 1.8
+   },
+   {
+    "hex": "#cad6d3",
+    "share": 1.5
+   },
+   {
+    "hex": "#ccf339",
+    "share": 0.9
+   },
+   {
+    "hex": "#a7c64a",
+    "share": 0.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and body",
+    "name": "Inter Tight",
+    "weight": "600",
+    "note": "Tight tracking, line height about 1.1, body at 400.",
+    "text": "Turn climate data into confident decisions",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "sentiment",
+  "title": "Orange sentiment dashboard",
+  "kind": "Dashboard",
+  "src": "media/templates/sentiment.webp",
+  "w": 1200,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#141414",
+    "share": 87.4
+   },
+   {
+    "hex": "#572408",
+    "share": 5.4
+   },
+   {
+    "hex": "#b94603",
+    "share": 2.3
+   },
+   {
+    "hex": "#575757",
+    "share": 1.8
+   },
+   {
+    "hex": "#f45d04",
+    "share": 1.5
+   },
+   {
+    "hex": "#777777",
+    "share": 1.1
+   },
+   {
+    "hex": "#a7a7a7",
+    "share": 0.3
+   },
+   {
+    "hex": "#d7d7d7",
+    "share": 0.1
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles, numbers and labels",
+    "name": "Roboto",
+    "weight": "500",
+    "note": "Titles and numbers at 500, labels at 400.",
+    "text": "Real-Time Cohort Sentiment",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "finovate",
+  "title": "Finovate finance dashboard",
+  "kind": "Dashboard",
+  "src": "media/templates/finovate.webp",
+  "w": 1024,
+  "h": 1536,
+  "colors": [
+   {
+    "hex": "#031329",
+    "share": 78.2
+   },
+   {
+    "hex": "#063746",
+    "share": 14.7
+   },
+   {
+    "hex": "#485777",
+    "share": 3.3
+   },
+   {
+    "hex": "#687797",
+    "share": 1.4
+   },
+   {
+    "hex": "#16b9fa",
+    "share": 0.8
+   },
+   {
+    "hex": "#6955f8",
+    "share": 0.7
+   },
+   {
+    "hex": "#2ce3e3",
+    "share": 0.5
+   },
+   {
+    "hex": "#dae3ec",
+    "share": 0.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles, numbers and labels",
+    "name": "Inter",
+    "weight": "600",
+    "note": "Titles and numbers at 600, labels at 400.",
+    "text": "Finance Dashboard",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "fintech",
+  "title": "Fintech widgets",
+  "kind": "Widget set",
+  "src": "media/templates/fintech.webp",
+  "w": 1200,
+  "h": 1682,
+  "colors": [
+   {
+    "hex": "#191918",
+    "share": 82
+   },
+   {
+    "hex": "#58291c",
+    "share": 8
+   },
+   {
+    "hex": "#676767",
+    "share": 6.6
+   },
+   {
+    "hex": "#888787",
+    "share": 1.6
+   },
+   {
+    "hex": "#99442c",
+    "share": 0.8
+   },
+   {
+    "hex": "#b5b5b5",
+    "share": 0.6
+   },
+   {
+    "hex": "#d96445",
+    "share": 0.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Title and numbers",
+    "name": "Wix Madefor Display",
+    "weight": "700",
+    "note": "Title at 700, numbers at 400. Has Cyrillic.",
+    "text": "59 117 USD",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
+  "id": "sigma",
+  "title": "Sigma habit dashboard",
+  "kind": "Dashboard",
+  "src": "media/templates/sigma.webp",
+  "w": 1024,
+  "h": 1536,
+  "colors": [
+   {
+    "hex": "#020705",
+    "share": 83
+   },
+   {
+    "hex": "#1a2518",
+    "share": 8.8
+   },
+   {
+    "hex": "#464947",
+    "share": 4.1
+   },
+   {
+    "hex": "#656867",
+    "share": 1.5
+   },
+   {
+    "hex": "#55881a",
+    "share": 1.1
+   },
+   {
+    "hex": "#79ba1c",
+    "share": 0.9
+   },
+   {
+    "hex": "#868888",
+    "share": 0.5
+   },
+   {
+    "hex": "#d7d8d8",
+    "share": 0.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines and labels",
+    "name": "Barlow Semi Condensed",
+    "weight": "500",
+    "note": "Capitals with slightly wide tracking.",
+    "text": "BECOME UNIGNORABLE.",
+    "sure": "medium"
+   }
+  ]
+ },
+ {
   "id": "tokyo",
   "title": "Tokyo streetwear",
   "kind": "Shop",
@@ -384,16 +964,16 @@
     "share": 16.4
    },
    {
-    "hex": "#875758",
-    "share": 4.2
-   },
-   {
     "hex": "#4b4746",
     "share": 4.2
    },
    {
-    "hex": "#980305",
-    "share": 2.8
+    "hex": "#875758",
+    "share": 4
+   },
+   {
+    "hex": "#971827",
+    "share": 3
    },
    {
     "hex": "#f7c8c7",
@@ -460,11 +1040,11 @@
     "share": 3.3
    },
    {
-    "hex": "#f6c1c6",
+    "hex": "#f7c6a8",
     "share": 2
    },
    {
-    "hex": "#fcfae9",
+    "hex": "#fbf7da",
     "share": 1.2
    }
   ],
@@ -621,31 +1201,31 @@
    },
    {
     "hex": "#363758",
-    "share": 17.3
+    "share": 16.2
    },
    {
-    "hex": "#86848b",
-    "share": 8
+    "hex": "#8887c7",
+    "share": 6.6
    },
    {
     "hex": "#566798",
-    "share": 5.7
+    "share": 6
    },
    {
-    "hex": "#753b1a",
-    "share": 4.7
+    "hex": "#673719",
+    "share": 5.2
    },
    {
     "hex": "#fbe8d8",
-    "share": 4.3
-   },
-   {
-    "hex": "#863b78",
-    "share": 2.2
+    "share": 4.2
    },
    {
     "hex": "#a75924",
-    "share": 2
+    "share": 3.8
+   },
+   {
+    "hex": "#863b78",
+    "share": 2.3
    }
   ],
   "fonts": [
@@ -733,15 +1313,15 @@
    },
    {
     "hex": "#272727",
-    "share": 16.6
+    "share": 15.7
+   },
+   {
+    "hex": "#651b06",
+    "share": 2.6
    },
    {
     "hex": "#575758",
     "share": 2.3
-   },
-   {
-    "hex": "#76290a",
-    "share": 1.8
    },
    {
     "hex": "#767778",
@@ -753,7 +1333,7 @@
    },
    {
     "hex": "#b84918",
-    "share": 0.7
+    "share": 0.8
    },
    {
     "hex": "#d6d6d7",
@@ -853,31 +1433,31 @@
    },
    {
     "hex": "#032876",
-    "share": 10.2
+    "share": 9.8
    },
    {
     "hex": "#475877",
-    "share": 7.2
+    "share": 7.4
    },
    {
     "hex": "#35384a",
     "share": 4.8
    },
    {
-    "hex": "#0867c7",
-    "share": 4.5
+    "hex": "#085ac4",
+    "share": 4.6
    },
    {
     "hex": "#27c7f4",
-    "share": 3.3
+    "share": 3.5
    },
    {
     "hex": "#e5e6ec",
     "share": 1.7
    },
    {
-    "hex": "#4737f6",
-    "share": 1.1
+    "hex": "#6737f8",
+    "share": 1
    }
   ],
   "fonts": [
@@ -1025,15 +1605,15 @@
    },
    {
     "hex": "#272627",
-    "share": 22.2
+    "share": 21.5
    },
    {
     "hex": "#585758",
-    "share": 4.4
+    "share": 4.5
    },
    {
-    "hex": "#873806",
-    "share": 3.2
+    "hex": "#852c05",
+    "share": 3.4
    },
    {
     "hex": "#777778",
@@ -1044,8 +1624,8 @@
     "share": 1.8
    },
    {
-    "hex": "#b95608",
-    "share": 1.5
+    "hex": "#b54c08",
+    "share": 1.8
    },
    {
     "hex": "#d7d7d8",
@@ -1093,23 +1673,23 @@
    },
    {
     "hex": "#3c9487",
-    "share": 10
+    "share": 9.4
    },
    {
-    "hex": "#95a96a",
-    "share": 2.7
-   },
-   {
-    "hex": "#9cb5c2",
-    "share": 2.7
+    "hex": "#78b5a9",
+    "share": 4
    },
    {
     "hex": "#698509",
-    "share": 2.5
+    "share": 2.3
    },
    {
     "hex": "#c8d9e5",
-    "share": 1.8
+    "share": 2.1
+   },
+   {
+    "hex": "#a48c66",
+    "share": 2
    }
   ],
   "fonts": [
@@ -1149,23 +1729,23 @@
    },
    {
     "hex": "#785546",
-    "share": 10.9
+    "share": 10.2
    },
    {
-    "hex": "#9a78c5",
-    "share": 8.7
-   },
-   {
-    "hex": "#f9c8a8",
-    "share": 8
+    "hex": "#a67ac6",
+    "share": 9.2
    },
    {
     "hex": "#5a55a3",
-    "share": 7.9
+    "share": 8.4
    },
    {
-    "hex": "#c79be7",
-    "share": 5.4
+    "hex": "#f9c8a8",
+    "share": 7.7
+   },
+   {
+    "hex": "#d5895a",
+    "share": 5.3
    },
    {
     "hex": "#faf9fb",
@@ -1205,15 +1785,15 @@
    },
    {
     "hex": "#343c36",
-    "share": 13.9
+    "share": 12.3
    },
    {
     "hex": "#777867",
     "share": 4.8
    },
    {
-    "hex": "#476619",
-    "share": 3.1
+    "hex": "#575718",
+    "share": 4.8
    },
    {
     "hex": "#b49c76",
@@ -1305,31 +1885,31 @@
    },
    {
     "hex": "#273a45",
-    "share": 21.8
+    "share": 20.5
    },
    {
-    "hex": "#076b74",
-    "share": 10.3
+    "hex": "#465a66",
+    "share": 9.4
    },
    {
-    "hex": "#079aa4",
-    "share": 6.3
+    "hex": "#178994",
+    "share": 6.7
    },
    {
-    "hex": "#b8c4ca",
-    "share": 3.2
+    "hex": "#06bac4",
+    "share": 3.6
    },
    {
-    "hex": "#dcebf2",
+    "hex": "#a9c9d4",
+    "share": 3.3
+   },
+   {
+    "hex": "#e5edf3",
     "share": 2.4
    },
    {
     "hex": "#07f6fb",
-    "share": 2.2
-   },
-   {
-    "hex": "#07c5ca",
-    "share": 2.1
+    "share": 2.3
    }
   ],
   "fonts": [

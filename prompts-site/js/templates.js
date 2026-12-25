@@ -19,7 +19,13 @@ window.TEMPLATE_PAGES = ({ $, $$, main, esc, copy, toast, store, I, P, watch, us
     const pick = (score, gap, stop) => { for (const x of [...list].sort((a, b) => score(b) - score(a))) { if (out.length >= stop || score(x) <= 0) break; if (out.every((o) => far(o.l, x.l) > gap)) out.push(x); } };
     for (const x of list) { x.near = 0; for (const y of list) if (far(x.l, y.l) < .055) x.near += y.c; x.near /= n; }   // a glow spreads over many near shades, so count them together
     pick((x) => x.c, .13, 3);                                                                       // the large areas
-    pick((x) => (x.near > .0015 && x.c / n > .0003 && x.chroma > .025 ? x.chroma ** 1.7 * x.near ** .22 : 0), .12, 6);  // the accents, brightest first
+    const hue = (x) => Math.atan2(x.l[2], x.l[1]), apart = (x, y) => Math.abs(Math.atan2(Math.sin(hue(x) - hue(y)), Math.cos(hue(x) - hue(y))));
+    const vivid = (x) => (x.near > .0015 && x.c / n > .0003 && x.chroma > .025 ? x.chroma ** 1.7 * x.near ** .22 : 0);   // the accents, brightest first
+    while (out.length < 6) {                                                                        // a new hue counts for more than another shade of one already taken
+      const had = out.filter((o) => o.chroma > .1); let best = null, top = 0;
+      for (const x of list) { const v = vivid(x) * had.reduce((m, o) => Math.min(m, .45 + apart(x, o)), 1); if (v > top && out.every((o) => far(o.l, x.l) > .12)) { best = x; top = v; } }
+      if (!best) break; out.push(best);
+    }
     pick((x) => (x.near > .001 && x.l[0] > .86 ? x.l[0] * Math.cbrt(x.near) : 0), .12, 7);          // the light text
     pick((x) => (x.near > .002 ? x.c : 0), .11, 8);
     const sum = out.map(() => 0); for (const x of list) { let m = 0; out.forEach((o, i) => { if (far(o.l, x.l) < far(out[m].l, x.l)) m = i; }); sum[m] += x.c; }
@@ -58,7 +64,7 @@ Rules: one entry for each clearly different typeface or role, at most 4, largest
     <ul class="grid wall">${all().map((t) => `<li><a class="tcard" href="#template/${t.id}"><span class="shot"><i><img src="${t.src}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async"></i></span>${strip(t)}<span class="cap"><b>${esc(t.title)}</b><span>${t.mine ? 'Added by you' : esc(t.kind)}</span></span></a></li>`).join('')}</ul></div>`;
     watch(main); const f = $('.addt input'); f.onchange = () => { if (f.files[0]) add(f.files[0]); f.value = ''; };
   }
-  function css(t) { const v = t.colors.map((c, i) => `  --color-${i + 1}: ${c.hex};`), g = { serif: /serif|playfair|newsreader|garamond|lora|bodoni|fraunces|cormorant/i }; return `:root {\n${v.join('\n')}\n${(t.fonts || []).map((f, i) => `  --font-${i + 1}: "${f.name}", ${g.serif.test(f.name) && !/sans/i.test(f.name) ? 'serif' : 'sans-serif'}; /* ${f.role.replace(/\*\//g, '')}, ${f.weight.replace(/\*\//g, '')} */`).join('\n')}${t.fonts?.length ? '\n' : ''}}\n`; }
+  function css(t) { const v = t.colors.map((c, i) => `  --color-${i + 1}: ${c.hex};`), g = { serif: /serif|playfair|newsreader|gilda|garamond|lora|bodoni|fraunces|cormorant/i }; return `:root {\n${v.join('\n')}\n${(t.fonts || []).map((f, i) => `  --font-${i + 1}: "${f.name}", ${g.serif.test(f.name) && !/sans/i.test(f.name) ? 'serif' : 'sans-serif'}; /* ${f.role.replace(/\*\//g, '')}, ${f.weight.replace(/\*\//g, '')} */`).join('\n')}${t.fonts?.length ? '\n' : ''}}\n`; }
   function one(id) {
     const t = get(id); if (!t) { location.replace('#templates'); return; } document.title = t.title + ' | Nuskha';
     main.innerHTML = `<div class="in"><nav class="crumb" aria-label="Breadcrumb"><a href="#all">All sites</a><i>/</i><a href="#templates">Templates</a><i>/</i><b aria-current="page">${esc(t.title)}</b></nav>
@@ -75,7 +81,7 @@ Rules: one entry for each clearly different typeface or role, at most 4, largest
     const d = $('[data-del]'); if (d) d.onclick = () => { if (d.dataset.sure) { B[t.id]?.busy?.abort(); own = own.filter((x) => x.id !== t.id); keep(); location.hash = 'templates'; } else { d.dataset.sure = 1; d.textContent = 'Press again to remove'; } };
   }
   const chip = (h, n) => `<button type="button" data-hex="${h}" aria-label="Copy ${h}"><i style="background:${h}"></i><b>${h}</b><span>${n}</span></button>`;
-  const HERE = ['Barlow Semi Condensed', 'Inter', 'Figtree', 'Caveat', 'Rajdhani', 'Barlow', 'Bebas Neue', 'Newsreader', 'Permanent Marker', 'Kalam', 'Michroma', 'Zen Dots', 'Lora', 'League Gothic', 'Roboto', 'Exo 2', 'Anton', 'Poppins', 'Sofia Sans Extra Condensed', 'Space Mono', 'Playfair Display', 'Inter Tight', 'JetBrains Mono', 'Wix Madefor Display', 'Cabin'];   // bundled, so their sample is drawn in the real face
+  const HERE = ['Barlow Semi Condensed', 'Inter', 'Figtree', 'Caveat', 'Rajdhani', 'Barlow', 'Bebas Neue', 'Newsreader', 'Permanent Marker', 'Kalam', 'Michroma', 'Zen Dots', 'Lora', 'League Gothic', 'Roboto', 'Exo 2', 'Anton', 'Poppins', 'Sofia Sans Extra Condensed', 'Space Mono', 'Playfair Display', 'Inter Tight', 'JetBrains Mono', 'Wix Madefor Display', 'Cabin', 'Gilda Display', 'Jost', 'Montserrat', 'Great Vibes', 'Nunito'];   // bundled, so their sample is drawn in the real face
   function fontBox(t) {
     const s = $('#fonts'); if (!s || $('#tpl').dataset.id !== t.id) return; const b = B[t.id] || { msg: '' }, f = t.fonts;
     s.innerHTML = `<h2>Fonts</h2>${f?.length ? `<ul class="faces">${f.map((x) => `<li><p class="set"${HERE.includes(x.name) ? ` style="font-family:'${x.name}';font-weight:${parseInt(x.weight, 10) || 400}"` : ''}>${esc(x.text || x.name)}</p><p><b>${esc(x.name)}</b> ${esc(x.weight)}<span>${esc(x.role)}</span></p><p class="nt">${esc(x.note)}${x.sure === 'high' ? '' : x.sure === 'low' ? ' Unsure match.' : ' Close match.'}</p><a href="https://fonts.google.com/?query=${encodeURIComponent(x.name)}" target="_blank" rel="noopener">Find ${esc(x.name)} on Google Fonts</a></li>`).join('')}</ul>` : `<p class="nt">${b.busy ? 'Reading the letters…' : 'Claude looks at the letters and names the closest free fonts. It uses your Claude account.'}</p>`}
