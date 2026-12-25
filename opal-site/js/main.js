@@ -62,7 +62,7 @@ const NAMES = ['c0_', 'c1_', 'c2_'];
 function caveFit() {
   const q = T[NAMES[S.k]], x = S.z * (q.length - 1), A = Math.floor(x), B = Math.min(q.length - 1, A + 1), u = x - A, px = lerp(q[A][0], q[B][0], u), e = ss(0, 1, S.z);
   if (!portrait) return C.fit(lerp(.5, innerWidth > 760 ? .56 : px, e), .5);
-  return C.fit(lerp(S.pan, px, e), .5, lerp(1, .50, e));
+  return C.fit(lerp(S.pan, px, e), .5, lerp(1, innerWidth > 760 ? .64 : .50, e));
 }
 function cave() {
   C.g.fillStyle = '#0a0d14'; C.g.fillRect(0, 0, C.w, C.h); const f = caveFit();
@@ -98,7 +98,7 @@ function panel(k) {
 }
 async function go(k) {
   if (busy || open >= 0) return; busy = true; light(k); if (portrait) look(k);
-  if (Math.abs(topOf('#rings') - scrollY) > 1) { await jump(topOf('#rings')); if (Math.abs(topOf('#rings') - scrollY) > 1) await jump(topOf('#rings'), true); } lock(true); open = k; S.k = k; $('#rings').classList.add('in'); panel(k);
+  if (Math.abs(topOf('#rings') - scrollY) > 1) { await jump(topOf('#rings')); if (Math.abs(topOf('#rings') - scrollY) > 1) { scrollTo(0, topOf('#rings')); await new Promise(r => setTimeout(r, 40)); } } lock(true); open = k; S.k = k; $('#rings').classList.add('in'); panel(k);
   await load2(k); await gsap.to(S, { z: 1, duration: still ? .3 : FLY, ease: 'power2.inOut', onUpdate: dirty });
   $('#panel').inert = false; $('#panel').scrollTop = 0; $('#panel').classList.add('on'); $('#panel .back').focus({ preventScroll: true }); busy = false;
 }

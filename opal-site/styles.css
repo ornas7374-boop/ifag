@@ -61,7 +61,7 @@ dialog::backdrop{background:#04201fb8}dialog>header{display:flex;justify-content
 .it{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #0c1a1d26}.it img{width:84px;height:84px;object-fit:cover;border-radius:10px}.it h3{font-size:23px;letter-spacing:-.01em}.it p{font-size:14px;color:#3e5054}
 .q{display:flex;align-items:center;gap:4px;margin-top:4px}.q button{width:36px;height:36px;border:1px solid #0c1a1d40;border-radius:50%}.q b{min-width:26px;text-align:center}.it .rm{grid-column:3;text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:10px 0}
 .none{padding:26px 0;color:#3e5054}dialog footer p{display:flex;justify-content:space-between;margin-top:18px;font-size:18px}dialog footer .cta{width:100%}dialog footer .note{font-size:14px;margin-top:10px;min-height:1.5em;color:#1b4a40}
-@media(max-width:760px){
+@media(max-width:760px),(max-aspect-ratio:102/100){
  .bar{padding:14px 14px 0 20px}.copy{max-width:88vw}.c3{width:88vw}
  .foot{flex-direction:column;align-items:flex-start;gap:14px}.foot h2{max-width:none}.picks{width:100%;gap:8px}.picks button{flex:1;justify-content:center;padding:0 8px;gap:8px}
  .panel{left:0;right:0;top:auto;bottom:0;width:100%;max-height:56%;border-radius:18px 18px 0 0;padding:14px 20px 20px;transform:translateY(60px)}.panel.on{transform:none}.panel h3{font-size:30px}
