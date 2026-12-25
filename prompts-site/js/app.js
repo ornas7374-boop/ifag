@@ -134,30 +134,40 @@
 
   /* ---------- the same site for the visitor's own project ---------- */
   const LK = {}, AWAY = 'Writing works on the artifact page at claude.ai, when you are signed in.';
-  const lk = (id) => (LK[id] ??= (() => { const o = store.get('like-' + id, null) || {}, str = (x) => (typeof x === 'string' ? x : ''); return { note: str(o.note), look: P.LOOKS[o.look] ? o.look : 'same', done: str(o.done), text: '', busy: null, msg: '' }; })());
+  const lk = (id) => (LK[id] ??= (() => { const o = store.get('like-' + id, null) || {}, str = (x) => (typeof x === 'string' ? x : ''); return { note: str(o.note), look: P.LOOKS[o.look] ? o.look : 'same', done: str(o.done), text: '', busy: null, msg: '', pic: null }; })());
   function likeForm(s) {
     const L = lk(s.id), box = $('#like'); box.dataset.id = s.id;
-    box.innerHTML = `<div class="mk"><form><h2>Make one like this</h2><p class="desc">Say what your project is. Claude rewrites the prompt of ${esc(s.title.split(':')[0])} for it, with the same scenes and timing.</p>
+    box.innerHTML = `<div class="mk"><form><h2>Make one like this</h2><p class="desc">Write what your project is, add a picture of it, or both. Claude rewrites the prompt of ${esc(s.title.split(':')[0])} for it, with the same scenes and timing.</p>
       <label class="note" for="project">Your project <i>Any language</i></label><textarea id="project" rows="3" maxlength="800" dir="auto" placeholder="A watch shop called Waqt. Steel and leather watches, calm and dark."></textarea>
+      <div class="note" id="piclab">A picture of your product or place <i>Optional</i></div><div class="addpic"><label class="drop mini"><input type="file" accept="image/*" class="sr" aria-labelledby="piclab"><span class="dropin"></span></label><button class="ghost" type="button" data-nopic hidden>Remove picture</button></div>
       <fieldset><legend>How close should it stay?</legend><div class="kinds">${Object.entries(P.LOOKS).map(([k, v]) => `<label><input class="sr" type="radio" name="look" value="${k}"${k === L.look ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <button class="white go" type="submit"></button><p class="msg" role="status"></p></form><section class="out" aria-label="Suggested prompt"></section></div>`;
     const n = $('#project'); n.value = L.note; n.oninput = () => { L.note = n.value; likeFace(s.id); }; $$('[name=look]', box).forEach((x) => { x.onchange = () => { L.look = x.value; }; });
     $('form', box).onsubmit = (e) => { e.preventDefault(); L.busy ? L.busy.abort() : likeWrite(s); };
+    const f = $('[type=file]', box), d = $('.drop', box); f.onchange = () => { if (f.files[0]) likeTake(s.id, f.files[0]); f.value = ''; };
+    ['dragenter', 'dragover'].forEach((k) => d.addEventListener(k, () => d.classList.add('over'))); ['dragleave', 'drop'].forEach((k) => d.addEventListener(k, () => d.classList.remove('over')));
+    $('[data-nopic]', box).onclick = () => { if (L.busy) return; URL.revokeObjectURL(L.pic?.url); L.pic = null; L.msg = ''; likeFace(s.id); f.focus({ preventScroll: true }); };
     likeFace(s.id); likeShow(s.id); P.readyText().then((x) => { if (!x && !L.msg) { L.msg = AWAY; likeFace(s.id); } });
   }
+  async function likeTake(id, file) {
+    const L = lk(id); if (L.busy) return; L.msg = '';
+    try { if (!P.TYPE.test(file.type)) throw 0; const p = await P.shrink(file); if (L.pic) URL.revokeObjectURL(L.pic.url); L.pic = p; } catch { L.msg = 'This file cannot be opened as a picture. Try a JPG, PNG or WebP.'; }
+    likeFace(id); mine(id)?.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  }
   const mine = (id) => { const b = $('#like'); return b && b.dataset.id === id ? b : null; };
-  function likeFace(id) { const b = mine(id), L = LK[id]; if (!b) return; const g = $('.go', b); g.textContent = L.busy ? 'Stop' : L.done ? 'Write a new prompt' : 'Write the prompt'; g.disabled = !L.busy && L.note.trim().length < 3; $('.msg', b).textContent = L.msg; }
-  function likeShow(id) { const b = mine(id), L = LK[id]; if (b) result($('.out', b), { t: L.busy ? L.text : L.done, busy: L.busy, tools: true, wait: 'Rewriting it for your project' }); }
+  function likeFace(id) { const b = mine(id), L = LK[id]; if (!b) return; const g = $('.go', b); g.textContent = L.busy ? 'Stop' : L.done ? 'Write a new prompt' : 'Write the prompt'; g.disabled = !L.busy && !L.pic && L.note.trim().length < 3; $('.msg', b).textContent = L.msg;
+    $('[data-nopic]', b).hidden = !L.pic; $('.drop', b).classList.toggle('has', !!L.pic); const i = $('.dropin', b), u = L.pic?.url || ''; if (i.dataset.u !== u || !i.innerHTML) { i.dataset.u = u; i.innerHTML = u ? `<img alt="Your picture" src="${u}"><em>Change picture</em>` : `${I.pic}<b>Add a picture</b>`; } }
+  function likeShow(id) { const b = mine(id), L = LK[id]; if (b) result($('.out', b), { t: L.busy ? L.text : L.done, busy: L.busy, tools: true, wait: L.pic ? 'Looking at your picture' : 'Rewriting it for your project' }); }
   async function likeWrite(s) {
-    const L = lk(s.id), project = L.note.trim(); if (L.busy || project.length < 3) return; const { look } = L, ac = L.busy = new AbortController(); L.text = L.msg = ''; likeFace(s.id); likeShow(s.id);
+    const L = lk(s.id), project = L.note.trim(); if (L.busy || (!L.pic && project.length < 3)) return; const { look, pic } = L, ac = L.busy = new AbortController(); L.text = L.msg = ''; likeFace(s.id); likeShow(s.id);
     if (innerWidth < 1000) $('.out', mine(s.id)).scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     try {
-      const f = await P.readyText(); if (!f) { L.msg = AWAY; return; }
-      let t0 = 0; const r = await f(P.like(s, look, project), { signal: ac.signal, cache: false, modelTier: L.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; L.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; likeShow(s.id); } } });
+      const f = await P.readyText(); if (!f) { L.msg = AWAY; return; } if (pic && !await P.ready()) throw { code: 'images_unavailable' };
+      let t0 = 0; const r = await f(P.like(s, look, project, !!pic), { ...(pic && { images: [pic.blob] }), signal: ac.signal, cache: false, modelTier: L.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; L.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; likeShow(s.id); } } });
       const out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
       L.done = `${out}\n\n${RULES}\n`; L.light = false; if (r.truncated) L.msg = 'The answer was cut short. Write it again for a complete one.'; store.set('like-' + s.id, { note: L.note, look, done: L.done });
     } catch (e) {
-      L.msg = ac.signal.aborted ? 'Stopped.' : P.whyText(e);
+      L.msg = ac.signal.aborted ? 'Stopped.' : P.whyText(e, pic);
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { L.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { L.done = half + '\n'; L.msg += ' The part already written is kept, but it is not complete.'; } }
     } finally { L.busy = null; L.text = ''; likeFace(s.id); likeShow(s.id); }
   }
@@ -175,9 +185,10 @@
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { W.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { W.done = half + '\n'; W.msg += ' The part already written is kept, but it is not complete.'; } }
     } finally { W.busy = null; W.text = ''; face(); show(); }
   }
-  addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); take(f); } });
+  const give = (f) => (by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
+  addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); give(f); } });
   addEventListener('dragover', (e) => e.preventDefault());
-  addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) take(f); });
+  addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) give(f); });
 
   /* ---------- moving between pages ---------- */
   const here = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; } return h === 'main' ? last || 'all' : h || 'all'; };
