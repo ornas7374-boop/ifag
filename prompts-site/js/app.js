@@ -188,7 +188,7 @@
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { W.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { W.done = half + '\n'; W.msg += ' The part already written is kept, but it is not complete.'; } }
     } finally { W.busy = null; W.text = ''; face(); show(); }
   }
-  const give = (f) => (tpl(here()) ? Q.give(f) : by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
+  const give = (f) => (tpl(here()) ? Q.add(f) : by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
   addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); give(f); } });
   addEventListener('dragover', (e) => e.preventDefault());
   addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) give(f); });
