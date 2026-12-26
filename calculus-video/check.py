@@ -23,7 +23,7 @@ for n,e in E.items():
                     f=F(x)
                     if abs(mp.im(f))>1e-15: continue
                     d=mp.diff(F,x)
-                    env={'x':x}
+                    env={'x':x,'y':f,"y'":d}
                     for k,t in defs.items(): env[k]=ev(t,{'x':x}); env[k+"'"]=mp.diff(lambda z:ev(t,{'x':z}),x)
                     T={'y':f,"y'":d,'\\lny':mp.log(f) if f else 0,"\\frac{y'}{y}":d/f,'u^{2}':env.get('u',0)**2}
                     T.update({k:v for k,v in env.items() if k!='x'})

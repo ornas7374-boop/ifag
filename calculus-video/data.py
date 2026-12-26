@@ -14,6 +14,8 @@ for l in open('part1.txt').read().split('\n') + open('part2.txt').read().split('
         else: en, ar = body.split('||'); q.update(en=en.strip(), ar=ar.strip())
         s['Q'].append(q)
     elif l[:2] == '- ': a, _, m = r.partition(' :: '); q['L'].append([a, m])
+    elif l[:2] == '* ': q['I'] = r
+    elif l[:2] == '~ ': q['P'] = r
     elif l[:2] == '= ': q['A'] = r
     elif l[:2] == '! ': q['W'] = r
 
