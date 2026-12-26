@@ -6,7 +6,7 @@ start = {str(m[0]): m[1] for m in d['marks']}; S = [0 if i == 0 else round(start
 out = []
 def cut(i):
     s = L[i]; f = 's' + s['n'].replace('.', '-'); a, b = S[i], S[i + 1]
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-start_number', str(a), '-i', W + '/%05d.jpg', '-ss', str(a / 30), '-t', str((b - a) / 30), '-i', W + '/a.wav', '-frames:v', str(b - a), '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '23', '-g', '60', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', f'site/media/{f}.mp4'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-start_number', str(a), '-i', W + '/%05d.jpg', '-ss', str(a / 30), '-t', str((b - a) / 30), '-i', W + '/a.wav', '-frames:v', str(b - a), '-c:v', 'libx264', '-threads', '1', '-preset', 'medium', '-crf', '23', '-g', '240', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '112k', '-movflags', '+faststart', f'site/media/{f}.mp4'], check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{W}/{a + 105:05d}.jpg', '-vf', 'scale=540:-2', f'site/media/{f}.jpg'], check=True)
 if '--data' not in sys.argv:
   with ThreadPoolExecutor(4) as x: list(x.map(cut, range(len(L))))
