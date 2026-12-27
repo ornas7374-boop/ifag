@@ -51,3 +51,5 @@ dialog{border:1px solid var(--edge);border-radius:18px;padding:0;margin:auto;wid
 @media(max-aspect-ratio:4/5){.shade{background:linear-gradient(180deg,rgb(2 4 9/.7),transparent 44%),linear-gradient(0deg,rgb(2 4 9/.9),transparent 40%)}.card,.card.seat{left:var(--pad);right:var(--pad);width:auto}}
 @media(max-height:620px){.tl p:not(.k){font-size:15px}.tl{top:74px}.card{padding:14px 18px}.card dl{margin:9px 0 6px}.card .pill{margin-top:9px}.card h2{font-size:23px;margin:8px 0 3px}}
 @media(prefers-reduced-motion:reduce){.film{height:700svh}*{transition:none!important}}
+
+.tl::before{content:"";position:absolute;z-index:-1;inset:-130px -190px -90px calc(-1*var(--pad) - 160px);background:radial-gradient(closest-side,rgb(2 4 9/.74),rgb(2 4 9/.5) 50%,transparent);pointer-events:none}.tl p{color:#eef2f8}
