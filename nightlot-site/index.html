@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nightlot used cars</title>
+<meta name="claude:search" content="A cinematic scroll website for a used car dealer. Scrolling flies from the road into a lit car lot at dusk, circles four cars, jumps inside them and ends on tools: a vault that picks a car from budget, body and mood, a quarter-mile race between two cars, a monthly payment calculator and the cars still for sale.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fly into the lot at dusk, walk round four cars, then let the vault pick one for you.">
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="skip" href="#vault">Skip the film</a>
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Nightlot, back to the start">NIGHT<b>LOT</b></a>
+  <nav aria-label="Main"><a href="#vault">Crack the vault</a><a href="#race">Drag race</a><button type="button" class="pill" data-ask="">Book a visit</button></nav>
+</header>
+<main id="top">
+<section class="film" aria-label="A walk round the lot at dusk">
+  <div class="stage">
+    <canvas id="film" role="img" aria-label="A used car lot at dusk, then four cars seen up close"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <ol class="rail" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    <div class="cap tl" data-a="-1" data-b=".72"><p class="k">Open till ten, every night</p><h1>The lot<br>is open.</h1><p>Scroll to fly in. Two hundred cars out there. These are the ones we would drive home tonight.</p><button type="button" class="play" id="watch"><i aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 .8 9 5 2 9.2z"/></svg></i><span>Watch the walk-round</span></button></div>
+    <div class="cap tl" data-a="1.42" data-b="2.6"><p class="k">You made it</p><h2>Welcome<br>to the lot.</h2><p>Real prices on the windscreen. Keep scrolling to walk the row.</p></div>
+    <div class="cap card" data-a="3.18" data-b="3.8" data-car="harrat"></div>
+    <div class="cap card" data-a="4.35" data-b="5.25" data-car="marfa"></div>
+    <div class="cap card" data-a="5.8" data-b="6.98" data-car="sarab"></div>
+    <div class="cap card seat" data-a="7.1" data-b="7.48" data-seat="sarab"></div>
+    <div class="cap card" data-a="7.95" data-b="8.5" data-car="nafud"></div>
+    <div class="cap card seat" data-a="9.0" data-b="99" data-seat="nafud"></div>
+  </div>
+</section>
+
+<div class="tools">
+<section id="vault"><p class="k">Crack the vault</p><h2>Set the combination.<br>We’ll pull the car.</h2>
+  <div class="two"><div class="dials"></div>
+    <div class="safe" aria-live="polite"><div class="found"></div><div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div><svg class="lock" viewBox="-60 -60 120 120" aria-hidden="true"><circle r="50"/><path d="M0-42V-30"/></svg><p class="state">Locked</p></div></div>
+</section>
+<section id="race"><p class="k">Lot drag race</p><h2>Pick two. Settle it.</h2><p class="sub">A quarter-mile run using each car’s 0–60 and quarter-mile times.<br>No speeding tickets, we checked.</p>
+  <form class="pickers"><label>Lane 1<select name="a"></select></label><label>Lane 2<select name="b"></select></label><button class="pill">Race</button></form>
+  <p class="clock"><i></i><i></i><i></i><output>0.00 s</output></p>
+  <div class="lanes"><div class="lane"><div class="run"><img alt=""><span></span></div></div><div class="lane"><div class="run"><img alt=""><span></span></div></div></div>
+  <div class="cards"><div></div><div></div></div><p class="fine">Example times for example cars.</p>
+</section>
+<section id="pay"><p class="k">Payment check</p><h2>What it really costs a month.</h2>
+  <div class="two"><form class="panel" id="sum"><label>Car<select name="car"></select></label>
+      <label class="s"><span>Down payment</span><output name="downOut"></output><input type="range" name="down" min="0" max="60" step="1" value="25"></label>
+      <fieldset><legend>Term</legend><div class="seg"></div></fieldset>
+      <label class="s"><span>Estimated rate</span><output name="rateOut"></output><input type="range" name="rate" min="2.9" max="18" step=".1" value="3.4"></label></form>
+    <form class="panel lit" id="lead"><p class="k">Estimated payment</p><p class="month"><b></b><small>/mo</small></p><p class="fine about"></p><label>Name<input name="name" id="leadName" autocomplete="name" required></label><label>Phone<input name="phone" id="leadPhone" type="tel" autocomplete="tel" required></label><button class="pill">Ask about this car</button></form></div>
+  <p class="fine">Estimate only, not an offer of credit. The rate depends on approval.</p>
+</section>
+<section id="more"><p class="k">More on the row</p><h2>Still on the lot.</h2><div class="row"></div></section>
+</div>
+</main>
+<footer><p>Nightlot used cars. Open till ten, every night.</p><p>The cars, prices and times on this page are examples.</p></footer>
+
+<dialog aria-labelledby="dt"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+  <form><h2 id="dt">Book a visit</h2><label>Car<select name="car"></select></label><fieldset><legend>When</legend><div class="seg when"></div></fieldset><label>Name<input name="name" id="askName" autocomplete="name" required></label><label>Phone<input name="phone" id="askPhone" type="tel" autocomplete="tel" required></label><button class="pill">Copy my request</button></form>
+  <div class="done" hidden><h2 tabindex="-1">Your request is ready</h2><pre></pre><p></p><button type="button" class="pill">Close</button></div>
+</dialog>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
