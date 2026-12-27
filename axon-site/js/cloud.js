@@ -22,14 +22,15 @@
 
   const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(uv, 3)); geo.setAttribute('random', new T.BufferAttribute(random, 4));
   const mat = new T.ShaderMaterial({ vertexShader: AXON_GLSL.pvert, fragmentShader: AXON_GLSL.pfrag, transparent: true, blending: T.AdditiveBlending, depthTest: true, depthWrite: false,
-    uniforms: { tPos: { value: tOrigin }, tMat: { value: new T.TextureLoader().load(MATCAP) }, time: { value: 0 }, DPR: { value: DPR } } });
+    uniforms: { tPos: { value: tOrigin }, tMat: { value: new T.TextureLoader().load(MATCAP) }, time: { value: 0 }, DPR: { value: DPR }, uText: { value: new T.Vector4() } } });
   const points = new T.Points(geo, mat); points.frustumCulled = false; group.add(points);
 
   const fluid = new AxonFluid(renderer, mobile), mouse = { x: innerWidth / 2, y: innerHeight / 2 }, target = new T.Vector3(); let W = 1, H = 1, time = 0;
   function resize() {
     W = innerWidth; H = innerHeight; renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); fluid.resize(W, H);
     // Portrait screens are too narrow for the ring at full size: scale it to the width and lift it clear of the text.
-    const k = Math.min(1, (W / H) / .95), lift = W <= 760 ? 1 : 0; group.scale.set(5 * k, 5 * k, 6 * k); group.position.set(lift ? .1 : .343, .16 + lift * .72, -1); mouse.x = W / 2; mouse.y = H / 2;
+    const k = Math.min(1, (W / H) / 1.12), lift = W <= 760 ? 1 : 0; group.scale.set(5 * k, 5 * k, 6 * k); group.position.set(lift ? .06 : .343, .16 + lift * .62, -1); mouse.x = W / 2; mouse.y = H / 2;
+    const r = document.querySelector('.about').getBoundingClientRect(); mat.uniforms.uText.value.set(r.left, H - r.bottom, r.right, H - r.top).multiplyScalar(DPR);
   }
   const move = (x, y) => { mouse.x = x; mouse.y = y; fluid.move(x, y); };
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); });

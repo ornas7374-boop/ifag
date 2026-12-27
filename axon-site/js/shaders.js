@@ -54,7 +54,7 @@ window.AXON_GLSL = (() => {
     gl_Position = projectionMatrix * mv; gl_PointSize = .04 * DPR * 2. * vS * (1000. / -mv.z);
   }`;
   const pfrag = `
-  precision highp float; uniform sampler2D tMat; uniform float time; varying vec4 vR; varying float vS;
+  precision highp float; uniform sampler2D tMat; uniform float time; uniform vec4 uText; varying vec4 vR; varying float vS;
   vec3 soft(vec3 b, vec3 s){ return mix(2. * b * s + b * b * (1. - 2. * s), sqrt(b) * (2. * s - 1.) + 2. * b * (1. - s), step(.5, s)); }
   vec3 over(vec3 b, vec3 s){ return mix(2. * b * s, 1. - 2. * (1. - b) * (1. - s), step(.5, b)); }
   void main(){
@@ -63,6 +63,8 @@ window.AXON_GLSL = (() => {
     col *= max(0., .5 + (.4 + sin(time * 4. + vR.y * 20.)) * pow(vR.z, 10.) * 2.5);
     float a = sin(time + vR.z * 20.) * .5 + 1.; vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a)) * (uv - .5) + .5; vec3 m = texture2D(tMat, q).rgb;
     col = mix(col, soft(col, m), .8); col = mix(col, over(col, m), .2);
+    // Points under the text column are dimmed so the copy stays readable.
+    vec2 d = max(uText.xy - gl_FragCoord.xy, gl_FragCoord.xy - uText.zw); col *= mix(.2, 1., smoothstep(-20., 70., max(d.x, d.y)));
     gl_FragColor = vec4(col, 1.);
   }`;
   return { quad, sim, pvert, pfrag };

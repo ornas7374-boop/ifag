@@ -13,7 +13,7 @@
     const e = document.createElement('article'); e.className = 'card';
     const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'metadata', autoplay: !still, controls: still });
     v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', c.l.replace('\n', ' '));
-    [window.AXON_LOCAL && `media/${c.f}.mp4`, REMOTE + c.f + '.mp4'].filter(Boolean).forEach((src) => { const s = document.createElement('source'); s.src = src; s.type = 'video/mp4'; v.append(s); });
+    [`media/${c.f}.mp4`, REMOTE + c.f + ".mp4"].forEach((src) => { const s = document.createElement('source'); s.src = src; s.type = 'video/mp4'; v.append(s); });
     const t = document.createElement('div'); t.className = 'thumb'; t.append(v);
     const m = document.createElement('div'); m.className = 'meta'; [c.l, c.r].forEach((x) => { const s = document.createElement('span'); s.textContent = x; m.append(s); });
     e.append(t, m); list.append(e); return { e, v, t: c.t };
