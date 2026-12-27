@@ -27,8 +27,12 @@ let W = 0, H = 0, time = 0, shown = 0;
 function size() { const d = Math.min(devicePixelRatio || 1, 1.75); W = cv.width = Math.round(cv.clientWidth * d); H = cv.height = Math.round(cv.clientHeight * d); dirty = true; }
 const look = t => { let i = 0; while (i < LOOK.length - 1 && LOOK[i + 1][0] < t) i++; const a = LOOK[i], b = LOOK[Math.min(i + 1, LOOK.length - 1)]; return a[1] + (b[1] - a[1]) * (b[0] > a[0] ? ease(a[0], b[0], t) : 0); };
 function box(t) { const s = Math.max(W / 1440, H / 900), w = 1440 * s, h = 900 * s, up = W / H < .9; return [(W - w) * (up ? look(t) : .5), (H - h) * (up ? .5 : .62), w, h]; }
+let was = -1, rest = 0;
+const settle = t => t < SINK[1] ? t : FRAMES.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a);
 function draw() {
-  shown = still || calm ? time : shown + (time - shown) * .22; if (Math.abs(shown - time) < .002) shown = time;
+  // while moving, neighbouring frames mix (reads as motion blur); at rest the film settles on one sharp frame
+  rest = time === was ? rest + 1 : 0; was = time;
+  const goal = still || calm || rest > 8 ? settle(time) : time; shown = still || calm ? goal : shown + (goal - shown) * .22; if (Math.abs(shown - goal) < .002) shown = goal;
   if (!dirty && shown === draw.last) return; draw.last = shown; dirty = false;
   const t = shown, B = box(t); cx.imageSmoothingQuality = 'high'; cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.fillStyle = '#05070b'; cx.fillRect(0, 0, W, H);
   // the lot and the house
@@ -36,7 +40,7 @@ function draw() {
   const a = near(i, -1), b = near(i + 1, 1), lot = ease(...DESK, t);
   if (lot > 0 || !desk) {
     if (a >= 0) cx.drawImage(pic[a], ...B);
-    if (b >= 0 && a !== b) { const f = a < 0 ? 1 : clamp((t - FRAMES[a]) / (FRAMES[b] - FRAMES[a])); if (f > .01) { cx.globalAlpha = f; cx.drawImage(pic[b], ...B); } }
+    if (b >= 0 && a !== b) { const f = a < 0 ? 1 : clamp((t - FRAMES[a]) / (FRAMES[b] - FRAMES[a])); if (f > .01) { cx.globalAlpha = f * f * (3 - 2 * f); cx.drawImage(pic[b], ...B); } }
   }
   if (desk && lot < 1) { cx.globalAlpha = 1 - lot; cx.drawImage(desk, ...B); }
   // the drawing, as light
