@@ -1,5 +1,5 @@
 // Seconds of the film. One place for every timing.
-export const END = 16.9;
+export const END = 16.8;
 export const HOLD = 1.1;                                  // extra seconds of scroll on the last frame
 export const DESK = [0.12, 1.0];                          // desk fades into the wooded lot
 export const SINK = [2.0, 3.45];                          // the drawing drops into the ground

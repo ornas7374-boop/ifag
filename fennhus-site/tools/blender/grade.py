@@ -7,7 +7,11 @@ def grade(im,t):
     L=m.mean(2,keepdims=True)
     m=np.clip(m,0,1); m=m+ (m*m*(3-2*m)-m)*.55                       # contrast
     L=m.mean(2,keepdims=True); q=m.max(2,keepdims=True)-m.min(2,keepdims=True); warm=np.clip((m[...,2:]-m[...,:1])*1.6,0,1); m=L+(m-L)*(1.20-.42*warm*ss(.2,.7,q)-.30*g*(1-ss(.10,.26,q))*ss(.45,.7,L))   # colour: greens up, timber held, white siding kept white
-    m*=1.05
+    m=np.clip(m,0,1)**(.90-.05*g)*1.03
+    # timber leans to gold, and late in the day the white walls stay white
+    q=m.max(2,keepdims=True)-m.min(2,keepdims=True); org=np.clip((m[...,2:]-m[...,1:2])*2.2,0,1)*np.clip((m[...,1:2]-m[...,:1])*3,0,1)*ss(.30,.62,m[...,2:]); m[...,1:2]*=1+(.13-.05*near)*org; m[...,:1]*=1-(.12+.33*near)*org; m*=1+.06*near*org
+    wh=(1-ss(.10,.30,q))*ss(.38,.70,m.mean(2,keepdims=True)); m*=1+wh*(.05+.09*g); m[...,:1]*=1+.07*wh*g
+    rf=(1-ss(.03,.12,q))*(1-ss(.22,.42,m.mean(2,keepdims=True))); m[...,:1]*=1+.22*rf; m[...,2:]*=1-.05*rf
     # sky: blue-grey at the top, pale at the trees, turning cream late in the day (only bright, neutral pixels)
     sat=m.max(2,keepdims=True)-m.min(2,keepdims=True); sky=ss(.66,.82,L)*(1-ss(.10,.22,sat))*(1-ss(.42,.60,yy))*(1-near)*ss(.62,.25,yy)
     sky=cv2.GaussianBlur(sky[...,0],(0,0),1.2)[...,None]
@@ -21,5 +25,7 @@ if __name__=='__main__':
         if os.path.exists(p) and (not os.path.exists(o) or os.path.getmtime(o)<os.path.getmtime(p) or 'all' in sys.argv):
             m=cv2.imread(p)
             if m is not None: cv2.imwrite(o,grade(m,t),[cv2.IMWRITE_WEBP_QUALITY,78])
+    A=[0,3.3,3.95,4.8,5.6,6.5,7.3,7.95,8.3,10,10.5,11.6,15.1,16.0,16.87]; B=[0,3.3,3.85,4.52,5.35,6.35,7.15,7.7,8.15,9.9,10.35,11.6,15.1,15.9,16.8]   # model time to film time, measured against the reference
+    T=[round(float(np.interp(t,A,B)),3) for t in T]
     open(OUT+'js/frames.js','w').write('// Film time, in seconds, of every rendered frame.\nexport const FRAMES = '+json.dumps(T)+';\n')
     print(len(os.listdir(OUT+'film')))
