@@ -66,7 +66,7 @@ ScrollTrigger.create({ trigger: film, start: 'top top', end: 'bottom bottom', on
 const watch = $('#watch'); let run = null;
 export function stop() { if (!run) return; run.kill(); run = null; document.body.classList.remove('playing'); lenis?.start(); }
 watch.onclick = () => { if (calm) return scrollTo(0, yOf(END)); stop(); lenis?.stop(); document.body.classList.add('playing'); const o = { t: time }; run = gsap.to(o, { t: END, duration: TOUR * (1 - time / END), ease: 'none', onUpdate: () => scrollTo(0, yOf(o.t)), onComplete: stop }); };
-for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, ev => { if (run && !watch.contains(ev.target)) stop(); }, { passive: true });
+for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, ev => { if (run && (e === 'wheel' || !watch.contains(ev.target))) stop(); }, { passive: true });
 export const go = to => { stop(); lenis ? lenis.scrollTo(to, { duration: 1.5, force: true }) : typeof to === 'number' ? scrollTo(0, to) : to.scrollIntoView(); };
 addEventListener('scroll', () => $('.bar').classList.toggle('on', scrollY > film.offsetHeight - 90), { passive: true });
 addEventListener('load', () => ScrollTrigger.refresh()); document.fonts?.ready.then(() => ScrollTrigger.refresh());
