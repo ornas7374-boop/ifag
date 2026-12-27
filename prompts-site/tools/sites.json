@@ -1,5 +1,36 @@
 [
  {
+  "id": "fennhus",
+  "title": "Fennhus: A House Built by Scrolling",
+  "cat": "Property",
+  "section": "Landing page",
+  "builds": "Scroll film with a floor plan",
+  "added": "Dec 27, 2026",
+  "live": "https://claude.ai/artifact/TmrWTPBuqwYcaGoMbFnRfp",
+  "rec": "fennhus",
+  "desc": "A glowing blueprint sinks into a wooded lot and a house rises out of it, frame, roof, stone and garden, until the camera stops at the lit front door.",
+  "stack": [
+   "Blender frames",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
+  "id": "axon",
+  "title": "Axon: A Particle Ring You Can Stir",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "One-screen studio page",
+  "added": "Dec 27, 2026",
+  "live": "https://claude.ai/artifact/Fk8htB775LGw6JXSEijG4c",
+  "rec": "axon",
+  "desc": "A quarter of a million glowing points hold the shape of a twisted ring. The cursor stirs them like smoke, and they flow back into place.",
+  "stack": [
+   "Three.js",
+   "GLSL"
+  ]
+ },
+ {
   "id": "hamsa",
   "title": "Hamsa Pro: Earbuds Scroll Film",
   "cat": "Product",
