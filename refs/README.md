@@ -15,5 +15,8 @@ One folder per site built before (housecut, kurenai, neonmorphic, nova-app, nova
 ## screens/
 Full-page screenshots of linear.app, railway.com and raycast.com (1200 px wide), given by the owner as UI references.
 
+## 3d-sites/
+Live 3D websites kept as references: links, what to learn from each, and screenshots of the ones opened. See `3d-sites/README.md`.
+
 ## Adding more
 Put reference screenshots, videos or new prompts in this folder (e.g. `refs/images/`, `refs/video/`) and say "use the reference in refs". Images and videos here are design references, not optional inspiration (see CLAUDE.md §2).
