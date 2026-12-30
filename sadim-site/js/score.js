@@ -10,21 +10,22 @@ export const DEVICE = [
   ['parts', -.35, { x: .580, y: .605, s: .485, t: 80, r: 24, q: 6 }],
   ['parts', .10, { x: .487, y: .600, s: .505, t: 86, r: 22, q: 8, p: -.9 }],
   ['parts', 1.55, { x: .478, y: .575, s: .516, t: 87, r: 20, q: 8, p: -.9 }],
-  ['parts', 2.15, { x: .56, y: .56, s: 1.05, t: 52, r: 4, q: 3, p: 1.17 }],
-  ['parts', 2.75, { x: .625, y: .475, s: 2.05, t: 30, r: 0, q: 0, p: 1.17 }],
+  ['parts', 2.25, { x: .555, y: .55, s: 1.02, t: 52, r: 4, q: 3, p: 1.17 }],
+  ['parts', 2.85, { x: .625, y: .475, s: 2.05, t: 30, r: 0, q: 0, p: 1.17 }],
   ['chip', .55, { x: .625, y: .475, s: 2.42, t: 22, r: 0, q: 0, p: 1.17 }],
   ['chip', .95, { x: .628, y: .50, s: 2.30, t: 21, r: 0, q: 0, p: 1.17 }],
-  ['chip', 1.55, { x: .645, y: .57, s: 1.02, t: 16, r: 4, q: 2, p: .8 }],
+  ['chip', 1.50, { x: .640, y: .60, s: 1.10, t: 16, r: 4, q: 2, p: .8 }],
   ['chip', 2.05, { x: .655, y: .60, s: .78, t: 14, r: -14, q: 3, p: 0 }],
   ['finishes', 0, { x: .665, y: .60, s: .755, t: 13.6, r: -26, q: 3 }],
   ['finishes', .80, { x: .686, y: .54, s: .633, t: 11.6, r: -10, q: 3 }],
   ['finishes', 1.45, { x: .692, y: .515, s: .66, t: 9.5, r: 26, q: 3 }],
   ['finishes', 2.45, { x: .700, y: .49, s: .717, t: 9, r: -22, q: 3 }],
   ['finishes', 3.75, { x: .712, y: .47, s: .73, t: 7, r: 22, q: 3 }],
-  ['see', -1.12, { x: .715, y: .45, s: .73, t: 7, r: 34, q: 3 }],
-  ['see', -.62, { x: .725, y: -.62, s: .76, t: 7, r: 70, q: 3 }],
-  ['see', -.60, { x: .705, y: 1.60, s: .92, t: -37, r: -12, q: 0 }, 'l'],
-  ['see', 1.45, { x: .705, y: -.55, s: .92, t: -37, r: 14, q: 0 }, 'l'],
+  ['see', -1.34, { x: .715, y: .45, s: .73, t: 7, r: 34, q: 3 }],
+  ['see', -.90, { x: .725, y: -.62, s: .76, t: 7, r: 70, q: 3 }],
+  ['see', -.88, { x: .705, y: 1.66, s: .92, t: -37, r: -12, q: 0 }, 'l'],
+  ['see', 1.32, { x: .705, y: -.54, s: .92, t: -37, r: 14, q: 0 }, 'l'],
+  ['see', 1.34, { x: .742, y: 1.8, s: .81, t: 6, r: -40, q: 4 }],
   ['scents', -.90, { x: .742, y: 1.75, s: .81, t: 6, r: -40, q: 4 }],
   ['scents', .02, { x: .742, y: .755, s: .81, t: 6, r: -8, q: 4 }],
   ['scents', .62, { x: .742, y: .735, s: .81, t: 6, r: 8, q: 4 }],
@@ -39,8 +40,8 @@ export const DEVICE = [
   ['end', 2.0, { x: .50, y: .54, s: .43, t: 5.7, r: 24, q: 3 }]];
 /* phones: the same story, with the sprayer below or above the words */
 export const PHONE = [
-  ['hero', 0, { x: .52, y: .47, s: .56, t: 6, r: 16, q: 4, p: 0 }],
-  ['hero', .42, { x: .52, y: .50, s: .58, t: 6, r: 10, q: 3 }],
+  ['hero', 0, { x: .52, y: .385, s: .50, t: 6, r: 16, q: 4, p: 0 }],
+  ['hero', .42, { x: .52, y: .43, s: .53, t: 6, r: 10, q: 3 }],
   ['wake', -.25, { x: .56, y: .86, s: .60, t: 5, r: -6, q: 3 }],
   ['wake', .42, { x: .60, y: .87, s: .60, t: 8, r: -10, q: 3 }],
   ['wake', .95, { x: .55, y: .66, s: .40, t: 40, r: 12, q: 4 }],
@@ -55,10 +56,11 @@ export const PHONE = [
   ['finishes', .80, { x: .69, y: .60, s: .50, t: 11, r: -10, q: 3 }],
   ['finishes', 2.45, { x: .69, y: .60, s: .52, t: 9, r: -20, q: 3 }],
   ['finishes', 3.75, { x: .69, y: .60, s: .52, t: 7, r: 20, q: 3 }],
-  ['see', -1.12, { x: .69, y: .58, s: .52, t: 7, r: 34, q: 3 }],
-  ['see', -.62, { x: .70, y: -.52, s: .52, t: 7, r: 70, q: 3 }],
-  ['see', -.60, { x: .62, y: 1.10, s: .52, t: -30, r: -12, q: 0 }, 'l'],
-  ['see', 1.45, { x: .62, y: -1.18, s: .52, t: -30, r: 14, q: 0 }, 'l'],
+  ['see', -1.34, { x: .69, y: .58, s: .52, t: 7, r: 34, q: 3 }],
+  ['see', -.90, { x: .70, y: -.52, s: .52, t: 7, r: 70, q: 3 }],
+  ['see', -.88, { x: .60, y: 1.17, s: .43, t: -30, r: -12, q: 0 }, 'l'],
+  ['see', 1.32, { x: .60, y: -1.03, s: .43, t: -30, r: 14, q: 0 }, 'l'],
+  ['see', 1.34, { x: .56, y: 1.8, s: .60, t: 7, r: -40, q: 4 }],
   ['scents', -.90, { x: .56, y: 1.75, s: .60, t: 7, r: -40, q: 4 }],
   ['scents', .05, { x: .56, y: .95, s: .60, t: 7, r: -8, q: 4 }],
   ['scents', .75, { x: .56, y: .93, s: .60, t: 7, r: 8, q: 4 }],
@@ -73,23 +75,23 @@ export const PHONE = [
   ['end', 2.0, { x: .50, y: .54, s: .40, t: 6, r: 24, q: 3 }]];
 /* the rest of the stage */
 export const STAGE = {
-  push: [['hero', 0, 0], ['wake', .5, .20], ['parts', 0, .34], ['chip', 1.7, .30], ['finishes', 1, .05], ['see', -.6, .20], ['yours', -.5, .16], ['yours', .4, .04], ['yours', 1.4, .02], ['end', -1, .20], ['end', 1.8, .02]],
+  push: [['hero', 0, 0], ['wake', .5, .20], ['parts', 0, .34], ['chip', 1.7, .30], ['finishes', 1, .05], ['see', -.8, .22], ['yours', -.5, .16], ['yours', .4, .04], ['yours', 1.4, .02], ['end', -1, .20], ['end', 1.8, .02]],
   void: [['wake', .55, 0], ['parts', -.10, 1], ['chip', 1.25, 1], ['chip', 2.10, 0]],
-  paper: [['see', -.72, 0], ['see', -.12, 1], ['scents', 1.02, 1], ['yours', -.12, 0]],
+  paper: [['see', -1.02, 0], ['see', -.48, 1], ['scents', 1.02, 1], ['yours', -.12, 0]],
   burn1: [['finishes', 1.42, 0, 'l'], ['finishes', 2.02, 1, 'l']],
   burn2: [['finishes', 2.80, 0, 'l'], ['finishes', 3.40, 1, 'l']],
   back: [['see', .4, 0], ['see', .5, 1]],
   split: [['yours', .62, 0], ['yours', 1.28, 1]],
   close: [['faq', .1, 0], ['faq', .2, 1]],
-  ex: [['parts', .02, 0], ['parts', .62, 1], ['chip', 1.30, 1], ['chip', 1.98, 0]],
+  ex: [['parts', .02, 0], ['parts', .62, 1], ['chip', .95, 1], ['chip', 1.62, 0]],
   board: [['parts', 0, 0], ['parts', 1.90, 0], ['chip', .42, 1]],
   name: [['hero', .18, 0, 'l'], ['hero', .98, 1, 'l']],
   build: [['end', -.98, 0, 'l'], ['end', .12, 1, 'l']],
-  stones: [['hero', .10, 1], ['hero', .95, 0], ['finishes', -.55, 0], ['finishes', .45, 1], ['see', -.95, 1], ['see', -.45, 0], ['yours', -.75, 0], ['yours', .1, 1], ['yours', .75, 1], ['yours', 1.2, .72], ['faq', .1, .72], ['faq', .2, .9]],
+  stones: [['hero', .10, 1], ['hero', .95, 0], ['finishes', -.55, 0], ['finishes', .45, 1], ['see', -1.2, 1], ['see', -.72, 0], ['yours', -.75, 0], ['yours', .1, 1], ['yours', .75, 1], ['yours', 1.2, 1], ['faq', .2, 1]],
   lift: [['scents', -.10, 0], ['scents', .22, 1], ['scents', .42, 1], ['scents', .66, 0]],
   glow: [['hero', 0, 1], ['wake', .1, 1.25], ['parts', 0, 1], ['chip', 0, .55], ['chip', 2, 1]] };
 /* where each part goes when it all comes apart, along the axis */
 export const APART = { base: -7.7, shell: -6.6, battery: .15, frame: .15, board: .15, wires: .15, seal: 3.1, light: 4.0, nozzle: 4.9, vial: 6.9, inner: 6.9, funnel: 6.9, liquid: 6.9 };
-export const TAGS = [['Base', 'Polished steel, holds the port', -13.0, 1], ['Shell', 'One piece of aluminium', -7.8, 0], ['Frame', 'Slides out in one pull', -1.6, 1], ['Battery', '350 mAh, no glue', -1.6, 0], ['Board', 'One chip runs it all', 1.35, 1], ['Seal', 'Keeps every drop in', 5.4, 0], ['Light ring', 'Glows when it is ready', 6.45, 1], ['Nozzle', 'Steel mesh, 5 micron', 8.15, 0], ['Vial', 'Clear, 8 ml, refillable', 10.75, 1]];
+export const TAGS = [['Base', 'Polished steel, holds the port', -13.0, 1], ['Shell', 'One piece of aluminium', -7.8, 0], ['Frame', 'Slides out in one pull', -2.5, 1], ['Battery', '350 mAh, no glue', -1.5, 0], ['Board', 'One chip runs it all', 1.35, 1], ['Seal', 'Keeps every drop in', 5.2, 0], ['Light ring', 'Glows when it is ready', 6.45, 1], ['Nozzle', 'Steel mesh, 5 micron', 8.3, 0], ['Vial', 'Clear, 8 ml, refillable', 10.75, 1]];
 export function layout(rows, top, vh) { const K = {}; for (const [sec, off, vals, e] of rows) for (const [k, v] of Object.entries(vals)) (K[k] ||= []).push([top(sec) + off * vh, v, e]); return K; }
 export function at(keys, y) { let a = keys[0]; if (y <= a[0]) return a[1]; for (let i = 1; i < keys.length; i++) { const b = keys[i]; if (y < b[0]) { let t = (y - a[0]) / (b[0] - a[0] || 1); if (a[2] !== 'l') t = t * t * (3 - 2 * t); return a[1] + (b[1] - a[1]) * t; } a = b; } return a[1]; }
