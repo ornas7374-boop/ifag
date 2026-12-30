@@ -27,7 +27,7 @@ export function backdrop(tex, depth) {
     float g=exp(-dot((s-uGlow.xy)*vec2(as,1.),(s-uGlow.xy)*vec2(as,1.))*uGlow.w); c+=(W.x*vec3(1.,.62,.32)+W.y*vec3(1.,.55,.55)+W.z*vec3(.6,.9,.2))*g*uGlow.z*(.35+band);
     vec3 ec=mix(uB.x>.5?vec3(.6,.7,.9):uB.y>.5?vec3(1.5,.42,.42):vec3(1.2,1.5,.35),vec3(1.7,.62,.55),step(.5,uMode)); c=mix(c,ec,clamp(W.w*(uMode>.5?.9:.75),0.,1.));
     vec3 vd=vec3(.0022,.0024,.0032)+vec3(.30,.33,.38)*smoothstep(.50,-.10,s.y+(f1-.5)*.30)*(.25+.9*f2)*.62; c=mix(c,vd,uVoid);
-    if(uPaper>.001){ float d=fbm(vec2(s.x*as*1.2+s.y*2.2,s.y*1.1-s.x*.7)*1.6); vec3 pc=vec3(.765,.765,.785)*(.975+.05*d)-.035*smoothstep(.2,1.1,length((s-vec2(.42,.55))*vec2(as*.7,1.))); float k=smoothstep(0.,.55,uPaper*1.55-s.y*.55+(f1-.5)*.5*(1.-uPaper)); c=mix(c,pc,max(k,smoothstep(.9,1.,uPaper))); }
+    if(uPaper>.001){ float d=fbm(vec2(s.x*as*1.2+s.y*2.2,s.y*1.1-s.x*.7)*1.6); vec3 pc=vec3(.715,.710,.728)*(.975+.05*d)-.035*smoothstep(.2,1.1,length((s-vec2(.42,.55))*vec2(as*.7,1.))); float k=smoothstep(0.,.55,uPaper*1.55-s.y*.55+(f1-.5)*.5*(1.-uPaper)); c=mix(c,pc,max(k,smoothstep(.9,1.,uPaper))); }
     gl_FragColor=vec4(c*uShow,1.); }` });
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const o = new T.Mesh(g, m); o.frustumCulled = false; o.renderOrder = -20; o.own = own; return o;
 }

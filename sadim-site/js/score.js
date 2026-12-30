@@ -14,7 +14,7 @@ export const DEVICE = [
   ['parts', 2.85, { x: .625, y: .475, s: 2.05, t: 30, r: 0, q: 0, p: 1.17 }],
   ['chip', .55, { x: .625, y: .475, s: 2.42, t: 22, r: 0, q: 0, p: 1.17 }],
   ['chip', .95, { x: .628, y: .50, s: 2.30, t: 21, r: 0, q: 0, p: 1.17 }],
-  ['chip', 1.50, { x: .640, y: .60, s: 1.10, t: 16, r: 4, q: 2, p: .8 }],
+  ['chip', 1.40, { x: .610, y: .64, s: 1.06, t: 16, r: 4, q: 2, p: .8 }],
   ['chip', 2.05, { x: .655, y: .60, s: .78, t: 14, r: -14, q: 3, p: 0 }],
   ['finishes', 0, { x: .665, y: .60, s: .755, t: 13.6, r: -26, q: 3 }],
   ['finishes', .80, { x: .686, y: .54, s: .633, t: 11.6, r: -10, q: 3 }],
@@ -83,12 +83,12 @@ export const STAGE = {
   back: [['see', .4, 0], ['see', .5, 1]],
   split: [['yours', .62, 0], ['yours', 1.28, 1]],
   close: [['faq', .1, 0], ['faq', .2, 1]],
-  ex: [['parts', .02, 0], ['parts', .62, 1], ['chip', .95, 1], ['chip', 1.62, 0]],
+  ex: [['parts', .02, 0], ['parts', .62, 1], ['chip', .95, 1], ['chip', 1.98, 0]],
   board: [['parts', 0, 0], ['parts', 1.90, 0], ['chip', .42, 1]],
   name: [['hero', .18, 0, 'l'], ['hero', .98, 1, 'l']],
   build: [['end', -.98, 0, 'l'], ['end', .12, 1, 'l']],
   stones: [['hero', .10, 1], ['hero', .95, 0], ['finishes', -.55, 0], ['finishes', .45, 1], ['see', -1.2, 1], ['see', -.72, 0], ['yours', -.75, 0], ['yours', .1, 1], ['yours', .75, 1], ['yours', 1.2, 1], ['faq', .2, 1]],
-  lift: [['scents', -.10, 0], ['scents', .22, 1], ['scents', .42, 1], ['scents', .66, 0]],
+  lift: [['scents', -.10, 0], ['scents', .22, .62], ['scents', .42, .62], ['scents', .66, 0]],
   glow: [['hero', 0, 1], ['wake', .1, 1.25], ['parts', 0, 1], ['chip', 0, .55], ['chip', 2, 1]] };
 /* where each part goes when it all comes apart, along the axis */
 export const APART = { base: -7.7, shell: -6.6, battery: .15, frame: .15, board: .15, wires: .15, seal: 3.1, light: 4.0, nozzle: 4.9, vial: 6.9, inner: 6.9, funnel: 6.9, liquid: 6.9 };
