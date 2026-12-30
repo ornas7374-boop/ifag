@@ -1,5 +1,37 @@
 [
  {
+  "id": "sadim",
+  "title": "Sadim One: A Sprayer Cut Out of Stone",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film with a reservation panel",
+  "added": "Dec 30, 2026",
+  "live": "https://claude.ai/artifact/LdS8sehtJRRM2WTActDNua",
+  "rec": "sadim",
+  "desc": "Fire cuts a name out of a stone slab and a pocket perfume sprayer rises from the rubble. It comes apart into nine pieces while the world burns from grey rock to blossom to moss.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Blender"
+  ]
+ },
+ {
+  "id": "spare",
+  "title": "Spare Time: Watch Repair",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Live 3D watch with a repair note",
+  "added": "Dec 30, 2026",
+  "live": "https://claude.ai/artifact/Y1w2oxAvnzRT4upGciutxf",
+  "rec": "spare",
+  "desc": "A clock hand draws a circle and a skeleton watch appears inside it. Point at a fault and the watch acts it out with its price, then scrolling takes it apart into seven named groups.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Blender"
+  ]
+ },
+ {
   "id": "fennhus",
   "title": "Fennhus: A House Built by Scrolling",
   "cat": "Property",
