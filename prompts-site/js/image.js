@@ -58,6 +58,9 @@ Rules for everything you write:
 - This is a 3D website, not a moving picture. Say these four bans in the prompt, in the STACK section: no photo of the hero on a flat plane, no cut-out layers sliding over each other as the main effect, no zooming into a still image, no slideshow that turns each part of the picture into its own section.
 - The hero must be recognised at once: same shape, proportions, number of parts, materials and colours as in the picture. Give its size in metres or units, then each part with its size, position, material, roughness, metalness and colour as #rrggbb estimated from the picture. Sides that the picture does not show are completed in the same style and marked "(suggested)".
 - The page opens on the FIRST FRAME: same viewpoint, same framing, same weather and light as in the picture, with the hero complete and recognisable at once. Never open on an empty place, an outline or a half-built hero. If the big moment needs to start from nothing, the hero first comes apart in front of the visitor, then returns.
+- MATCH THE VIEW with points, not by feel. From the picture, read where 6 clear points of the hero sit in the frame of that scene (for a building: both ends of the roof, the corner nearest to the viewer, the top, the two lowest corners) as percent from the left and from the top, and list them under the camera table as "First frame points" next to their x, y, z in the model. Then choose the position, target and field of view that put those model points on those percents, within 3 percent. If the picture shows two faces of the hero meeting at a corner, the camera stands off that corner and both faces recede. A flat front view is then wrong. Tell the builder to lay the first frame over the picture and adjust the camera until the points meet.
+- PHONES need their own framing. A tall screen sees less than half the width of a laptop at the same field of view, so the hero is cut on both sides. Under the camera table write one rule for tall screens: for every row outside the hero, move the camera back along its line of sight (or widen the view, 60 degrees at most) until the whole hero fits in 92 percent of the width, and place the text above or below it. Close and inside rows may crop on purpose. In rows where parts fly apart, the highest and widest part must also stay inside the frame on every screen.
+- PICTURES THAT ARE ALREADY IN THE PICTURE stay in use. When it holds photos (cards, galleries, round pictures, backgrounds), the sections after the film show these same photos, cropped from the attached picture. Under LAYOUT add a table "Pictures to crop": File name, What it shows, Box as percent of the whole picture (left, top, right, bottom), Section and place. No stock photos, no new pictures, no empty cards. The four bans are about the 3D film only.
 - The name and main headline stand where they stand in the picture, with the same line breaks, size against the frame, colour and overlaps (for example letters that disappear behind a hill). Change their colour only if they cannot be read, and say so.
 - Never swap the hero for another subject, project or name. Its surroundings (ground, sky, weather, time of day, light direction) also come from the picture and are built in 3D. Only the far background may be a painted sky or a flat backdrop.
 - The camera must really travel. Over the whole page it approaches, orbits at least 120 degrees around the hero, passes close enough to read its material, goes inside, under, above or through it, and comes back out. In every row of the camera table give position (x, y, z), the point it looks at, and field of view, and check that the numbers really frame the hero as you describe and that nothing stands between it and the hero.
@@ -72,7 +75,7 @@ ${LIVE}
 - Do not write about yourself or your checking ("I checked", "as requested"). The prompt holds instructions only.
 - Before you answer, check silently: if the 3D were removed, would anything be left to watch? If yes, the 3D is only decoration, so make the hero do more. If any row could be done with a flat photo, change that row.
 
-Use exactly these sections, 1500 to 2300 words in total, the copied words of the picture not counted:
+Use exactly these sections, 1600 to 2600 words in total, the copied words of the picture not counted:
 # TITLE IN CAPITALS (then one paragraph: what the visitor travels through and what they feel)
 ## THE BIG MOMENT (2 or 3 lines: what the hero does that people will remember, and at which scroll it happens)
 ## STACK (Three.js with a pinned full-screen canvas, GSAP ScrollTrigger with scrub, Lenis, then the four bans)
@@ -106,10 +109,11 @@ Use exactly these sections, 1500 to 2300 words in total, the copied words of the
 Check in this order:
 1. Camera path. Rebuild the scene from the numbers in the tables and walk every camera row, with the points in between.
 2. Hero. Compare it with the picture: main shapes, number of parts, which side things are on, colours. Anything important that is missing or in the wrong place.
-3. Words. Read the picture again, part by part. Any readable text that is missing from COPY, shortened or reworded.
+3. Words. Read the picture again, part by part. Any readable text that is missing from COPY, shortened or reworded. Compare every number and unit digit by digit (2, 3, 4 and 8 look alike when small), and look for words replaced by a similar word that sounds more usual.
 4. Fonts, materials, and values that differ between sections.
 5. Rows that a flat photo could do, and scenes where text covers the hero.
-6. The first frame: hero complete, same view as the picture, name placed and coloured as in the picture.
+6. The first frame: hero complete, name placed, coloured and overlapped as in the picture. Project the "First frame points" with the first camera and compare them with the picture. If the picture shows a corner and the camera sees a flat front, or a point is off by more than 3 percent, correct the camera and the target.
+   Then do the same for a 390 x 844 screen: is the whole hero inside the frame in every outside row, and does the highest flying part stay inside? And is every photo that the picture holds listed under "Pictures to crop" and used?
 7. Every "(unreadable)": look again and write the words if any view shows them.
 8. Life. The main event suits the picture, has all its stages, agrees with the camera table and the light, and every moving thing has its build and its numbers. If the scene is frozen, add what is missing.
 The rules it must meet:
