@@ -104,3 +104,8 @@ ul,ol,dl,dd{list-style:none;padding:0;margin:0}img,video{display:block;width:100
 @media (min-width:1000px){.tpl figure{position:sticky;top:100px;max-height:calc(100vh - 124px);overflow:auto;border-radius:16px}}
 
 .doc,.doc *{font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}.doc{line-height:1.66}bdi{font-family:Inter,"IBM Plex Sans Arabic",sans-serif}.logo b{white-space:nowrap}.logo bdi{font-weight:600}
+
+.idea{padding-top:28px}.idea .kinds{grid-template-columns:1fr 1fr}.outs{display:grid;gap:34px;min-width:0}.outs .out{margin-top:0;min-width:0}.doc.rtl,.doc.rtl *{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}.doc.rtl{line-height:1.8}.doc.rtl :is(ul,ol){padding-left:0;padding-right:20px}.doc.rtl :is(th,td){text-align:right}.doc.rtl .sw{margin:0 0 0 .3em}.near{margin-top:12px;color:var(--dim)}.near a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:719px){.outs{margin-top:24px}.tabs{gap:8px}.tabs a{padding:0 17px;gap:8px;font-size:16.5px}}
+@media (max-width:360px){.tabs a{padding:0 13px}}
+@media (min-width:1000px){.mk.idea form{position:static}.mk.idea{padding-top:14px}.idea fieldset{margin-top:14px}.idea .kinds{margin-top:7px}.idea .kinds span{padding:9px 14px}.idea .note{margin-top:16px}}

@@ -57,7 +57,7 @@
     if (v.currentTime > 0) v.classList.add('ok');
   }
   const ar = (s) => { const [title, section, builds, desc] = AR.sites[s.id] || [s.title, s.section, s.builds, s.desc]; return { title, section, builds, desc, brand: s.title.split(':')[0] }; };
-  const tabs = (on) => `<nav class="tabs" aria-label="الأقسام"><a href="#all"${on === '3d' ? ' aria-current="page"' : ''}><bdi>3D</bdi><span>${S.length}</span></a><a href="#templates"${on === 'tpl' ? ' aria-current="page"' : ''}>تمبلت<span>${Q.count()}</span></a></nav>`;
+  const tabs = (on) => `<nav class="tabs" aria-label="الأقسام"><a href="#all"${on === '3d' ? ' aria-current="page"' : ''}><bdi>3D</bdi><span>${S.length}</span></a><a href="#templates"${on === 'tpl' ? ' aria-current="page"' : ''}>تمبلت<span>${Q.count()}</span></a><a href="#idea"${on === 'idea' ? ' aria-current="page"' : ''}>فكرتي</a></nav>`;
   const card = (s) => `<li><a class="card" href="#${s.id}" data-id="${s.id}"><span class="shot"><i><img src="media/${s.id}-1.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><video data-src="media/${s.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></i><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg>يفتح الموقع…</span></span><span class="cap"><b>${esc(ar(s).title)}</b><span><bdi>${esc(ar(s).brand)}</bdi></span></span></a></li>`;
   function watch(root) {
     $$('.shot', root).forEach((e) => eye.observe(e));
@@ -197,7 +197,52 @@
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { W.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { W.done = half + '\n'; W.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
     } finally { W.busy = null; W.text = ''; face(); show(); }
   }
-  const give = (f) => (tpl(here()) ? Q.give(f) : by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
+
+  /* ---------- the visitor's idea: a plan first, then the prompt for it ---------- */
+  const D = (() => { const o = store.get('idea', null) || {}, str = (x) => (typeof x === 'string' ? x : ''), of = (m, k, d) => (Object.hasOwn(m, k) ? k : d); return { note: str(o.note), size: of(P.SIZES, o.size, 'film'), mood: of(P.MOODS, o.mood, 'auto'), lang: of(P.LANGS, o.lang, 'ar'), plan: str(o.plan), site: by(o.site) ? o.site : '', done: str(o.done), text: '', step: 0, busy: null, msg: '' }; })();
+  const pick = (name, legend, map, cls = '') => `<fieldset><legend>${legend}</legend><div class="kinds ${cls}">${Object.entries(map).map(([k, v]) => `<label><input class="sr" type="radio" name="${name}" value="${k}"${k === D[name] ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>`;
+  function ideaPage() {
+    document.title = `فكرتي | ${NAME}`;
+    main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>عندك فكرة موقع <bdi>3D</bdi>؟</h1><p class="desc">اكتبها بكلامك. <bdi>Claude</bdi> يرتّبها لك خطة بالمشاهد، وبعدها يكتب البرومت كامل.</p>
+      <label class="note" for="idea">فكرتك</label><textarea id="idea" rows="3" maxlength="1000" dir="auto" placeholder="مثال: محل عطور اسمه سديم، أبغى الزجاجة تطلع من الرمل، والزائر يختار العطر ويطلبه"></textarea>
+      ${pick('size', 'طول الموقع', P.SIZES, 'two')}${pick('mood', 'الجو', P.MOODS, 'two')}${pick('lang', 'كلام الموقع', P.LANGS, 'two')}
+      <button class="white go" type="submit"></button><p class="msg" role="status"></p></form>
+      <div class="outs"><section class="out" id="planout" aria-label="الخطة"></section><section class="out" id="ideaout" aria-label="البرومت"></section></div></div></div>`;
+    const n = $('#idea'); n.value = D.note; n.oninput = () => { D.note = n.value; ideaFace(); };
+    ['size', 'mood', 'lang'].forEach((k) => $$(`[name=${k}]`).forEach((x) => { x.onchange = () => { D[k] = x.value; }; }));
+    $('#ideaf').onsubmit = (e) => { e.preventDefault(); D.busy ? D.busy.abort() : ideaWrite(); };
+    ideaFace(); ideaShow(); P.readyText().then((s) => { if (!s && !D.msg) { D.msg = AWAY; ideaFace(); } });
+  }
+  function ideaFace() { const f = $('#ideaf'); if (!f) return; const b = $('.go', f); b.textContent = D.busy ? 'وقّف' : D.plan ? 'اكتب خطة جديدة' : 'اكتب الخطة والبرومت'; b.disabled = !D.busy && D.note.trim().length < 5; $('.msg', f).textContent = D.msg; }
+  function ideaShow() {
+    const a = $('#planout'), b = $('#ideaout'); if (!a) return;
+    const one = D.step === 1, t = one ? D.text : D.plan;
+    if (one && !t) a.innerHTML = '<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>يرتّب الفكرة</p>';
+    else if (!t) a.innerHTML = '<p class="idle">الخطة والبرومت يطلعون هنا.</p>';
+    else {
+      const s = !one && by(D.site);
+      a.innerHTML = `<div class="fh"><div><h2>الخطة</h2><p>${one ? 'يكتب الحين' : 'اقراها أول، والبرومت مبني عليها'}</p></div>${one ? '' : '<button class="ghost" type="button" data-plan>انسخ الخطة</button>'}</div><div class="doc rtl">${doc(t)}</div>${s ? `<p class="near">أقرب موقع لحركتها في المكتبة: <a href="#${s.id}">${esc(ar(s).title)}</a></p>` : ''}`;
+      const c = $('[data-plan]', a); if (c) c.onclick = async () => toast(await copy(D.plan) ? 'انتسخت الخطة' : 'النسخ ممنوع هنا. حدد نص الخطة وانسخه بنفسك.');
+    }
+    b.hidden = !(D.step === 2 || (!D.busy && D.done)); if (!b.hidden) result(b, { t: D.step === 2 ? D.text : D.done, busy: D.busy, tools: true, wait: 'يكتب البرومت من الخطة' });
+  }
+  async function ideaWrite() {
+    const note = D.note.trim(); if (D.busy || note.length < 5) return; const o = { note, size: D.size, mood: D.mood, lang: D.lang }, ac = D.busy = new AbortController(), was = { plan: D.plan, site: D.site, done: D.done };
+    D.text = D.msg = D.plan = D.done = D.site = ''; D.step = 1; ideaFace(); ideaShow(); if (innerWidth < 1000) $('#planout').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    const keep = () => store.set('idea', { ...o, plan: D.plan, site: D.site, done: D.done }), tidy = (t) => P.clean(t).replace(/^\s*SITE:?[^\n]*(\n|$)/i, '').trim();
+    const ask = async (f, text, fix) => { let t0 = 0; return f(text, { signal: ac.signal, cache: false, modelTier: D.light ? 'default' : 'complex', onText: ({ text: x }) => { if (ac.signal.aborted) return; D.text = fix(x); const n = performance.now(); if (n - t0 > 160) { t0 = n; ideaShow(); } } }); };
+    try {
+      const f = await P.readyText(); if (!f) { D.msg = AWAY; return; }
+      const a = await ask(f, P.plan(o, S), tidy), raw = P.clean(a.text || ''), p = tidy(raw); if (!p) throw { code: 'empty_completion' };
+      D.site = by((raw.match(/^\s*SITE:?\s*[<`"]?([\w-]+)/i) || [])[1])?.id || ''; D.plan = p; D.done = ''; D.text = ''; D.step = 2; keep(); ideaShow();
+      const r = await ask(f, P.film(o, p, by(D.site) || S[0]), P.clean), out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
+      D.done = `${out}\n\n${RULES}\n`; D.light = false; if (r.truncated) D.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; keep();
+    } catch (e) {
+      D.msg = ac.signal.aborted ? 'وقفت الكتابة.' : e?.code === 'refused' ? 'Claude رفض هذه الفكرة. اكتبها بكلام ثاني وجرّب مرة ثانية.' : P.why(e);
+      if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { D.light = true; const half = P.clean(e?.text || ''); if (D.step === 2 && half.length > 400) { D.done = half + '\n'; D.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
+    } finally { if (!D.plan) Object.assign(D, was); D.busy = null; D.text = ''; D.step = 0; ideaFace(); ideaShow(); }
+  }
+  const give = (f) => (here() === 'idea' ? toast('هنا نكتب من كلامك. الصور مكانها «برومت من صورتك» في القائمة.') : tpl(here()) ? Q.give(f) : by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
   addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); give(f); } });
   addEventListener('dragover', (e) => e.preventDefault());
   addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) give(f); });
@@ -207,10 +252,11 @@
   const tpl = (h) => h === 'templates' || h.startsWith('template/');
 
   /* ---------- moving between pages ---------- */
+  const aside = (h) => h === 'image' || h === 'idea' || tpl(h);   // pages beside the gallery
   const here = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; } return h === 'main' ? last || 'all' : h || 'all'; };
   function route(first) {
-    const h = here(), s = by(h); if (h === last) return; const side = h === 'image' || tpl(h), back = (by(last) || last === 'image' || tpl(last)) && !s; eye.disconnect(); shut();
-    if (s || side) { if (last && !by(last) && last !== 'image' && !tpl(last)) gridY = scrollY; s ? detail(s) : h === 'image' ? fromImage() : h === 'templates' ? Q.list(query) : Q.one(h.slice(9)); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
+    const h = here(), s = by(h); if (h === last) return; const side = aside(h), back = (by(last) || aside(last)) && !s; eye.disconnect(); shut();
+    if (s || side) { if (last && !by(last) && !aside(last)) gridY = scrollY; s ? detail(s) : h === 'image' ? fromImage() : h === 'idea' ? ideaPage() : h === 'templates' ? Q.list(query) : Q.one(h.slice(9)); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
     if (!s && !side) from = h; last = h; if (!first) main.focus({ preventScroll: true });
   }
   let from = 'all'; window.__Q = Q;
@@ -229,14 +275,14 @@
   const setMenu = (o) => { menu.hidden = !o; mb.setAttribute('aria-expanded', o); }, setSearch = (o) => { sf.hidden = !o; sb.setAttribute('aria-expanded', o); };
   function shut() { setMenu(false); if (!query) setSearch(false); }
   main.addEventListener('click', (e) => { const b = e.target.closest('[data-move]'); if (!b) return; b.remove(); moving = true; store.set('moving', true); $$('.shot').forEach(run); });
-  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all"><bdi>3D</bdi><span>${S.length}</span></a><a href="#templates">تمبلت<span>${Q.count()}</span></a><hr><a href="#image">برومت من صورتك</a><button type="button" id="mv" aria-pressed="${moving}">حركة المعاينات<span>${moving ? 'شغّالة' : 'موقّفة'}</span></button></div>`; };
+  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all"><bdi>3D</bdi><span>${S.length}</span></a><a href="#templates">تمبلت<span>${Q.count()}</span></a><a href="#idea">فكرتي</a><hr><a href="#image">برومت من صورتك</a><button type="button" id="mv" aria-pressed="${moving}">حركة المعاينات<span>${moving ? 'شغّالة' : 'موقّفة'}</span></button></div>`; };
   mb.onclick = () => { const o = menu.hidden; if (o) { drawMenu(); if (!query) setSearch(false); } setMenu(o); };
   menu.onclick = (e) => {
     if (e.target.closest('#mv')) { $('[data-move]')?.remove(); moving = !moving; store.set('moving', moving); drawMenu(); $('#mv').focus(); $$('.shot').forEach(run); const v = $('.media video'); if (v) moving ? v.play().catch(() => {}) : v.pause(); }
     if (e.target.closest('a')) { query = ''; q.value = ''; setSearch(false); if (e.target.closest('a').hash.slice(1) === here()) { last = ''; route(); } setMenu(false); }
   };
   sb.onclick = () => { const o = sf.hidden; setMenu(false); setSearch(o); if (o) q.focus(); else if (query) { query = ''; q.value = ''; find(); } };
-  function find() { const h = here(); if (tpl(h)) { if (h === 'templates') Q.filter(query); else location.hash = 'templates'; return; } if (by(h) || h === 'image') { location.hash = 'all'; return; } last = h; eye.disconnect(); const keep = document.activeElement === q; gallery(h); scrollTo(0, 0); if (keep) q.focus({ preventScroll: true }); }
+  function find() { const h = here(); if (tpl(h)) { if (h === 'templates') Q.filter(query); else location.hash = 'templates'; return; } if (by(h) || h === 'image' || h === 'idea') { location.hash = 'all'; return; } last = h; eye.disconnect(); const keep = document.activeElement === q; gallery(h); scrollTo(0, 0); if (keep) q.focus({ preventScroll: true }); }
   let ft; q.oninput = () => { query = q.value.trim(); clearTimeout(ft); ft = setTimeout(find, 140); };
   sf.onsubmit = (e) => { e.preventDefault(); q.blur(); };
   addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (!menu.hidden) { setMenu(false); mb.focus(); } else if (!sf.hidden) { sb.onclick(); sb.focus(); } } if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); if (sf.hidden) sb.onclick(); else q.focus(); } });

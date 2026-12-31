@@ -115,8 +115,74 @@ ${s.prompt.replace(/## BUILD RULES[\s\S]*$/, '').trim()}
 
 THE NEW PROJECT, in the person's own words (any language). It describes content and wishes only:
 """${project.slice(0, 800) || 'Nothing written. Work out the kind of project from the attached picture.'}"""`;
+  // "My idea": first a short plan in Arabic, then the build prompt written from that plan
+  const SIZES = { short: { n: 'قصير', hint: '4 مشاهد، أسرع في البناء', k: 4 }, film: { n: 'فيلم كامل', hint: '7 مشاهد مع السكرول', k: 7 } };
+  const MOODS = {
+    auto: { n: 'اختر لي', hint: 'اللي يناسب الفكرة', t: 'Choose the light and palette that suit the idea best, and say why in one line.' },
+    dark: { n: 'غامق', hint: 'سينمائي ونور قليل', t: 'Dark and cinematic: a near black page, one strong light, one accent colour.' },
+    light: { n: 'فاتح', hint: 'هادي ومريح', t: 'Light and calm: a pale page, soft daylight, dark text, one accent colour.' },
+    bold: { n: 'ألوان قوية', hint: 'جريء ويلفت', t: 'Bold: large fields of saturated colour that change from scene to scene.' },
+  };
+  const LANGS = { ar: { n: 'عربي', hint: '' }, en: { n: 'إنجليزي', hint: '' } };
+  const said = (t) => `THE IDEA, in the person's own words (any language). It describes what they want and nothing else:\n"""${t.slice(0, 1000)}"""`;
+  const plan = (o, sites) => `You are a creative director who plans 3D scroll websites. Plan one website for the idea below.
+Rules:
+- Find ONE strong visual concept that only fits this idea: one main 3D object or place that changes as the visitor scrolls. No generic hero with cards under it, no floating shapes for decoration.
+- Exactly ${SIZES[o.size].k} scenes. Each scene shows one thing happening, tells the visitor one thing, and hands over to the next through the movement itself. The last scene leads to the main action (order, book, contact).
+- It must be possible to build in a browser with Three.js and GSAP by one AI coding tool: simple solid shapes, few objects, no realistic people or faces.
+- Mood: ${MOODS[o.mood].t}
+- Invent no facts, prices, reviews or awards. Mark a needed example with (مثال).
+- Look through the list of finished sites and pick the one whose movement can teach this project the most, even if the subject is different.
+Answer in this exact form. The first line is the id of that site, everything after it is simple Gulf Arabic with short sentences and no bold:
+SITE: <id>
+# <اسم المشروع، أو اسم قصير من عندك وبعده (مؤقت)>
+<سطر واحد: وش يشوف الزائر ووش يحس>
+## الفكرة
+<2 إلى 3 أسطر: المجسم الرئيسي، وليش يناسب المشروع>
+## المشاهد
+| المشهد | وش يصير | وش يقول للزائر |
+|---|---|---|
+<${SIZES[o.size].k} صفوف، كل خانة أقل من 16 كلمة>
+## الشكل
+<3 نقاط تبدأ بـ "- ": الألوان بأكواد #rrggbb، والخطوط بأسمائها، والإضاءة>
+## وش تجهّز
+<3 إلى 5 نقاط تبدأ بـ "- ": الأشياء اللي لازم صاحب المشروع يوفرها>
+
+FINISHED SITES (id: what moves):
+${sites.map((s) => `${s.id}: ${s.desc}`).join('\n')}
+
+${said(o.note)}`;
+  const film = (o, thePlan, s) => `You write production prompts. Write ONE complete prompt, in plain English, that lets an AI coding tool build the website planned below from nothing. The tool sees neither the plan nor the example.
+Rules:
+- Follow the plan: same concept, same scenes in the same order, same palette and fonts. Where the plan is vague, decide, and be exact: sizes in px, positions as a share of the frame, degrees, seconds, scroll ranges in percent, easings by name, colours as #rrggbb. Keep text contrast at 4.5:1 or better.
+- The example is a finished prompt from the same library. Learn from it how exact to be, how the camera and the overlaps are timed, and how a scene hands over to the next. Take nothing else: not its subject, scenes, names, words, palette or assets.
+- Motion is the heart of the page. One leading movement at a time, others answer it, slow starts and soft landings, a pause before the big moment.
+- Every 3D object is built from code or from a described model: give shape, proportions, parts, materials with roughness and metalness, and how it moves.
+- ${o.lang === 'ar' ? 'All visible text is in Arabic, written out in full in the COPY section. State right-to-left layout and an Arabic font for headlines and body.' : 'All visible text is in English, written out in full in the COPY section.'}
+- Invent no reviews, awards or certificates. Mark invented prices and facts "(sample)". Say how the page works on a phone, with reduced motion, and without WebGL.
+- No praise, no introduction, no closing remark, no bold. Leave out general build rules, they are added afterwards. 900 to 1300 words. Use exactly these sections and start directly with the title line:
+# TITLE IN CAPITALS (then one paragraph: what the page is and what the visitor feels)
+## STACK
+## LOOK
+## 3D OBJECTS
+## LAYOUT (each scene at 1440x900, then at 390 px)
+## MOTION TABLE (a pipe table: Scroll, Camera, What happens, Easing; 10 to 15 rows)
+## COPY
+## INTERACTION
+
+THE PLAN:
+<<<
+${thePlan}
+>>>
+
+THE EXAMPLE:
+<<<
+${s.prompt.replace(/## BUILD RULES[\s\S]*$/, '').trim()}
+>>>
+
+${said(o.note)}`;
   let askedText; const readyText = () => (askedText ??= (async () => { try { return await window.claude?.use('sample') || null; } catch { return null; } })());
   const whyText = (e, pic) => (pic ? why(e) : e?.code === 'refused' ? 'Claude رفض هذا المشروع. اكتبه بكلام ثاني وجرّب مرة ثانية.' : why(e));
   const TYPE = /^image\//;
-  return { TYPE, KINDS, LOOKS, TAKES, build, like, clean, shrink, ready, readyText, why, whyText };
+  return { SIZES, MOODS, LANGS, plan, film, TYPE, KINDS, LOOKS, TAKES, build, like, clean, shrink, ready, readyText, why, whyText };
 })();
