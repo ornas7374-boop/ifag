@@ -115,15 +115,16 @@ Code that runs is not "done". Required: high-end visuals, strong reference simil
 
 ---
 
-## 4. MASTER INSTRUCTION — the five mandatory skills
+## 4. MASTER INSTRUCTION — the six mandatory skills
 
-Before writing or modifying any code, read all five skills in `.claude/skills/` completely:
+Before writing or modifying any code, read all six skills in `.claude/skills/` completely (the owner added the sixth on Dec 31, 2026):
 
 1. **gsap-motion** — GSAP fundamentals, timelines, sequencing, performance, reusable patterns.
 2. **gsap-scroll-text-svg** — ScrollTrigger, pinning, horizontal scroll, SplitText, SVG animation, scroll storytelling.
 3. **impeccable-design** — design standards, critique, polish, bolder, animate, audit workflows.
 4. **threejs-cinematic** — Three.js scenes, lighting, shaders, bloom, cinematic cameras, scroll-controlled 3D.
 5. **web-motion-toolkit** — Lenis smooth scroll, Barba transitions, Lottie, Rive, Spline.
+6. **ui-ux-pro-max** — UI/UX rules: accessibility, touch, layout, forms, navigation. Read `SKILL.md` and `references/quick-reference.md` before designing, and check the finished site against sections 1–3, 5, 8 and 9 before handing it over.
 
 They are mandatory references, not suggestions. Pick the right skill per section; don't force every technology in. Never replace a suitable GSAP or Three.js solution with basic CSS animation for convenience. Avoid duplicate animation systems and unnecessary dependencies.
 
@@ -139,7 +140,7 @@ Watch: timing and easing, continuity, scroll sync, cleanup, mobile performance, 
 5. List inconsistencies and technical problems.
 6. Fix before moving on.
 
-Checklist: follows the five skills? matches the direction? images sharp and correct? hero impressive? animations smooth and timed? scroll triggers / pins / horizontal sections correct? no overlap or layout shift? works on mobile and desktop? no console errors? no broken assets? performance OK? all links and buttons work?
+Checklist: follows the six skills? matches the direction? images sharp and correct? hero impressive? animations smooth and timed? scroll triggers / pins / horizontal sections correct? no overlap or layout shift? works on mobile and desktop? no console errors? no broken assets? performance OK? all links and buttons work?
 
 Test sizes at minimum: 1440×900, 1300×560 (short laptop), 834×1112, 390×844.
 
