@@ -1,5 +1,285 @@
 [
  {
+  "id": "mindora",
+  "title": "Mindora meditation UI kit",
+  "kind": "UI kit",
+  "src": "media/templates/mindora.webp",
+  "w": 1000,
+  "h": 1471,
+  "colors": [
+   {
+    "hex": "#768b95",
+    "share": 44.6
+   },
+   {
+    "hex": "#d8d7d8",
+    "share": 24.6
+   },
+   {
+    "hex": "#c29ca5",
+    "share": 19.3
+   },
+   {
+    "hex": "#39535a",
+    "share": 11
+   },
+   {
+    "hex": "#1d353c",
+    "share": 0.5
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter",
+    "weight": "600",
+    "note": "The picture names Inter for titles. Big title in bold capitals, with the name below it in a green serif italic.",
+    "text": "UI-KIT",
+    "sure": "high"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "The picture names DM Sans for body text; Inter is used here as a close match. Line height about 1.5.",
+    "text": "Начать",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 10,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Calm and airy; misty lake blue with sage green and a touch of rose.",
+   "layout": "Titled glass panels of different sizes on a tight grid, each holding one group of parts, over one soft landscape.",
+   "icons": "Thin white line icons, round smiling faces for moods.",
+   "light": "Foggy mountains and still water at dawn, soft focus, one picture behind everything.",
+   "bg": "#31454d",
+   "accent": "#8fc0ae",
+   "text": "#f1f5f4"
+  }
+ },
+ {
+  "id": "glassday",
+  "title": "Glassmorphism poster",
+  "kind": "Poster",
+  "src": "media/templates/glassday.webp",
+  "w": 1000,
+  "h": 1333,
+  "colors": [
+   {
+    "hex": "#285689",
+    "share": 25
+   },
+   {
+    "hex": "#596bc1",
+    "share": 23
+   },
+   {
+    "hex": "#c37eb6",
+    "share": 13.9
+   },
+   {
+    "hex": "#053469",
+    "share": 13.4
+   },
+   {
+    "hex": "#f8f8fc",
+    "share": 7.5
+   },
+   {
+    "hex": "#5898c7",
+    "share": 7
+   },
+   {
+    "hex": "#021638",
+    "share": 5.7
+   },
+   {
+    "hex": "#dacae4",
+    "share": 4.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Bebas Neue",
+    "weight": "400",
+    "note": "Tall condensed capitals, very large, line height about 1.",
+    "text": "GLASS MORPHISM",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Figtree",
+    "weight": "400",
+    "note": "Line height about 1.5. Small titles in widely spaced capitals.",
+    "text": "LIGHT BLUR DEPTH",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 20,
+   "btn": 999,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 120,
+   "mood": "Dreamy and clear; deep blue melting into pink dusk.",
+   "layout": "Poster: giant condensed title on the left, overlapping glass cards below it, a numbered column on the right, a thin strip at the bottom.",
+   "icons": "Simple white line icons inside round glass discs.",
+   "light": "Mountains and water at dusk, blurred behind the glass, light catching the edges.",
+   "bg": "#13265c",
+   "accent": "#f0a3c8",
+   "text": "#ffffff"
+  }
+ },
+ {
+  "id": "luxemood",
+  "title": "Luxury UI moodboard",
+  "kind": "UI kit",
+  "src": "media/templates/luxemood.webp",
+  "w": 1000,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#faf2eb",
+    "share": 67.1
+   },
+   {
+    "hex": "#cab8a6",
+    "share": 13.2
+   },
+   {
+    "hex": "#86684a",
+    "share": 6.7
+   },
+   {
+    "hex": "#ab9379",
+    "share": 6.5
+   },
+   {
+    "hex": "#181615",
+    "share": 3.3
+   },
+   {
+    "hex": "#54381c",
+    "share": 3.3
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Playfair Display",
+    "weight": "400",
+    "note": "The picture names Playfair Display. Sentence case, tight tracking, line height about 1.05.",
+    "text": "Design beyond ordinary.",
+    "sure": "high"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter",
+    "weight": "400",
+    "note": "The picture names Inter. Line height about 1.6. Small titles in spaced capitals.",
+    "text": "EXPLORE COLLECTION",
+    "sure": "high"
+   }
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 4,
+   "button": "light",
+   "surface": "flat",
+   "line": "light",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Timeless and refined; warm cream with brown and black.",
+   "layout": "Tall title column on the left, then a grid of thin bordered cards: hero, product, numbers, profile, colours and small banners.",
+   "icons": "Fine brown line icons, one small four point star.",
+   "light": "Soft window light and long shadows, all in beige tones, ceramics, linen and stone.",
+   "bg": "#f8f3ed",
+   "accent": "#8b6f4e",
+   "text": "#1c1c1c"
+  }
+ },
+ {
+  "id": "aurorakit",
+  "title": "Aurora brand kit",
+  "kind": "Brand kit",
+  "src": "media/templates/aurorakit.webp",
+  "w": 1000,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#ece8e5",
+    "share": 58.3
+   },
+   {
+    "hex": "#151515",
+    "share": 17.4
+   },
+   {
+    "hex": "#c5bcb4",
+    "share": 11
+   },
+   {
+    "hex": "#bd915c",
+    "share": 4.9
+   },
+   {
+    "hex": "#956a3a",
+    "share": 3.7
+   },
+   {
+    "hex": "#383633",
+    "share": 2.9
+   },
+   {
+    "hex": "#684927",
+    "share": 1.9
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Playfair Display",
+    "weight": "400",
+    "note": "The picture names Playfair Display. Wide capitals, thin and elegant.",
+    "text": "BRAND KITS IDEAS",
+    "sure": "high"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Montserrat",
+    "weight": "400",
+    "note": "The picture names Montserrat. Widely spaced capitals, line height about 1.7.",
+    "text": "CREATIVE STUDIO",
+    "sure": "high"
+   }
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 4,
+   "button": "light",
+   "surface": "flat",
+   "line": "light",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Elegant and consistent; off white, black and soft gold.",
+   "layout": "Wide title with one picture breaking the corner, then a grid of white and black cards, closing with a black strip.",
+   "icons": "One gold star mark, repeated as logo, pattern and small icon.",
+   "light": "Seen from above in soft daylight, neutral props, one black surface for contrast.",
+   "bg": "#f3f0ec",
+   "accent": "#b89a7a",
+   "text": "#0e0e10"
+  }
+ },
+ {
   "id": "volt",
   "title": "Neon activewear shop",
   "kind": "Sportswear shop",
