@@ -322,5 +322,6 @@ ${said(o.note, o.qa)}`;
   let askedText; const readyText = () => (askedText ??= (async () => { try { return await window.claude?.use('sample') || null; } catch { return null; } })());
   const whyText = (e, pic) => (pic ? why(e) : e?.code === 'refused' ? 'Claude رفض هذا المشروع. اكتبه بكلام ثاني وجرّب مرة ثانية.' : why(e));
   const TYPE = /^image\//;
-  return { SIZES, MOODS, LANGS, questions, readQuestions, plan, film, TYPE, KINDS, LOOKS, TAKES, build, review, correct, closeUps, like, clean, shrink, ready, readyText, why, whyText };
+  const OPUS = { model: 'claude-opus-5-6', modelTier: 'complex' };   // the model for everything: reading pictures, questions, plans, prompts
+  return { OPUS, SIZES, MOODS, LANGS, questions, readQuestions, plan, film, TYPE, KINDS, LOOKS, TAKES, build, review, correct, closeUps, like, clean, shrink, ready, readyText, why, whyText };
 })();

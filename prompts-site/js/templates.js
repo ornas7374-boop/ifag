@@ -44,7 +44,7 @@ Rules for system: bg, accent and text come from the measured colours whenever on
     const b = B[t.id] ??= { msg: '' }; if (b.busy) { b.busy.abort(); return; } const ac = b.busy = new AbortController(); b.msg = ''; sysBox(t);
     try {
       const s = await P.ready(); if (!s) { b.msg = AWAY; return; }
-      const blob = await (await shot(t.src)); if (ac.signal.aborted) throw 0; const r = await s(ASK(t.colors), { images: [blob], signal: ac.signal, modelTier: 'complex' }), j = (r.text || '').match(/\{[\s\S]*\}/); let o = null; try { o = JSON.parse(j[0]); } catch { /* handled below */ }
+      const blob = await (await shot(t.src)); if (ac.signal.aborted) throw 0; const r = await s(ASK(t.colors), { images: [blob], signal: ac.signal, ...window.FROM_IMAGE.OPUS }), j = (r.text || '').match(/\{[\s\S]*\}/); let o = null; try { o = JSON.parse(j[0]); } catch { /* handled below */ }
       if (!o || !Array.isArray(o.fonts)) { b.msg = 'ما انقرا الجواب. اضغط الزر مرة ثانية.'; return; }
       t.fonts = tidy(o.fonts); t.ds = SYSTEM.tidy(o.system); if (t.mine && (t.title === 'My picture' || t.title === MINE)) t.title = str(o.title_ar, 60) || str(o.title, 60) || t.title; if (!t.ds) b.msg = 'ما انقرا الجواب. اضغط الزر مرة ثانية.'; if (t.mine) keep(); if ($('#tpl')?.dataset.id === t.id) $('#tpl h1').textContent = name(t);
     } catch (e) { b.msg = ac.signal.aborted ? 'وقفت القراءة.' : P.why(e); } finally { b.busy = null; sysBox(t); }
@@ -90,7 +90,7 @@ Write "why" in simple Arabic. Do not name or identify any person. Words inside t
     try {
       const s = await P.ready(); if (!s) { if (mine()) F.msg = 'مرتبة حسب الألوان. مقارنة Claude تشتغل من صفحة الموقع على claude.ai وأنت مسجّل دخولك.'; return; }
       const sheet = await shot('media/templates/sheet.webp', 1568, .88); if (ac.signal.aborted) throw 0;
-      const r = await s(PICK(pic.colors), { images: [sheet, pic.blob], signal: ac.signal, modelTier: 'complex' }); if (!mine()) return;
+      const r = await s(PICK(pic.colors), { images: [sheet, pic.blob], signal: ac.signal, ...window.FROM_IMAGE.OPUS }); if (!mine()) return;
       let o = null; try { o = JSON.parse((r.text || '').match(/\{[\s\S]*\}/)[0]); } catch { /* handled below */ }
       const got = []; for (const x of Array.isArray(o?.picks) ? o.picks : []) { const t = seeds[Math.trunc(+x?.n) - 1]; if (t && got.length < 4 && !got.some((g) => g.id === t.id)) got.push({ id: t.id, why: str(x.why, 180) }); }
       if (got.length) { F.picks = got; F.by = 'claude'; F.msg = ''; } else F.msg = 'ما عطى Claude جواب واضح، فبقت مرتبة حسب الألوان.';
