@@ -1,5 +1,369 @@
 [
  {
+  "id": "luxora",
+  "title": "Luxora furniture shop",
+  "kind": "Furniture shop",
+  "src": "media/templates/luxora.webp",
+  "w": 1000,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#1b1713",
+    "share": 37.9
+   },
+   {
+    "hex": "#473629",
+    "share": 28.9
+   },
+   {
+    "hex": "#796557",
+    "share": 12.4
+   },
+   {
+    "hex": "#aaa7a6",
+    "share": 6.8
+   },
+   {
+    "hex": "#f7d6a9",
+    "share": 6.4
+   },
+   {
+    "hex": "#aa835a",
+    "share": 6.3
+   },
+   {
+    "hex": "#e2a65c",
+    "share": 1.4
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Figtree",
+    "weight": "500",
+    "note": "Sentence case, second line in gold italic, line height about 1.1.",
+    "text": "Elevate Your",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Figtree",
+    "weight": "400",
+    "note": "Line height about 1.5. Small titles in widely spaced capitals.",
+    "text": "Shop Collection",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 999,
+   "button": "solid",
+   "surface": "flat",
+   "line": "accent",
+   "space": "normal",
+   "h1": 56,
+   "mood": "Warm, polished and welcoming; dark brown with soft gold light.",
+   "layout": "Headline left over a wide picture, three promises, a row of category tiles, picture beside text, four product cards, then a wide closing banner.",
+   "icons": "Thin gold line icons.",
+   "light": "Warm lamp light in a dark setting, soft gold glow on the edges.",
+   "bg": "#1b1713",
+   "accent": "#f0bd74",
+   "text": "#f7f2ec"
+  }
+ },
+ {
+  "id": "haven",
+  "title": "Haven Realty night homes",
+  "kind": "Real estate site",
+  "src": "media/templates/haven.webp",
+  "w": 988,
+  "h": 1461,
+  "colors": [
+   {
+    "hex": "#030a17",
+    "share": 43
+   },
+   {
+    "hex": "#252b37",
+    "share": 33.6
+   },
+   {
+    "hex": "#673818",
+    "share": 5.7
+   },
+   {
+    "hex": "#a8885c",
+    "share": 5.6
+   },
+   {
+    "hex": "#586da3",
+    "share": 5.1
+   },
+   {
+    "hex": "#364978",
+    "share": 4.7
+   },
+   {
+    "hex": "#c7bab8",
+    "share": 1.8
+   },
+   {
+    "hex": "#e5e7ea",
+    "share": 0.6
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Newsreader",
+    "weight": "400",
+    "note": "Large and light, tight tracking, one word or line in gold.",
+    "text": "Find your place",
+    "sure": "low"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Hanken Grotesk",
+    "weight": "400",
+    "note": "Line height about 1.6. Small gold titles in spaced capitals.",
+    "text": "Explore Properties",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 16,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 80,
+   "mood": "Exclusive and calm; midnight blue with muted gold.",
+   "layout": "Tall headline on the left with one glass card on the right, a wide search bar, four picture cards, then four short reasons.",
+   "icons": "Thin gold line icons and arrows in circles.",
+   "light": "Blue hour, with small warm lights against the dark.",
+   "bg": "#030a17",
+   "accent": "#c49a5e",
+   "text": "#f8f5f0"
+  }
+ },
+ {
+  "id": "altai",
+  "title": "Altai Ridge presentation",
+  "kind": "Presentation",
+  "src": "media/templates/altai.webp",
+  "w": 1000,
+  "h": 1757,
+  "colors": [
+   {
+    "hex": "#171918",
+    "share": 50.4
+   },
+   {
+    "hex": "#384548",
+    "share": 26.7
+   },
+   {
+    "hex": "#4d6672",
+    "share": 9.2
+   },
+   {
+    "hex": "#979998",
+    "share": 8
+   },
+   {
+    "hex": "#adc2cb",
+    "share": 3
+   },
+   {
+    "hex": "#86683b",
+    "share": 1.3
+   },
+   {
+    "hex": "#dcedf1",
+    "share": 1.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Jost",
+    "weight": "400",
+    "note": "Wide geometric letters, very large, lines stepped to the side. Has Cyrillic.",
+    "text": "ALTAI RIDGE",
+    "sure": "low"
+   },
+   {
+    "role": "Text",
+    "name": "Jost",
+    "weight": "400",
+    "note": "Small, line height about 1.25.",
+    "text": "Classic Flow",
+    "sure": "low"
+   }
+  ],
+  "ds": {
+   "card": 8,
+   "btn": 8,
+   "button": "light",
+   "surface": "glass",
+   "line": "light",
+   "space": "normal",
+   "h1": 96,
+   "mood": "Moody and grand; misty grey green with one tiny lime spark.",
+   "layout": "Wide rounded panels: a giant stepped name over the main picture, then numbers, numbered columns and large faded words behind text.",
+   "icons": "Small arrows in white circles and lime dots.",
+   "light": "Overcast and misty, low contrast, cold greens and greys.",
+   "bg": "#141414",
+   "accent": "#b9e02c",
+   "text": "#f2f3f1"
+  }
+ },
+ {
+  "id": "surreal",
+  "title": "Surrealist UI kit",
+  "kind": "UI kit",
+  "src": "media/templates/surreal.webp",
+  "w": 848,
+  "h": 1264,
+  "colors": [
+   {
+    "hex": "#3d4349",
+    "share": 40.4
+   },
+   {
+    "hex": "#656c73",
+    "share": 28.4
+   },
+   {
+    "hex": "#15191d",
+    "share": 22.5
+   },
+   {
+    "hex": "#b6867a",
+    "share": 5.9
+   },
+   {
+    "hex": "#e5b7aa",
+    "share": 2.4
+   },
+   {
+    "hex": "#fde4d7",
+    "share": 0.4
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Barlow Semi Condensed",
+    "weight": "500",
+    "note": "Condensed capitals in pale copper.",
+    "text": "FOUNDATIONS",
+    "sure": "low"
+   },
+   {
+    "role": "Labels and body",
+    "name": "Barlow Semi Condensed",
+    "weight": "400",
+    "note": "Small labels in capitals, text in sentence case.",
+    "text": "Enter your dreams",
+    "sure": "low"
+   }
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 8,
+   "button": "outline",
+   "surface": "plate",
+   "line": "accent",
+   "space": "normal",
+   "h1": 40,
+   "mood": "Dreamlike and tactile; smoky slate with glowing copper.",
+   "layout": "Large titled panels stacked one under the other, each split into small groups, edges that seem to melt.",
+   "icons": "Copper line icons, 1.5 px stroke.",
+   "light": "Soft studio light with a copper glow along the edges.",
+   "bg": "#14171c",
+   "accent": "#e9b09c",
+   "text": "#f3e4de"
+  }
+ },
+ {
+  "id": "sunset",
+  "title": "Sunset mountain widgets",
+  "kind": "Widget set",
+  "src": "media/templates/sunset.webp",
+  "w": 626,
+  "h": 626,
+  "colors": [
+   {
+    "hex": "#282937",
+    "share": 39.7
+   },
+   {
+    "hex": "#585668",
+    "share": 21.2
+   },
+   {
+    "hex": "#0a0b15",
+    "share": 10.7
+   },
+   {
+    "hex": "#9a6686",
+    "share": 9.4
+   },
+   {
+    "hex": "#a8aab4",
+    "share": 7.8
+   },
+   {
+    "hex": "#d46954",
+    "share": 3.9
+   },
+   {
+    "hex": "#f3a37d",
+    "share": 3.9
+   },
+   {
+    "hex": "#fad5b8",
+    "share": 3.4
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Titles",
+    "name": "Montserrat",
+    "weight": "600",
+    "note": "Small titles. The letters in the picture are not real words, so this is a guess.",
+    "text": "Titles",
+    "sure": "low"
+   },
+   {
+    "role": "Labels",
+    "name": "Montserrat",
+    "weight": "400",
+    "note": "Very small labels.",
+    "text": "Labels",
+    "sure": "low"
+   }
+  ],
+  "ds": {
+   "card": 14,
+   "btn": 999,
+   "button": "solid",
+   "surface": "flat",
+   "line": "none",
+   "space": "tight",
+   "h1": 32,
+   "mood": "Peaceful and dusky; plum and slate with peach light.",
+   "layout": "Many small tiles of different sizes packed around one large picture, with a long slider and a graph at the bottom.",
+   "icons": "Small peach icons in round keys.",
+   "light": "Sunset light, soft gradients from peach to plum.",
+   "bg": "#2a2838",
+   "accent": "#f0986c",
+   "text": "#fbe3d6"
+  }
+ },
+ {
   "id": "turbine",
   "title": "Turbine live energy",
   "kind": "Energy platform",
