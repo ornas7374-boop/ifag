@@ -1,5 +1,69 @@
 [
  {
+  "id": "qumash",
+  "title": "Qumash: Pictures That Move Like Cloth",
+  "cat": "Studio",
+  "section": "Web app",
+  "builds": "Cloth gallery with your own pictures",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/G1uKRqzCa3ZUWhNVYaTrmi",
+  "rec": "qumash",
+  "desc": "Pictures printed on real cloth hang from clips over a wet floor. They swing, answer the pointer, take a gust of wind, and you can hang your own picture and save a film.",
+  "stack": [
+   "Three.js",
+   "JavaScript",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "dolab",
+  "title": "Dolab: A Shop That Is One Rail",
+  "cat": "Product",
+  "section": "Store",
+  "builds": "3D clothes rail with a working bag",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/JrZ8w1BK9ZPzKs4NwRdfoe",
+  "rec": "dolab",
+  "desc": "Twenty-four garments hang on one rail. Drag it, take a piece down, turn it, pick colour and size, and it flies into the bag.",
+  "stack": [
+   "Three.js",
+   "Blender",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "ramla",
+  "title": "Ramla: Drive Through a Small Desert",
+  "cat": "Studio",
+  "section": "Web app",
+  "builds": "Driveable 3D world with a trip planner",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/7eEkeZN5ctXZcQ99NMgmLV",
+  "rec": "ramla",
+  "desc": "A jeep, six camping stops and three times of day. Drive between them, pour the coffee, look up at the stars, and collect the stops into one trip.",
+  "stack": [
+   "Three.js",
+   "Web Audio",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "nightlot",
+  "title": "Nightlot: A Car Lot at Dusk",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film with a car finder and a drag race",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/5fEcmNkKoDaSC33R5obgaV",
+  "rec": "nightlot",
+  "desc": "The camera flies into a used car lot, walks round three cars and sits inside them. Then a vault picks your car, two of them race, and a calculator shows the monthly price.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
   "id": "sadim",
   "title": "Sadim One: A Sprayer Cut Out of Stone",
   "cat": "Product",
