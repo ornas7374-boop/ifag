@@ -186,11 +186,12 @@
     if (innerWidth < 1000) $('#out').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     try {
       const s = await P.ready(); if (!s) { W.msg = AWAY; return; }
-      let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take), { images: [p.blob], signal: ac.signal, modelTier: W.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
+      const near = kind === 'website' ? await P.closeUps(p, ((await s.limits().catch(() => null))?.images?.maxCount || 1) - 1) : [], images = [p.blob, ...near]; if (ac.signal.aborted) throw 0;
+      let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take, near.length), { images, signal: ac.signal, modelTier: W.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
       let out = P.clean(r.text || ''); if (!out) throw new Error('empty');
       if (kind === 'website' && !r.truncated) {   // second look, corrections only. Whatever happens here, the written prompt stays
         out = out.replace(/## BUILD RULES[\s\S]*$/, '').trim(); W.text = out; W.check = true; show();
-        try { const c = await s(P.review(out, W.note.trim()), { images: [p.blob], signal: ac.signal, modelTier: W.light ? 'default' : 'complex' }), f = P.correct(out, c.text || ''); out = f.t; W.msg = f.n ? `راجعه Claude على صورتك وصلّح ${f.n === 1 ? 'شي واحد' : f.n === 2 ? 'شيئين' : f.n < 11 ? `${f.n} أشياء` : `${f.n} شي`}.` : 'راجعه Claude على صورتك.'; } catch { W.msg = ac.signal.aborted ? 'وقفت المراجعة. البرومت قدامك كامل بدونها.' : 'البرومت كامل، بس المراجعة ما كملت.'; }
+        try { const c = await s(P.review(out, W.note.trim(), near.length), { images, signal: ac.signal, modelTier: W.light ? 'default' : 'complex' }), f = P.correct(out, c.text || ''); out = f.t; W.msg = f.n ? `راجعه Claude على صورتك وصلّح ${f.n === 1 ? 'شي واحد' : f.n === 2 ? 'شيئين' : f.n < 11 ? `${f.n} أشياء` : `${f.n} شي`}.` : 'راجعه Claude على صورتك.'; } catch { W.msg = ac.signal.aborted ? 'وقفت المراجعة. البرومت قدامك كامل بدونها.' : 'البرومت كامل، بس المراجعة ما كملت.'; }
       }
       W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; store.set('image', { kind, take, done: W.done }); W.light = false;
     } catch (e) {
