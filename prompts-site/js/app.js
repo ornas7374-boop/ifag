@@ -109,7 +109,7 @@
       <label class="drop" id="drop"><input id="file" type="file" accept="image/*" class="sr"><span id="dropin"></span></label>
       <fieldset><legend>وش تبي البرومت يسوي؟</legend><div class="kinds">${Object.entries(P.KINDS).map(([k, v]) => `<label><input class="sr" type="radio" name="kind" value="${k}"${k === W.kind ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <label class="note" for="note">تبي تغيّر أو تضيف شي؟ <i>اختياري</i></label><textarea id="note" rows="2" maxlength="600" dir="auto" placeholder="مثال: خله لمتجر قهوة اسمه دلة"></textarea>
-      <button class="white" id="goimg" type="submit"></button><p class="msg" id="msg" role="status"></p></form>
+      ${brainPick()}<button class="white" id="goimg" type="submit"></button><p class="msg" id="msg" role="status"></p></form>
       <section class="out" id="out" aria-label="البرومت المقترح"></section></div></div>`;
     const f = $('#file'), d = $('#drop'), note = $('#note'); note.value = W.note; note.oninput = () => { W.note = note.value; };
     f.onchange = () => { if (f.files[0]) take(f.files[0]); f.value = ''; };
@@ -143,6 +143,13 @@
 
   /* ---------- the same site for the visitor's own project ---------- */
   const LK = {}, AWAY = 'الكتابة تشتغل من صفحة الموقع على claude.ai وأنت مسجّل دخولك.';
+  // which Claude writes the prompts: the visitor's choice, kept for next time. If the account does not have it, Claude's own pick answers
+  const BRAINS = { opus: { n: 'Opus 5.6', hint: 'الأقوى، ياخذ وقت واستخدام أكثر', id: 'claude-opus-5-6', tier: 'complex' }, sonnet: { n: 'Sonnet 5.6', hint: 'أسرع وأخف على حدّك', id: 'claude-sonnet-5-6', tier: 'default' } };
+  let brain = Object.hasOwn(BRAINS, store.get('brain', '')) ? store.get('brain', '') : 'opus';
+  const brainPick = () => `<fieldset data-brain><legend>مين يكتب البرومت؟</legend><div class="kinds two">${Object.entries(BRAINS).map(([k, v]) => `<label><input class="sr" type="radio" name="brain" value="${k}"${k === brain ? ' checked' : ''}><span><b><bdi>${v.n}</bdi></b>${v.hint}</span></label>`).join('')}</div></fieldset>`;
+  const useBrain = (light) => { const b = BRAINS[light ? 'sonnet' : brain]; return { model: b.id, modelTier: b.tier }; };
+  const wrote = (a) => { const b = Object.values(BRAINS).find((x) => x.id === a?.modelApplied); return b ? `كتبه ${b.n}.` : 'الموديل اللي اخترته ما رد، فكتبه موديل ثاني من Claude.'; };
+  main.addEventListener('change', (e) => { if (e.target.name === 'brain' && Object.hasOwn(BRAINS, e.target.value)) { brain = e.target.value; store.set('brain', brain); } });
   const lk = (id) => (LK[id] ??= (() => { const o = store.get('like-' + id, null) || {}, str = (x) => (typeof x === 'string' ? x : ''); return { note: str(o.note), look: P.LOOKS[o.look] ? o.look : 'same', take: P.TAKES[o.take] ? o.take : 'idea', done: str(o.done), text: '', busy: null, msg: '', pic: null }; })());
   function likeForm(s) {
     const L = lk(s.id), box = $('#like'); box.dataset.id = s.id;
@@ -151,7 +158,7 @@
       <div class="note" id="piclab">صورة تعجبك، أو صورة منتجك <i>اختياري</i></div><div class="addpic"><label class="drop mini"><input type="file" accept="image/*" class="sr" aria-labelledby="piclab"><span class="dropin"></span></label><button class="ghost" type="button" data-nopic hidden>احذف الصورة</button></div>
       <fieldset data-take hidden><legend>وش ياخذ من الصورة؟</legend><div class="kinds two">${Object.entries(P.TAKES).map(([k, v]) => `<label><input class="sr" type="radio" name="take" value="${k}"${k === L.take ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <fieldset><legend>قد إيش يكون قريب من الأصل؟</legend><div class="kinds">${Object.entries(P.LOOKS).map(([k, v]) => `<label><input class="sr" type="radio" name="look" value="${k}"${k === L.look ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
-      <button class="white go" type="submit"></button><p class="msg" role="status"></p></form><section class="out" aria-label="البرومت المقترح"></section></div>`;
+      ${brainPick()}<button class="white go" type="submit"></button><p class="msg" role="status"></p></form><section class="out" aria-label="البرومت المقترح"></section></div>`;
     const n = $('#project'); n.value = L.note; n.oninput = () => { L.note = n.value; likeFace(s.id); }; $$('[name=look]', box).forEach((x) => { x.onchange = () => { L.look = x.value; }; }); $$('[name=take]', box).forEach((x) => { x.onchange = () => { L.take = x.value; }; });
     $('form', box).onsubmit = (e) => { e.preventDefault(); L.busy ? L.busy.abort() : likeWrite(s); };
     const f = $('[type=file]', box), d = $('.drop', box); f.onchange = () => { if (f.files[0]) likeTake(s.id, f.files[0]); f.value = ''; };
@@ -173,9 +180,9 @@
     if (innerWidth < 1000) $('.out', mine(s.id)).scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     try {
       const f = await P.readyText(); if (!f) { L.msg = AWAY; return; } if (pic && !await P.ready()) throw { code: 'images_unavailable' };
-      let t0 = 0; const r = await f(P.like(s, look, project, !!pic, take), { ...(pic && { images: [pic.blob] }), signal: ac.signal, cache: false, modelTier: L.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; L.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; likeShow(s.id); } } });
+      let t0 = 0; const r = await f(P.like(s, look, project, !!pic, take), { ...(pic && { images: [pic.blob] }), signal: ac.signal, cache: false, ...useBrain(L.light), onText: ({ text }) => { if (ac.signal.aborted) return; L.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; likeShow(s.id); } } });
       const out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
-      L.done = `${out}\n\n${RULES}\n`; L.light = false; if (r.truncated) L.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; store.set('like-' + s.id, { note: L.note, look, take, done: L.done });
+      L.done = `${out}\n\n${RULES}\n`; L.light = false; L.msg = wrote(r); if (r.truncated) L.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; store.set('like-' + s.id, { note: L.note, look, take, done: L.done });
     } catch (e) {
       L.msg = ac.signal.aborted ? 'وقفت الكتابة.' : P.whyText(e, pic);
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { L.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { L.done = half + '\n'; L.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
@@ -187,12 +194,13 @@
     try {
       const s = await P.ready(); if (!s) { W.msg = AWAY; return; }
       const near = kind === 'website' ? await P.closeUps(p, ((await s.limits().catch(() => null))?.images?.maxCount || 1) - 1) : [], images = [p.blob, ...near]; if (ac.signal.aborted) throw 0;
-      let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take, near.length), { images, signal: ac.signal, modelTier: W.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
+      let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take, near.length), { images, signal: ac.signal, ...useBrain(W.light), onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
       let out = P.clean(r.text || ''); if (!out) throw new Error('empty');
       if (kind === 'website' && !r.truncated) {   // second look, corrections only. Whatever happens here, the written prompt stays
         out = out.replace(/## BUILD RULES[\s\S]*$/, '').trim(); W.text = out; W.check = true; show();
-        try { const c = await s(P.review(out, W.note.trim(), near.length), { images, signal: ac.signal, modelTier: W.light ? 'default' : 'complex' }), f = P.correct(out, c.text || ''); out = f.t; W.msg = f.n ? `راجعه Claude على صورتك وصلّح ${f.n === 1 ? 'شي واحد' : f.n === 2 ? 'شيئين' : f.n < 11 ? `${f.n} أشياء` : `${f.n} شي`}.` : 'راجعه Claude على صورتك.'; } catch { W.msg = ac.signal.aborted ? 'وقفت المراجعة. البرومت قدامك كامل بدونها.' : 'البرومت كامل، بس المراجعة ما كملت.'; }
+        try { const c = await s(P.review(out, W.note.trim(), near.length), { images, signal: ac.signal, ...useBrain(W.light) }), f = P.correct(out, c.text || ''); out = f.t; W.msg = f.n ? `راجعه Claude على صورتك وصلّح ${f.n === 1 ? 'شي واحد' : f.n === 2 ? 'شيئين' : f.n < 11 ? `${f.n} أشياء` : `${f.n} شي`}.` : 'راجعه Claude على صورتك.'; } catch { W.msg = ac.signal.aborted ? 'وقفت المراجعة. البرومت قدامك كامل بدونها.' : 'البرومت كامل، بس المراجعة ما كملت.'; }
       }
+      W.msg = `${wrote(r)} ${W.msg}`.trim();
       W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; store.set('image', { kind, take, done: W.done }); W.light = false;
     } catch (e) {
       W.msg = ac.signal.aborted ? 'وقفت الكتابة.' : P.why(e);
@@ -209,7 +217,7 @@
     main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>عندك فكرة موقع <bdi>3D</bdi>؟</h1><p class="desc">اكتبها بكلامك. <bdi>Claude</bdi> يسألك كم سؤال عشان يفهم وش تبي بالضبط، وبعدها يكتب الخطة والبرومت.</p>
       <label class="note" for="idea">فكرتك</label><textarea id="idea" rows="3" maxlength="1000" dir="auto" placeholder="مثال: محل عطور اسمه سديم، أبغى الزجاجة تطلع من الرمل، والزائر يختار العطر ويطلبه"></textarea>
       ${pick('size', 'طول الموقع', P.SIZES, 'two')}${pick('mood', 'الجو', P.MOODS, 'two')}${pick('lang', 'كلام الموقع', P.LANGS, 'two')}
-      <button class="white go" type="submit"></button><button class="ghost direct" type="button">اكتب على طول بدون أسئلة</button><p class="msg" role="status"></p></form>
+      ${brainPick()}<button class="white go" type="submit"></button><button class="ghost direct" type="button">اكتب على طول بدون أسئلة</button><p class="msg" role="status"></p></form>
       <div class="outs"><section class="out" id="askout" aria-label="الأسئلة"></section><section class="out" id="planout" aria-label="الخطة"></section><section class="out" id="ideaout" aria-label="البرومت"></section></div></div></div>`;
     const n = $('#idea'); n.value = D.note; n.oninput = () => { D.note = n.value; ideaFace(); };
     ['size', 'mood', 'lang'].forEach((k) => $$(`[name=${k}]`).forEach((x) => { x.onchange = () => { D[k] = x.value; }; }));
@@ -257,13 +265,13 @@
     const note = D.note.trim(); if (D.busy || note.length < 5) return; const o = { note, size: D.size, mood: D.mood, lang: D.lang, qa: answers() }, ac = D.busy = new AbortController(), was = { plan: D.plan, site: D.site, done: D.done };
     D.text = D.msg = D.plan = D.done = D.site = ''; D.step = 1; askShow(true); ideaFace(); ideaShow(); if (innerWidth < 1000 || D.qs.length) $(innerWidth < 1000 ? '#planout' : '#askout').scrollIntoView({ block: innerWidth < 1000 ? 'start' : 'center', behavior: calm.matches ? 'auto' : 'smooth' });
     const keep = ideaSave, tidy = (t) => P.clean(t).replace(/^\s*SITE:?[^\n]*(\n|$)/i, '').trim();
-    const ask = async (f, text, fix) => { let t0 = 0; return f(text, { signal: ac.signal, cache: false, modelTier: D.light ? 'default' : 'complex', onText: ({ text: x }) => { if (ac.signal.aborted) return; D.text = fix(x); const n = performance.now(); if (n - t0 > 160) { t0 = n; ideaShow(); } } }); };
+    const ask = async (f, text, fix) => { let t0 = 0; return f(text, { signal: ac.signal, cache: false, ...useBrain(D.light), onText: ({ text: x }) => { if (ac.signal.aborted) return; D.text = fix(x); const n = performance.now(); if (n - t0 > 160) { t0 = n; ideaShow(); } } }); };
     try {
       const f = await P.readyText(); if (!f) { D.msg = AWAY; return; }
       const a = await ask(f, P.plan(o, S), tidy), raw = P.clean(a.text || ''), p = tidy(raw); if (!p) throw { code: 'empty_completion' };
       D.site = by((raw.match(/^\s*SITE:?\s*[<`"]?([\w-]+)/i) || [])[1])?.id || ''; D.plan = p; D.done = ''; D.text = ''; D.step = 2; keep(); ideaShow();
       const r = await ask(f, P.film(o, p, by(D.site) || S[0]), P.clean), out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
-      D.done = `${out}\n\n${RULES}\n`; D.light = false; if (r.truncated) D.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; keep();
+      D.done = `${out}\n\n${RULES}\n`; D.light = false; D.msg = wrote(r); if (r.truncated) D.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; keep();
     } catch (e) {
       D.msg = ac.signal.aborted ? 'وقفت الكتابة.' : e?.code === 'refused' ? 'Claude رفض هذه الفكرة. اكتبها بكلام ثاني وجرّب مرة ثانية.' : P.why(e);
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { D.light = true; const half = P.clean(e?.text || ''); if (D.step === 2 && half.length > 400) { D.done = half + '\n'; D.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
