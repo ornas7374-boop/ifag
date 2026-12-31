@@ -100,7 +100,7 @@ Write "why" in simple Arabic. Do not name or identify any person. Words inside t
   const hit = (t, q) => { const x = AR.plain(`${name(t)} ${kind(t)} ${t.title} ${t.kind} ${t.ds?.mood_ar || ''} ${t.ds?.mood || ''}`); return AR.plain(q).split(/\s+/).filter(Boolean).every((w) => x.includes(w)); };
   function filter(q) {
     const w = $('#wall'); if (!w) return; const L = q ? all().filter((t) => hit(t, q)) : all(); $('#find').hidden = !!q; $('.allh').textContent = q ? `نتائج البحث: ${L.length}` : 'كل التمبلتات';
-    w.innerHTML = L.length ? `<ul class="grid wall">${L.map((t) => `<li>${card(t)}</li>`).join('')}</ul>` : `<p class="none">ما فيه تمبلت يطابق «${esc(q)}». جرّب كلمة ثانية، مثل قهوة أو سيارات، أو <a href="#templates" data-clear>شوف الكل</a>.</p>`; watch(w);
+    $('#found').textContent = q ? `نتائج البحث: ${L.length}` : ''; w.innerHTML = L.length ? `<ul class="grid wall">${L.map((t) => `<li>${card(t)}</li>`).join('')}</ul>` : `<p class="none">ما فيه تمبلت يطابق «${esc(q)}». جرّب كلمة ثانية، مثل قهوة أو سيارات، أو <a href="#templates" data-clear>شوف الكل</a>.</p>`; watch(w);
   }
   function list(q) {
     document.title = `تمبلت | ${NAME}`;
@@ -131,5 +131,5 @@ Write "why" in simple Arabic. Do not name or identify any person. Words inside t
     if (t.ds) { const r = SYSTEM.show($('.demo', s), t, jobs(t), name(t)); $('dl', s).innerHTML = r.factsAr.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''); }
     const rd = $('[data-read]', s); if (rd) rd.onclick = () => readFonts(t);
   }
-  return { list, filter, one, give, palette, load, count: () => all().length };
+  return { list, filter, one, hits: (q) => all().filter((t) => hit(t, q)).length, give, palette, load, count: () => all().length };
 };
