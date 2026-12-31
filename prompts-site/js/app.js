@@ -5,7 +5,6 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('nuskha-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('nuskha-' + k, JSON.stringify(v)); } catch { /* private mode: keep it for this visit only */ } } };
   let saved = store.get('saved', []), moving = store.get('moving', !calm.matches), query = '', gridY = 0, last = '';
-  const spot = {};   // where the visitor was on each list, so going back returns there
   if (!Array.isArray(saved)) saved = []; saved = saved.filter(by);
 
   const I = {
@@ -15,7 +14,7 @@
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h14v-3M13 5h6v6M19 5l-9 9"/></svg>',
     pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.500v12H3zM9.500 2H13v12H9.500z"/></svg>', play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.800 14 8 4 14.200z"/></svg>',
   };
-  let tt; const toast = (m) => { const t = $('.toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3500); };
+  let tt; const toast = (m) => { const t = $('.toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); };
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back to a selection */ }
     const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } a.remove(); return ok;
@@ -69,13 +68,11 @@
   function gallery(view) {
     const sv = view === 'saved'; let list = sv ? saved.map(by) : S; if (query) list = list.filter(match);
     main.innerHTML = `<div class="in">${tabs(sv ? '' : '3d')}<div class="top"><h1>${sv ? 'المواقع المحفوظة' : 'مواقع تتحرك، ومع كل موقع البرومت حقه'}</h1><div class="get"><a class="ghost" href="#image">${I.pic}اطلع برومت من صورتك</a>${moving ? '' : '<button class="ghost" type="button" data-move>شغّل المعاينات</button>'}</div></div><div id="list"></div></div>`;
-    fill(list, sv); document.title = sv ? `المحفوظ | ${NAME}` : NAME;
+    fill(list, sv); document.title = NAME;
   }
   function fill(list, sv) {
     const none = query ? `<p class="none">ما فيه موقع يطابق «${esc(query)}». جرّب اسم منتج أو خامة، أو <a href="#all" data-clear>شوف كل المواقع</a>.</p>` : `<p class="none">ما حفظت شي للحين. افتح أي موقع واضغط «حفظ» ويطلع هنا. <a href="#all">شوف كل المواقع</a>.</p>`;
-    $('#list').innerHTML = list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : none; watch($('#list'));
-    const n = query && !sv ? Q.hits(query) : 0; if (n) $('#list').insertAdjacentHTML(list.length ? 'beforeend' : 'afterbegin', `<p class="also"><a class="ghost" href="#templates">وفي خانة تمبلت: ${n}</a></p>`);
-    $('#found').textContent = query ? `نتائج البحث: ${list.length}` : '';
+    $('#list').innerHTML = list.length ? `<ul class="grid">${list.map(card).join('')}</ul>` : none; watch($('#list')); void sv;
   }
 
   function detail(s) {
@@ -88,7 +85,7 @@
       <div class="in5"><span>افتح في</span>${T.map((t) => `<a href="${t.u}" target="_blank" rel="noopener" data-tool="${t.n}" aria-label="انسخ البرومت وافتح ${t.n}" title="${t.n}"><svg viewBox="0 0 24 24" fill="${t.c}" aria-hidden="true"><path d="${t.d}"/></svg></a>`).join('')}</div>
       <button class="ghost" type="button" data-save aria-pressed="${on}">${I.mark}<span>${on ? 'محفوظ' : 'حفظ'}</span></button>
       <dl class="facts"><dt>النوع</dt><dd>${esc(A.section)}</dd><dt>وش يطلع لك</dt><dd>${esc(A.builds)}</dd><dt>الأدوات</dt><dd><bdi dir="ltr">${esc(s.stack.join(', '))}</bdi></dd><dt>تاريخ الإضافة</dt><dd>${AR.date(s.added)}</dd></dl></div></article>
-    <div class="stills" tabindex="0" aria-label="صور الموقع" role="group">${[1, 2, 3, 4].map((k) => `<img src="media/${s.id}-${k}.webp" alt="${esc(A.title)}، صورة ${k} من 4" width="1120" height="700" loading="lazy">`).join('')}</div>
+    <div class="stills" aria-label="صور الموقع" role="group">${[1, 2, 3, 4].map((k) => `<img src="media/${s.id}-${k}.webp" alt="${esc(A.title)}، صورة ${k} من 4" width="1120" height="700" loading="lazy">`).join('')}</div>
     <section class="like" id="like"></section>
     <section class="full"><div class="fh"><div><h2>البرومت كامل</h2><p>${s.words.toLocaleString('en')} كلمة، بالإنجليزي لأن أدوات الذكاء تفهمه أدق</p></div><button class="white" type="button" data-copy>انسخ البرومت</button></div><div class="doc" dir="ltr" lang="en">${doc(s.prompt)}</div></section>
     <section class="more"><h2>مواقع ثانية</h2><ul class="grid">${rel.map(card).join('')}</ul></section></div>`;
@@ -126,7 +123,7 @@
   function face() {
     if (!$('#mk')) return; const p = W.pic;
     $('#dropin').innerHTML = p ? `<img alt="صورتك" src="${p.url}"><em>غيّر الصورة</em>` : `${I.pic}<b>اختر صورة</b>أو اسحبها هنا، أو الصقها`; $('#drop').classList.toggle('has', !!p);
-    const b = $('#goimg'); b.textContent = W.busy ? 'وقّف' : W.text || W.done ? 'اكتب برومت جديد' : 'اكتب البرومت'; b.disabled = !p && !W.busy; $('#msg').textContent = W.msg || (b.disabled ? 'اختر صورة أول، وبعدها يشتغل الزر.' : ''); $('#msg').classList.toggle('hint', !W.msg);
+    const b = $('#goimg'); b.textContent = W.busy ? 'وقّف' : W.text || W.done ? 'اكتب برومت جديد' : 'اكتب البرومت'; b.disabled = !p && !W.busy; $('#msg').textContent = W.msg;
   }
   async function take(file) {
     if (W.busy) return; W.msg = '';
@@ -170,7 +167,7 @@
     likeFace(id); mine(id)?.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
   }
   const mine = (id) => { const b = $('#like'); return b && b.dataset.id === id ? b : null; };
-  function likeFace(id) { const b = mine(id), L = LK[id]; if (!b) return; const g = $('.go', b); g.textContent = L.busy ? 'وقّف' : L.done ? 'اكتب برومت جديد' : 'اكتب البرومت'; g.disabled = !L.busy && !L.pic && L.note.trim().length < 3; $('.msg', b).textContent = L.msg || (g.disabled ? 'اكتب مشروعك أو أضف صورة، وبعدها يشتغل الزر.' : ''); $('.msg', b).classList.toggle('hint', !L.msg);
+  function likeFace(id) { const b = mine(id), L = LK[id]; if (!b) return; const g = $('.go', b); g.textContent = L.busy ? 'وقّف' : L.done ? 'اكتب برومت جديد' : 'اكتب البرومت'; g.disabled = !L.busy && !L.pic && L.note.trim().length < 3; $('.msg', b).textContent = L.msg;
     $('[data-nopic]', b).hidden = $('[data-take]', b).hidden = !L.pic; $('.drop', b).classList.toggle('has', !!L.pic); const i = $('.dropin', b), u = L.pic?.url || ''; if (i.dataset.u !== u || !i.innerHTML) { i.dataset.u = u; i.innerHTML = u ? `<img alt="صورتك" src="${u}"><em>غيّر الصورة</em>` : `${I.pic}<b>أضف صورة</b>`; } }
   function likeShow(id) { const b = mine(id), L = LK[id]; if (b) result($('.out', b), { t: L.busy ? L.text : L.done, busy: L.busy, tools: true, wait: L.pic ? 'يشوف صورتك' : 'يكتبه لمشروعك' }); }
   async function likeWrite(s) {
@@ -212,9 +209,9 @@
   /* ---------- moving between pages ---------- */
   const here = () => { let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; } return h === 'main' ? last || 'all' : h || 'all'; };
   function route(first) {
-    const h = here(), s = by(h); if (h === last) return; const side = h === 'image' || tpl(h), back = (by(last) || last === 'image' || tpl(last)) && !s; eye.disconnect(); shut(); if (last === 'templates') spot.templates = scrollY; const again = h === 'templates' && last.startsWith('template/');
-    if (s || side) { if (last && !by(last) && last !== 'image' && !tpl(last)) gridY = scrollY; s ? detail(s) : h === 'image' ? fromImage() : h === 'templates' ? Q.list(query) : Q.one(h.slice(9)); scrollTo(0, again ? spot.templates || 0 : 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
-    if (!s && !side) from = h; last = h; const kp = $('.keep'); h === 'saved' ? kp.setAttribute('aria-current', 'page') : kp.removeAttribute('aria-current'); if (!first) main.focus({ preventScroll: true });
+    const h = here(), s = by(h); if (h === last) return; const side = h === 'image' || tpl(h), back = (by(last) || last === 'image' || tpl(last)) && !s; eye.disconnect(); shut();
+    if (s || side) { if (last && !by(last) && last !== 'image' && !tpl(last)) gridY = scrollY; s ? detail(s) : h === 'image' ? fromImage() : h === 'templates' ? Q.list(query) : Q.one(h.slice(9)); scrollTo(0, 0); } else { gallery(h); scrollTo(0, back && h === from ? gridY : 0); }
+    if (!s && !side) from = h; last = h; if (!first) main.focus({ preventScroll: true });
   }
   let from = 'all'; window.__Q = Q;
   addEventListener('hashchange', () => route());
