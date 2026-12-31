@@ -37,9 +37,9 @@ section{position:relative;padding:var(--pad) var(--side)}
 .heroL{position:absolute;left:4%;top:64%;width:260px}.build{height:150px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between}
 .big,.list dd{font-variant-numeric:lining-nums}.big{font:400 40px/1 Syne,sans-serif}.sub{color:var(--soft);font-size:13px;line-height:1.2}.info{margin-top:10px;font-size:13px;width:340px;max-width:88vw}sup{font-size:.7em;line-height:0}
 .heroR{position:absolute;left:64%;right:5%;top:62%}.heroR h2{font:400 clamp(28px,2.9vw,42px)/1.08 Syne,sans-serif;margin-bottom:14px}.heroR p{max-width:36ch}
-.pill{display:flex;align-items:center;position:relative;width:260px;height:48px;border:1px solid var(--text);border-radius:999px;justify-content:center;margin-top:24px;font-weight:500;transition:scale .18s,background .25s}
+.pill{background:rgba(21,18,28,.32);display:flex;align-items:center;position:relative;width:260px;height:48px;border:1px solid var(--text);border-radius:999px;justify-content:center;margin-top:24px;font-weight:500;transition:scale .18s,background .25s}
 .pill .dot{position:absolute;left:20px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--lamp);transition:translate .4s cubic-bezier(.45,.05,.2,1)}
-.pill:active{scale:.97}.pill:focus-visible .dot{translate:210px 0}@media(hover:hover){.pill:hover .dot{translate:210px 0}.pill:hover{background:rgba(21,18,28,.45)}}
+.pill:active{scale:.97}.pill:focus-visible .dot{translate:210px 0}@media(hover:hover){.pill:hover .dot{translate:210px 0}.pill:hover{background:rgba(21,18,28,.6)}}
 /* intro */
 .intro{min-height:900px;display:grid;grid-template-columns:35% 1fr;align-content:space-between}
 .mark{font:400 clamp(56px,6.67vw,96px)/.9 Syne,sans-serif;letter-spacing:-.02em;margin-bottom:28px}

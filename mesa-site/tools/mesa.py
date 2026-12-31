@@ -174,13 +174,13 @@ def hero_set(house=one):
     for p, h, s in (((4.6, 14.5), 1.0, 1), ((6.4, 18.5), 1.2, 2), ((-6.5, 9.5), .8, 3), ((12.5, 21), 1.2, 4), ((8.4, 13), .9, 9)): yucca((*p, land(*p) - .03), h, s != 3, s)
     put('quiver_tree_01', (14.5, 30, land(14.5, 30) - .1), 5.2, 1); put('quiver_tree_02', (-25, 34, land(-25, 34) - .1), 6.0, 2)
 def build():
-    global SKYROT, PADS
+    global SKYROT, PADS, free
     if SHOT in ('hero', 'hero_off'): hero_set(); DUSK(); cam((0, 0, 1.75), (0, 10, 0), 33, 2400, 1500, 0, .125); S.render.film_transparent = True
     elif SHOT == 'sky': terrain(-7000, 7000, 120, 9000, 42, far, strata(), .4); DUSK(); cam((0, 0, 14), (0, 10, 0), 33, 2400, 1500, 0, .125)
     elif SHOT == 'nightsky': terrain(-7000, 7000, 120, 9000, 42, far, strata(), .4); DARK(3.4); cam((0, 0, 14), (0, 10, 0), 33, 2400, 1500, 0, .125)
     elif SHOT == 'intro': hero_set(); DUSK(); cam((9.5, 11, 3.0), (-8, 27, 0), 28, 1300, 1260, .02, .08)
     elif SHOT == 'f1':
-        PADS = [(-3.5, 34, 11, 7, -20, .8)]; desert(n=1.4); one(T(-5, 35, .8, -20)); DUSK(.62); gr = pbr('road', 'sandy_gravel_02', .35, (1., .78, .66), .8)
+        PADS = [(-3.5, 34, 11, 7, -20, .8)]; keep = free; free = lambda x, y: keep(x, y) and (y > 28 or abs(x - (1.6 * math.sin(y * .13) + .6 - y * .05)) > 2.3); desert(n=1.4); one(T(-5, 35, .8, -20)); DUSK(.62); gr = pbr('road', 'sandy_gravel_02', .35, (1., .78, .66), .8)
         P = [(1.6 * math.sin(y * .13) + .6 - y * .05, y) for y in np.arange(-2, 27, .5)]; V = []; [V.extend([(x + s * 1.5, y, land(x + s * 1.5, y) + .05) for s in (-1, -.5, 0, .5, 1)]) for x, y in P]; me = bpy.data.meshes.new('r'); me.from_pydata(V, [], [(j * 5 + i, j * 5 + i + 1, j * 5 + i + 6, j * 5 + i + 5) for j in range(len(P) - 1) for i in range(4)]); obj('r', me, gr)
         for i, (x, y) in enumerate(P[6::7]): s = 1 if i % 2 else -1; q = (x + s * 1.75, y, land(x + s * 1.75, y)); box(-.05, .05, -.05, .05, 0, .55, STEEL, Matrix.Translation(q)); lamp((0, 0, .46), Matrix.Translation((q[0] - s * .10, q[1], q[2])), 5, 9, .05)
         cam((.4, -1.5, 1.9), (-1.0, 12, 0), 32, 800, 1067, 0, .06)
