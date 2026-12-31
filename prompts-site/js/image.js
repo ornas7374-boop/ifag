@@ -158,7 +158,8 @@ Rules:
 - The example is a finished prompt from the same library. Learn from it how exact to be, how the camera and the overlaps are timed, and how a scene hands over to the next. Take nothing else: not its subject, scenes, names, words, palette or assets.
 - Motion is the heart of the page. One leading movement at a time, others answer it, slow starts and soft landings, a pause before the big moment.
 - Every 3D object is built from code or from a described model: give shape, proportions, parts, materials with roughness and metalness, and how it moves.
-- ${o.lang === 'ar' ? 'All visible text is in Arabic, written out in full in the COPY section. State right-to-left layout and an Arabic font for headlines and body.' : 'All visible text is in English, written out in full in the COPY section.'}
+- ${o.lang === 'ar' ? 'All visible text is in Arabic, written out in full in the COPY section. State right-to-left layout and an Arabic font for headlines and body. Name only fonts that have the Arabic letters and digits they are used for (Cormorant, Playfair and Inter have none). Put marks like (مثال) once, only where the visitor should see them.' : 'All visible text is in English, written out in full in the COPY section.'}
+- For glass that holds a liquid or an object, say that the shader must follow the light through both, because three.js hides see-through objects behind other see-through ones. Check that nothing in a scene covers the text, at both sizes.
 - Invent no reviews, awards or certificates. Mark invented prices and facts "(sample)". Say how the page works on a phone, with reduced motion, and without WebGL.
 - No praise, no introduction, no closing remark, no bold. Leave out general build rules, they are added afterwards. 900 to 1300 words. Use exactly these sections and start directly with the title line:
 # TITLE IN CAPITALS (then one paragraph: what the page is and what the visitor feels)
