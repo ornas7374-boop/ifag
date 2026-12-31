@@ -112,3 +112,4 @@ dialog{border:0;color:var(--text);background:var(--night);margin:auto}dialog::ba
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important}.view:hover img,.glass:hover,.card:hover{scale:none;translate:none}}
 @media(min-width:901px) and (max-width:1390px){.stats{gap:16px}.card{width:164px}.stage{left:24px;width:270px}}
 .big,.card b,.list dd{font-variant-numeric:lining-nums tabular-nums}
+.build .sub{color:var(--text)}
