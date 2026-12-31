@@ -36,6 +36,13 @@ window.FROM_IMAGE = (() => {
 - Flat colour looks like a toy. Give each main material a real texture set (colour, normal, roughness) from a free CC0 library such as Poly Haven or ambientCG: name the kind to look for, the real size of one tile, and the tint as #rrggbb. Say that the files are saved in the project, and give a small procedural texture as the fallback.
 - Fonts are chosen by looking at the letters: stroke thickness, round or square, wide or narrow, how the letters are joined or cut. Name a free Google font that has those traits and the needed alphabet, and say in a few words why it matches. A thin geometric title never becomes a wide heavy one.
 - One thing has one value. Sizes, positions, percentages and scroll ranges must agree in all sections.`;
+  // A frozen scene is the other common failure: read what the place is about to do, and make it happen
+  const LIVE = `- The scene is alive. Read the clues (cloud type, wet or dry ground, lamps, trees, cloth, water, steam, dust) and decide what is about to happen there, as a film director would. Then make it happen. Heavy dark clouds mean wind and rain; low cloud on hills means drifting mist; lit windows mean evening coming on; a hot dish means steam; cold glass means drops running down; sand means wind-blown grains; a studio product has slow light sweeps, dust in the beam and a changing reflection.
+- One MAIN event has a story over the scroll: calm, first signs, full strength, release. Example for a stormy valley: 0-15% clouds drift slowly; 15-35% wind rises, grass and trees lean, the light drops; 35-65% rain falls, ground and roof turn wet and mirror the windows, drops run down the glass, one far lightning flash; 65-85% rain thins, mist rises; 85-100% the clouds open and a warm beam reaches the hero. It serves the big moment and never hides the hero or the text.
+- Three to five SMALL movements never stop, also when the visitor does not scroll: they run on time, not on scroll. Each has its own speed, so nothing repeats together.
+- Everything reacts to the event together: sky, light colour and strength, fog, ground wetness, reflections, plants, water and lamps. Rain on dry ground, or moving clouds over a fixed light, looks false.
+- For every moving thing write how it is built and its numbers. Clouds: two or three noise layers in the sky shader at different speeds and directions, with their shadows sliding over the ground. Rain: instanced thin streaks, 4,000 to 8,000 (a third on phones), falling 9 to 14 units a second, slanted 8 to 15 degrees by the wind, near ones longer and more transparent, never falling inside the house or under a roof. Wet ground: roughness from about .9 to .25 with darker colour, small splash rings where drops land. Wind: one shared wind value that bends grass, trees, smoke and rain the same way. Lightning: at most two soft flashes in the whole page, far away, none with reduced motion.
+- Never add an event that fights the picture: no rain in a clear studio, no snow on a beach. Where nothing in the picture suggests weather, use light, reflections, steam, dust or water instead. Mark each invented event "(suggested)". What the person asks for comes first: if they want it calm, dry or still, keep only the small movements.`;
   // A website from a picture is a real 3D scene: the thing in the picture is modelled, and the camera travels around it
   const REAL3D = `You write production prompts for 3D websites. Look at the attached picture very closely and write ONE prompt that lets an AI coding tool build a real 3D scroll website from it. The person will attach the same picture next to your prompt.
 
@@ -45,6 +52,7 @@ First decide, silently:
 3. WHAT CHANGES. The one transformation only this hero can do: it is built piece by piece, opens, comes apart, lights up, pours, unfolds, or the visitor goes inside it.
 4. JOURNEY. One unbroken camera path of 5 to 7 scenes that shows the hero from far, from close, from the other side, and from inside or above.
 5. FIRST FRAME. The strongest view in the picture, rebuilt in 3D.
+6. WHAT IS ALIVE. What the place is about to do (weather, light, water, steam, wind), and how that story runs beside the journey.
 
 Rules for everything you write:
 - This is a 3D website, not a moving picture. Say these four bans in the prompt, in the STACK section: no photo of the hero on a flat plane, no cut-out layers sliding over each other as the main effect, no zooming into a still image, no slideshow that turns each part of the picture into its own section.
@@ -54,6 +62,7 @@ Rules for everything you write:
 - Never swap the hero for another subject, project or name. Its surroundings (ground, sky, weather, time of day, light direction) also come from the picture and are built in 3D. Only the far background may be a painted sky or a flat backdrop.
 - The camera must really travel. Over the whole page it approaches, orbits at least 120 degrees around the hero, passes close enough to read its material, goes inside, under, above or through it, and comes back out. In every row of the camera table give position (x, y, z), the point it looks at, and field of view, and check that the numbers really frame the hero as you describe and that nothing stands between it and the hero.
 ${CRAFT}
+${LIVE}
 - Light makes it look real: one strong key light with soft shadows, an environment map built from simple light panels, contact shadow on the ground, ACES or neutral tone mapping, light fog for depth, and bloom only on lamps, windows and glowing parts. Edges get a small bevel. State this in the prompt.
 - Text and numbers are HTML over the canvas, one short group per scene, placed where the hero is not. The film carries the most important words. Everything else that is readable goes into plain HTML sections after the film, so nothing the picture says is lost.
 - Keep the name, logo and words that belong to the picture, in their own language. Leave out only the watermark of a site or an account that merely shared it. Do not name or identify any real person, and use no realistic people or faces.
@@ -63,14 +72,15 @@ ${CRAFT}
 - Do not write about yourself or your checking ("I checked", "as requested"). The prompt holds instructions only.
 - Before you answer, check silently: if the 3D were removed, would anything be left to watch? If yes, the 3D is only decoration, so make the hero do more. If any row could be done with a flat photo, change that row.
 
-Use exactly these sections, 1300 to 2000 words in total, the copied words of the picture not counted:
+Use exactly these sections, 1500 to 2300 words in total, the copied words of the picture not counted:
 # TITLE IN CAPITALS (then one paragraph: what the visitor travels through and what they feel)
 ## THE BIG MOMENT (2 or 3 lines: what the hero does that people will remember, and at which scroll it happens)
 ## STACK (Three.js with a pinned full-screen canvas, GSAP ScrollTrigger with scrub, Lenis, then the four bans)
 ## HERO MODEL (say "Code" or "Model file" first. A table: Part, Shape and size, Position, Material and colour. For "Model file" also write: the file path assets/hero.glb, one paragraph ready to paste into an image-to-3D tool together with the attached picture, how the loaded model is scaled, centred and relit, and a simple stand-in built from code so the page works before the file is there)
-## WORLD (ground, surroundings, sky, weather, moving details such as smoke, leaves, water or dust)
+## WORLD (ground, surroundings, sky and far background, as the picture shows them)
+## LIVING WORLD (first one sentence with the story of the main event. Then a table: What moves, When (scroll range, or "always"), How it is built, Numbers (speed, amount, size, direction). The main event takes 4 or 5 rows, one for each stage; the small movements take one row each. End with one line for phones and one for reduced motion)
 ## LIGHT (key, fill, rim, environment, shadows, fog, tone mapping, bloom, and how the light changes from the first scene to the last)
-## CAMERA AND MOTION TABLE (columns: Scroll, Camera position and target, What the hero does, Text, Easing. 10 to 14 rows. One leading movement at a time, slow starts and soft landings, a still pause just before the big moment. The first 2 seconds play by themselves on load, so the page never opens empty)
+## CAMERA AND MOTION TABLE (columns: Scroll, Camera position and target, What the hero does, Weather and light, Text, Easing. 10 to 14 rows. One leading movement at a time, slow starts and soft landings, a still pause just before the big moment. The first 2 seconds play by themselves on load, so the page never opens empty)
 ## LAYOUT (where the text of each scene sits at 1440x900, then at 390 px, with fonts by name, sizes, weights and colours as #rrggbb, contrast at least 4.5:1)
 ## COPY (go through the picture part by part, from top to bottom, and write out every readable word exactly: titles, paragraphs, captions, list items, names of models with their numbers, labels, contacts. Do not shorten, reword or correct them. Say for each group in which scene or section it appears. Read numbers, units and names letter by letter. Write "(unreadable)" only where no view shows it clearly, and add short neutral words marked "(suggested)" only where the page needs some and the picture has none)
 ## INTERACTION (dragging turns the hero or looks around, buttons and what they do, phones, reduced motion, and what shows without WebGL)`;
@@ -101,8 +111,10 @@ Check in this order:
 5. Rows that a flat photo could do, and scenes where text covers the hero.
 6. The first frame: hero complete, same view as the picture, name placed and coloured as in the picture.
 7. Every "(unreadable)": look again and write the words if any view shows them.
+8. Life. The main event suits the picture, has all its stages, agrees with the camera table and the light, and every moving thing has its build and its numbers. If the scene is frozen, add what is missing.
 The rules it must meet:
 ${CRAFT}
+${LIVE}
 
 Answer only with corrections, at most 25, the most harmful first. No introduction, no comments. Each in exactly this form, where FIND is copied character by character from the prompt, is one line or part of one line, and occurs only once in it:
 [[FIND]]
@@ -142,6 +154,7 @@ ${IDEA}## STACK
 ## LOOK (background, surfaces, text and accent with hex values, fonts by name with weights and sizes, spacing, radii, borders)
 ## LAYOUT (every visible block from top to bottom with its position and size at 1440x900, then how it stacks at 390 px)
 ## ASSETS (each image or 3D model to prepare, described well enough to generate)
+## LIVING WORLD (one event in weather, light, water, steam or wind that suits the new subject and builds up through the page, plus three small movements that never stop, each with speed, amount and direction)
 ## MOTION TABLE (a table with Time or Scroll, and What happens, 9 to 14 rows. A still picture has no motion, so mark this heading "(suggested)")
 ## COPY (all visible text; new short lines for the new subject, none taken from the picture)
 ## INTERACTION`,
@@ -152,7 +165,7 @@ Use exactly these sections, 250 to 420 words in total:
 ## FRAMING (aspect ratio, where the subject sits, empty space)
 ## AVOID (a comma separated list)
 ## VARIATIONS (three one-line changes worth trying)`,
-    clip: `The result to make is a SHORT VIDEO CLIP of 8 seconds that ${idea ? 'opens on a new scene of your own, built on the same idea and craft' : 'starts on this exact picture'}. All motion is your suggestion: choose slow, believable movement that suits the subject.
+    clip: `The result to make is a SHORT VIDEO CLIP of 8 seconds that ${idea ? 'opens on a new scene of your own, built on the same idea and craft' : 'starts on this exact picture'}. All motion is your suggestion: choose slow, believable movement that suits the subject. Read what the place is about to do and let it happen within the 8 seconds: heavy clouds roll and it starts to rain, the ground turns wet, mist drifts, lamps come on, steam rises. Sky, light, ground and plants react together. Add no weather to a studio picture: move the light, the reflection and the dust in the beam instead.
 Use exactly these sections, 280 to 450 words in total:
 # SHORT TITLE
 ## PROMPT (one dense paragraph, ready to paste alone: opening frame, camera move with direction and speed, what moves and what stays still, light change, ending frame, look)
@@ -246,6 +259,7 @@ ${said(o.note, o.qa)}`;
 Rules:
 - Find ONE strong visual concept that only fits this idea: one main 3D object or place that changes as the visitor scrolls. No generic hero with cards under it, no floating shapes for decoration.
 - Exactly ${SIZES[o.size].k} scenes. Each scene shows one thing happening, tells the visitor one thing, and hands over to the next through the movement itself. The last scene leads to the main action (order, book, contact).
+- The place around the object is alive: choose one event in weather, light, water, steam or wind that suits the idea, let it build up and clear through the scenes, and name it in the scenes table. If the person asked for calm or for none, follow them.
 - It must be possible to build in a browser with Three.js and GSAP by one AI coding tool: simple solid shapes, few objects, no realistic people or faces.
 - Mood: ${MOODS[o.mood].t}
 - Invent no facts, prices, reviews or awards. Mark a needed example with (مثال).
@@ -279,14 +293,16 @@ Rules:
 - For glass that holds a liquid or an object, say that the shader must follow the light through both, because three.js hides see-through objects behind other see-through ones. Check that nothing in a scene covers the text, at both sizes.
 - Check your own numbers before you answer. Object size, camera distance and field of view must really give the share of the frame you state. Whatever appears later must stand in the direction the camera will be looking. A row of objects must fit beside the text, not only above it. The same thing must not have two different values in two sections.
 ${CRAFT}
+${LIVE}
 - The page never opens on an empty or black screen: the first moments play by themselves on load, and scrolling takes over from there.
 - If the visitor can switch between items, write the name, one line and price of every item.
 - Invent no reviews, awards or certificates. Mark invented prices and facts "(sample)". Say how the page works on a phone, with reduced motion, and without WebGL.
-- No praise, no introduction, no closing remark, no bold. Leave out general build rules, they are added afterwards. 1100 to 1700 words. Use exactly these sections and start directly with the title line:
+- No praise, no introduction, no closing remark, no bold. Leave out general build rules, they are added afterwards. 1250 to 1950 words. Use exactly these sections and start directly with the title line:
 # TITLE IN CAPITALS (then one paragraph: what the page is and what the visitor feels)
 ## STACK
 ## LOOK
 ## 3D OBJECTS
+## LIVING WORLD (one sentence with the story of the main event, then a table: What moves, When, How it is built, Numbers. End with one line for phones and one for reduced motion)
 ## LAYOUT (each scene at 1440x900, then at 390 px)
 ## MOTION TABLE (a pipe table: Scroll, Camera, What happens, Easing; 10 to 15 rows)
 ## COPY
