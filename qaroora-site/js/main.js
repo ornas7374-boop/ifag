@@ -3,7 +3,7 @@ const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [..
 const PHONE_NUMBER = '0000000000';   // the shop's WhatsApp number goes here, with the country code and no plus
 const SIZES = [{ n: '٣٠ مل', p: '٣٢٠ ر.س', k: .9 }, { n: '٥٠ مل', p: '٤٩٠ ر.س', k: 1 }, { n: '١٠٠ مل', p: '٧٨٠ ر.س', k: 1.12 }], DIGIT = ['١', '٢', '٣', '٤'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), clamp = (v) => Math.max(0, Math.min(1, v)), st = { p: 0, light: 0, scale: 1 };
-const small = Math.min(innerWidth, innerHeight) <= 600 || matchMedia('(pointer: coarse)').matches && innerWidth <= 900;
+const small = innerWidth <= 950 && (Math.min(innerWidth, innerHeight) <= 600 || matchMedia('(pointer: coarse)').matches);   // a phone, upright or on its side; a short laptop window is not one
 let S = null, lenis = null, trig = null, frozen = null, last = 0, clock = 0, drag = null, idle = 0, vel = 0, cap = small ? 1.5 : 1.75, slow = 0, seen = 0, scene = -1, size = 1;
 
 /* ---------- sizes and the order ---------- */
