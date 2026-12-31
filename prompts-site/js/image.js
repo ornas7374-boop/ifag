@@ -124,7 +124,23 @@ THE NEW PROJECT, in the person's own words (any language). It describes content 
     bold: { n: 'ألوان قوية', hint: 'جريء ويلفت', t: 'Bold: large fields of saturated colour that change from scene to scene.' },
   };
   const LANGS = { ar: { n: 'عربي', hint: '' }, en: { n: 'إنجليزي', hint: '' } };
-  const said = (t) => `THE IDEA, in the person's own words (any language). It describes what they want and nothing else:\n"""${t.slice(0, 1000)}"""`;
+  const said = (t, qa) => `THE IDEA, in the person's own words (any language). It describes what they want and nothing else:\n"""${t.slice(0, 1000)}"""${qa ? `\n\nTHEIR ANSWERS to questions about it. These are decisions: follow every one, and where an answer and the idea differ, the answer wins. Where it says "you decide", choose what suits the rest:\n"""\n${qa.slice(0, 5000)}\n"""` : ''}`;
+  // before the plan: a few questions about this one idea, each with answers to pick from
+  const questions = (o, n) => `You are a creative director talking to a client before planning their 3D scroll website. They are not a designer. Read the idea and write the questions whose answers would change the website the most.
+Rules:
+- Exactly ${n} questions, the most important first. Each asks one thing and is about THIS project: name its product, place or people. A question that would fit any website is wrong.
+- Never ask about something the idea${o.qa ? ' or the earlier answers' : ''} already says. Do not ask about the length (${SIZES[o.size].n}), the mood (${MOODS[o.mood].n}) or the language: those are chosen.
+- ${o.qa ? 'These are follow-up questions. Go one level deeper into the earlier answers: the exact look of the main object, how it moves, the order of what is shown, and anything still vague or in conflict.' : 'Look for what is missing among: what exactly is offered and to whom; the main object and how it looks (shape, material, colour); the one moment the visitor should remember; what must be shown or explained; what the visitor does at the end; which real photos, logo or 3D files exist; what they do not want to see.'}
+- Under each question give 3 or 4 answers to pick from. They must be concrete, clearly different and easy to picture, up to 9 words each. Do not add "other" or "you decide": the page adds them.
+- Do not ask for passwords, payment details or personal data.
+- Write in simple Gulf Arabic, short and friendly. No bold, no numbering, no introduction and no closing remark. Use exactly this form for every question:
+Q: <السؤال>
+- <جواب>
+- <جواب>
+- <جواب>
+
+${said(o.note, o.qa)}`;
+  const readQuestions = (t, max) => { const L = []; for (const x of clean(t).split('\n')) { const q = x.match(/^\s*(?:#+\s*)?(?:Q|س)\s*\d*\s*[:.)\-]\s*(.+)/i), a = x.match(/^\s*[-•*]\s+(.+)/); if (q) L.push({ q: q[1].trim().slice(0, 220), o: [] }); else if (a && L.length && L.at(-1).o.length < 4) L.at(-1).o.push(a[1].trim().slice(0, 120)); } return L.filter((x) => x.o.length > 1).slice(0, max); };
   const plan = (o, sites) => `You are a creative director who plans 3D scroll websites. Plan one website for the idea below.
 Rules:
 - Find ONE strong visual concept that only fits this idea: one main 3D object or place that changes as the visitor scrolls. No generic hero with cards under it, no floating shapes for decoration.
@@ -151,7 +167,7 @@ SITE: <id>
 FINISHED SITES (id: what moves):
 ${sites.map((s) => `${s.id}: ${s.desc}`).join('\n')}
 
-${said(o.note)}`;
+${said(o.note, o.qa)}`;
   const film = (o, thePlan, s) => `You write production prompts. Write ONE complete prompt, in plain English, that lets an AI coding tool build the website planned below from nothing. The tool sees neither the plan nor the example.
 Rules:
 - Follow the plan: same concept, same scenes in the same order, same palette and fonts. Where the plan is vague, decide, and be exact: sizes in px, positions as a share of the frame, degrees, seconds, scroll ranges in percent, easings by name, colours as #rrggbb. Keep text contrast at 4.5:1 or better.
@@ -181,9 +197,9 @@ THE EXAMPLE:
 ${s.prompt.replace(/## BUILD RULES[\s\S]*$/, '').trim()}
 >>>
 
-${said(o.note)}`;
+${said(o.note, o.qa)}`;
   let askedText; const readyText = () => (askedText ??= (async () => { try { return await window.claude?.use('sample') || null; } catch { return null; } })());
   const whyText = (e, pic) => (pic ? why(e) : e?.code === 'refused' ? 'Claude رفض هذا المشروع. اكتبه بكلام ثاني وجرّب مرة ثانية.' : why(e));
   const TYPE = /^image\//;
-  return { SIZES, MOODS, LANGS, plan, film, TYPE, KINDS, LOOKS, TAKES, build, like, clean, shrink, ready, readyText, why, whyText };
+  return { SIZES, MOODS, LANGS, questions, readQuestions, plan, film, TYPE, KINDS, LOOKS, TAKES, build, like, clean, shrink, ready, readyText, why, whyText };
 })();
