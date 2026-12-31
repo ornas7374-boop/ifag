@@ -1,5 +1,225 @@
 [
  {
+  "id": "volt",
+  "title": "Neon activewear shop",
+  "kind": "Sportswear shop",
+  "src": "media/templates/volt.webp",
+  "w": 1000,
+  "h": 1000,
+  "colors": [
+   {
+    "hex": "#07090c",
+    "share": 82.9
+   },
+   {
+    "hex": "#252728",
+    "share": 10.4
+   },
+   {
+    "hex": "#434a1c",
+    "share": 3.2
+   },
+   {
+    "hex": "#c6e236",
+    "share": 1.1
+   },
+   {
+    "hex": "#67752a",
+    "share": 0.9
+   },
+   {
+    "hex": "#868889",
+    "share": 0.7
+   },
+   {
+    "hex": "#a8b767",
+    "share": 0.5
+   },
+   {
+    "hex": "#f4f4f6",
+    "share": 0.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Inter Tight",
+    "weight": "500",
+    "note": "Sentence case, white line then a neon line, line height about 1.15.",
+    "text": "Elevate Your Game",
+    "sure": "medium"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Inter Tight",
+    "weight": "400",
+    "note": "Line height about 1.5. Small titles in neon or grey capitals.",
+    "text": "Add to Cart",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 18,
+   "btn": 999,
+   "button": "solid",
+   "surface": "glow",
+   "line": "light",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Energetic and focused; near black with one neon lime.",
+   "layout": "Icon menu in a rounded frame, text, price, colours and sizes on the left, the product large on a stage at the right with small views beside it, then a strip of three benefits.",
+   "icons": "Thin line icons in dark circles, neon when active.",
+   "light": "Black product on a dark round stage, neon seams and a thin glowing ring, rocks and light smoke behind.",
+   "bg": "#0a0c0e",
+   "accent": "#c8ec2e",
+   "text": "#f4f6f2"
+  }
+ },
+ {
+  "id": "aurelia",
+  "title": "Aurélia couture shoes",
+  "kind": "Luxury shoe site",
+  "src": "media/templates/aurelia.webp",
+  "w": 1000,
+  "h": 747,
+  "colors": [
+   {
+    "hex": "#191818",
+    "share": 55.9
+   },
+   {
+    "hex": "#48342a",
+    "share": 27.5
+   },
+   {
+    "hex": "#86553a",
+    "share": 7.9
+   },
+   {
+    "hex": "#c6ab97",
+    "share": 4
+   },
+   {
+    "hex": "#a2836d",
+    "share": 4
+   },
+   {
+    "hex": "#dad6d3",
+    "share": 0.7
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Gilda Display",
+    "weight": "400",
+    "note": "All capitals, thin and elegant, line height about 1.1.",
+    "text": "THE FLORA",
+    "sure": "low"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Barlow Semi Condensed",
+    "weight": "400",
+    "note": "Slightly narrow, line height about 1.35. Menu in capitals.",
+    "text": "DISCOVER THE COLLECTION",
+    "sure": "low"
+   }
+  ],
+  "ds": {
+   "card": 0,
+   "btn": 999,
+   "button": "gradient",
+   "surface": "plain",
+   "line": "accent",
+   "space": "airy",
+   "h1": 72,
+   "mood": "Sculptural and couture; charcoal with rose bronze.",
+   "layout": "A page floating over large flowing curves: capitals headline and button on the left, three detail notes tied by thin lines, the product huge on a marble stage at the right.",
+   "icons": "Hairline bronze icons with a short line under each.",
+   "light": "Studio light on black leather and polished bronze, metal flowers close to the camera.",
+   "bg": "#1b1a1a",
+   "accent": "#b98263",
+   "text": "#f1e2d8"
+  }
+ },
+ {
+  "id": "majestic",
+  "title": "Majestic gold watches",
+  "kind": "Luxury watch site",
+  "src": "media/templates/majestic.webp",
+  "w": 1000,
+  "h": 1500,
+  "colors": [
+   {
+    "hex": "#060504",
+    "share": 78.2
+   },
+   {
+    "hex": "#292725",
+    "share": 12.6
+   },
+   {
+    "hex": "#575757",
+    "share": 4.5
+   },
+   {
+    "hex": "#777677",
+    "share": 1.9
+   },
+   {
+    "hex": "#b7853c",
+    "share": 1.2
+   },
+   {
+    "hex": "#e2ad5d",
+    "share": 0.9
+   },
+   {
+    "hex": "#a6a6a6",
+    "share": 0.5
+   },
+   {
+    "hex": "#ede6d7",
+    "share": 0.2
+   }
+  ],
+  "fonts": [
+   {
+    "role": "Headlines",
+    "name": "Newsreader",
+    "weight": "400",
+    "note": "Capitals in the hero with one gold line, sentence case in the panels.",
+    "text": "CRAFTED FOR LEGENDS.",
+    "sure": "low"
+   },
+   {
+    "role": "Menu and body",
+    "name": "Hanken Grotesk",
+    "weight": "400",
+    "note": "Line height about 1.6. Menu and small titles in gold or white capitals.",
+    "text": "EXPLORE COLLECTION",
+    "sure": "medium"
+   }
+  ],
+  "ds": {
+   "card": 10,
+   "btn": 4,
+   "button": "gradient",
+   "surface": "flat",
+   "line": "accent",
+   "space": "normal",
+   "h1": 64,
+   "mood": "Noble and dramatic; black with polished gold.",
+   "layout": "Framed hero with text left and product right, a row of four promises, three panels side by side, one closing sentence, then the phone screens.",
+   "icons": "Gold line icons inside small badges.",
+   "light": "Product lit from one side on dark stone, warm gold reflections, almost everything else in shadow.",
+   "bg": "#08080a",
+   "accent": "#d9a54c",
+   "text": "#f6f1e7"
+  }
+ },
+ {
   "id": "luxora",
   "title": "Luxora furniture shop",
   "kind": "Furniture shop",
