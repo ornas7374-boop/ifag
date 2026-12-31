@@ -99,7 +99,7 @@
   }
 
   /* ---------- a prompt from the visitor's own picture ---------- */
-  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', take: 'exact', note: '', text: '', done: '', busy: null, msg: '' };
+  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', take: 'exact', note: '', text: '', done: '', busy: null, msg: '', check: false };
   { const o = store.get('image', null); if (o && typeof o.done === 'string' && P.KINDS[o.kind]) { W.done = o.done; W.kind = o.kind; } }
   const RULES = (S[0].prompt.match(/## BUILD RULES[\s\S]*$/) || [''])[0].trim();
   function fromImage() {
@@ -128,10 +128,10 @@
     try { if (!/^image\//.test(file.type)) throw 0; const p = await P.shrink(file); if (W.pic) URL.revokeObjectURL(W.pic.url); W.pic = p; } catch { W.msg = 'ما قدرنا نفتح هذا الملف كصورة. جرّب JPG أو PNG أو WebP.'; }
     if (here() !== 'image') location.hash = 'image'; else face();
   }
-  function show() { if ($('#mk')) result($('#out'), { t: W.busy ? W.text : W.done, busy: W.busy, tools: W.kind === 'website', wait: 'يشوف صورتك' }); }
-  function result(o, { t, busy, tools, wait }) {
+  function show() { if ($('#mk')) result($('#out'), { t: W.busy ? W.text : W.done, busy: W.busy, tools: W.kind === 'website', wait: 'يشوف صورتك', say: W.check ? 'يراجع البرومت على صورتك ويصلح الأخطاء' : '' }); }
+  function result(o, { t, busy, tools, wait, say }) {
     if (!o) return; const live = $('[data-stop]', o);
-    if (busy && live && t && $('.doc', o)) { $('.fh p', o).textContent = `يكتب، ${t.split(/\s+/).length} كلمة`; $('.doc', o).innerHTML = doc(t); return; }   // the Stop button stays the same element while the text grows
+    if (busy && live && t && $('.doc', o)) { $('.fh p', o).textContent = say || `يكتب، ${t.split(/\s+/).length} كلمة`; $('.doc', o).innerHTML = doc(t); return; }   // the Stop button stays the same element while the text grows
     const stop = busy ? '<button class="ghost" type="button" data-stop>وقّف</button>' : '';
     const arm = () => { const b = $('[data-stop]', o); if (b) b.onclick = () => busy.abort(); };
     if (!t) { o.innerHTML = busy ? `<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>${wait}${stop}</p>` : '<p class="idle">البرومت يطلع هنا.</p>'; arm(); return; }
@@ -187,13 +187,17 @@
     try {
       const s = await P.ready(); if (!s) { W.msg = AWAY; return; }
       let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take), { images: [p.blob], signal: ac.signal, modelTier: W.light ? 'default' : 'complex', onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
-      const out = P.clean(r.text || ''); if (!out) throw new Error('empty');
+      let out = P.clean(r.text || ''); if (!out) throw new Error('empty');
+      if (kind === 'website' && !r.truncated) {   // second look, corrections only. Whatever happens here, the written prompt stays
+        out = out.replace(/## BUILD RULES[\s\S]*$/, '').trim(); W.text = out; W.check = true; show();
+        try { const c = await s(P.review(out, W.note.trim()), { images: [p.blob], signal: ac.signal, modelTier: W.light ? 'default' : 'complex' }), f = P.correct(out, c.text || ''); out = f.t; W.msg = f.n ? `راجعه Claude على صورتك وصلّح ${f.n === 1 ? 'شي واحد' : f.n === 2 ? 'شيئين' : f.n < 11 ? `${f.n} أشياء` : `${f.n} شي`}.` : 'راجعه Claude على صورتك.'; } catch { W.msg = ac.signal.aborted ? 'وقفت المراجعة. البرومت قدامك كامل بدونها.' : 'البرومت كامل، بس المراجعة ما كملت.'; }
+      }
       W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; store.set('image', { kind, take, done: W.done }); W.light = false;
     } catch (e) {
       W.msg = ac.signal.aborted ? 'وقفت الكتابة.' : P.why(e);
       // after a break the next press uses the lighter, faster model, and a long half stays readable
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { W.light = true; const half = P.clean(e?.text || ''); if (half.length > 400) { W.done = half + '\n'; W.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
-    } finally { W.busy = null; W.text = ''; face(); show(); }
+    } finally { W.busy = null; W.check = false; W.text = ''; face(); show(); }
   }
 
   /* ---------- the visitor's idea: a plan first, then the prompt for it ---------- */
