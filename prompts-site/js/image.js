@@ -176,6 +176,9 @@ Rules:
 - Every 3D object is built from code or from a described model: give shape, proportions, parts, materials with roughness and metalness, and how it moves.
 - ${o.lang === 'ar' ? 'All visible text is in Arabic, written out in full in the COPY section. State right-to-left layout and an Arabic font for headlines and body. Name only fonts that have the Arabic letters and digits they are used for (Cormorant, Playfair and Inter have none). Put marks like (مثال) once, only where the visitor should see them.' : 'All visible text is in English, written out in full in the COPY section.'}
 - For glass that holds a liquid or an object, say that the shader must follow the light through both, because three.js hides see-through objects behind other see-through ones. Check that nothing in a scene covers the text, at both sizes.
+- Check your own numbers before you answer. Object size, camera distance and field of view must really give the share of the frame you state. Whatever appears later must stand in the direction the camera will be looking. A row of objects must fit beside the text, not only above it. The same thing must not have two different values in two sections.
+- The page never opens on an empty or black screen: the first moments play by themselves on load, and scrolling takes over from there.
+- If the visitor can switch between items, write the name, one line and price of every item.
 - Invent no reviews, awards or certificates. Mark invented prices and facts "(sample)". Say how the page works on a phone, with reduced motion, and without WebGL.
 - No praise, no introduction, no closing remark, no bold. Leave out general build rules, they are added afterwards. 900 to 1300 words. Use exactly these sections and start directly with the title line:
 # TITLE IN CAPITALS (then one paragraph: what the page is and what the visitor feels)
