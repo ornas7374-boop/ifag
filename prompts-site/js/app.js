@@ -99,36 +99,68 @@
   }
 
   /* ---------- a prompt from the visitor's own picture ---------- */
-  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', take: 'exact', note: '', text: '', done: '', busy: null, msg: '', check: false };
-  { const o = store.get('image', null); if (o && typeof o.done === 'string' && P.KINDS[o.kind]) { W.done = o.done; W.kind = o.kind; } }
+  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', take: 'exact', note: '', text: '', done: '', busy: null, msg: '', check: false, qs: [], see: [], sig: '', asking: false };
+  { const o = store.get('image', null); if (o && typeof o.done === 'string' && P.KINDS[o.kind]) { W.done = o.done; W.kind = o.kind; if (typeof o.note === 'string') W.note = o.note; W.sig = typeof o.sig === 'string' ? o.sig : ''; W.see = (Array.isArray(o.see) ? o.see : []).filter((x) => typeof x === 'string').slice(0, 5); W.qs = (Array.isArray(o.qs) ? o.qs : []).filter((x) => x && typeof x.q === 'string' && Array.isArray(x.o)).slice(0, 16).map((x) => ({ t: typeof x.t === 'string' ? x.t : '', q: x.q, o: x.o.filter((y) => typeof y === 'string').slice(0, 4), a: Number.isInteger(x.a) && x.a >= -1 && x.a < x.o.length ? x.a : null, own: typeof x.own === 'string' ? x.own : '' })); } }
+  const picSave = () => store.set('image', { kind: W.kind, take: W.take, done: W.done, note: W.note, sig: W.sig, see: W.see, qs: W.qs });
+  const told = (x) => x.a !== null || !!x.own.trim(), picQA = () => W.qs.map((x) => `- ${x.t ? `[${x.t}] ` : ''}${x.q}\n  ${[x.a >= 0 && x.a !== null ? x.o[x.a] : '', x.own.trim()].filter(Boolean).join('، ') || 'you decide'}`).join('\n');
   const RULES = (S[0].prompt.match(/## BUILD RULES[\s\S]*$/) || [''])[0].trim();
   function fromImage() {
     document.title = `برومت من صورتك | ${NAME}`;
     main.innerHTML = `<div class="in"><nav class="crumb" aria-label="مكانك في الموقع"><a href="#all"><bdi>3D</bdi></a><i>/</i><b aria-current="page">برومت من صورتك</b></nav>
-    <div class="mk"><form id="mk"><h1>اطلع برومت من صورتك</h1><p class="desc"><bdi>Claude</bdi> يشوف صورتك، ويكتب برومت موقع <bdi>3D</bdi> حقيقي: يبني اللي فيها مجسم، والكاميرا تلف حوله وتدخله مع السكرول. لما تلصق البرومت في الأداة، أرفق نفس الصورة معه.</p>
+    <div class="mk"><form id="mk"><h1>اطلع برومت من صورتك</h1><p class="desc"><bdi>Claude</bdi> يحلل صورتك، ويسألك كيف تبي موقعك الـ<bdi>3D</bdi>: أول شاشة، والغيوم والمطر، وحركة المجسم والكاميرا. وبعد أجوبتك يكتب البرومت عليها. لما تلصقه في الأداة، أرفق نفس الصورة معه.</p>
       <label class="drop" id="drop"><input id="file" type="file" accept="image/*" class="sr"><span id="dropin"></span></label>
       <fieldset><legend>وش تبي البرومت يسوي؟</legend><div class="kinds">${Object.entries(P.KINDS).map(([k, v]) => `<label><input class="sr" type="radio" name="kind" value="${k}"${k === W.kind ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <label class="note" for="note">تبي تغيّر أو تضيف شي؟ <i>اختياري</i></label><textarea id="note" rows="2" maxlength="600" dir="auto" placeholder="مثال: خله لمتجر قهوة اسمه دلة"></textarea>
       <button class="white" id="goimg" type="submit"></button><p class="msg" id="msg" role="status"></p></form>
-      <section class="out" id="out" aria-label="البرومت المقترح"></section></div></div>`;
-    const f = $('#file'), d = $('#drop'), note = $('#note'); note.value = W.note; note.oninput = () => { W.note = note.value; };
+      <div class="outs"><section class="out" id="askout" aria-label="الأسئلة"></section><section class="out" id="out" aria-label="البرومت المقترح"></section></div></div></div>`;
+    const f = $('#file'), d = $('#drop'), note = $('#note'); note.value = W.note; note.oninput = () => { W.note = note.value; picSave(); };
     f.onchange = () => { if (f.files[0]) take(f.files[0]); f.value = ''; };
     ['dragenter', 'dragover'].forEach((n) => d.addEventListener(n, () => d.classList.add('over'))); ['dragleave', 'drop'].forEach((n) => d.addEventListener(n, () => d.classList.remove('over')));
-    $$('[name=kind]').forEach((x) => { x.onchange = () => { W.kind = x.value; }; });
-    $('#mk').onsubmit = (e) => { e.preventDefault(); W.busy ? W.busy.abort() : write(); };
-    face(); show(); P.ready().then((s) => { if (!s && !W.msg) { W.msg = AWAY; face(); } });
+    $$('[name=kind]').forEach((x) => { x.onchange = () => { if (W.busy) { x.checked = false; $(`[name=kind][value=${W.kind}]`).checked = true; return; } W.kind = x.value; picSave(); face(); picAsk(); show(); }; });
+    $('#mk').onsubmit = (e) => { e.preventDefault(); W.busy ? W.busy.abort() : W.kind === 'website' ? askPic(P.ASKED) : write(); };
+    face(); picAsk(); show(); P.ready().then((s) => { if (!s && !W.msg) { W.msg = AWAY; face(); } });
   }
   function face() {
     if (!$('#mk')) return; const p = W.pic;
     $('#dropin').innerHTML = p ? `<img alt="صورتك" src="${p.url}"><em>غيّر الصورة</em>` : `${I.pic}<b>اختر صورة</b>أو اسحبها هنا، أو الصقها`; $('#drop').classList.toggle('has', !!p);
-    const b = $('#goimg'); b.textContent = W.busy ? 'وقّف' : W.text || W.done ? 'اكتب برومت جديد' : 'اكتب البرومت'; b.disabled = !p && !W.busy; $('#msg').textContent = W.msg;
+    const b = $('#goimg'); const ask = W.kind === 'website'; b.className = ask && W.qs.length && !W.busy ? 'ghost' : 'white'; b.textContent = W.busy ? 'وقّف' : ask ? (W.qs.length ? 'حلّل صورتي واسألني من جديد' : 'حلّل صورتي واسألني') : W.done ? 'اكتب برومت جديد' : 'اكتب البرومت'; b.disabled = !p && !W.busy; $('#msg').textContent = W.msg; picReady();
   }
   async function take(file) {
     if (W.busy) return; W.msg = '';
-    try { if (!/^image\//.test(file.type)) throw 0; const p = await P.shrink(file); if (W.pic) URL.revokeObjectURL(W.pic.url); W.pic = p; } catch { W.msg = 'ما قدرنا نفتح هذا الملف كصورة. جرّب JPG أو PNG أو WebP.'; }
-    if (here() !== 'image') location.hash = 'image'; else face();
+    try { if (!/^image\//.test(file.type)) throw 0; const p = await P.shrink(file); if (W.pic) URL.revokeObjectURL(W.pic.url); W.pic = p; const sig = `${file.name}:${file.size}`; if (sig !== W.sig) { W.sig = sig; W.qs = []; W.see = []; } picSave(); } catch { W.msg = 'ما قدرنا نفتح هذا الملف كصورة. جرّب JPG أو PNG أو WebP.'; }
+    if (here() !== 'image') location.hash = 'image'; else { face(); picAsk(); show(); }
   }
-  function show() { if ($('#mk')) result($('#out'), { t: W.busy ? W.text : W.done, busy: W.busy, tools: W.kind === 'website', wait: 'يشوف صورتك', say: W.check ? 'يراجع البرومت على صورتك ويصلح الأخطاء' : '' }); }
+  // the questions about the picture. Nothing is written until each one has an answer ("you decide" is an answer too)
+  const spin = (t) => `<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>${t}</p>`;
+  function picReady() {
+    const el = $('#askout'), b = el && $('[data-write]', el); if (!b) return; const left = W.qs.filter((x) => !told(x)).length;
+    b.disabled = !W.pic || !!W.busy || left > 0; $$('[data-more],[data-rest]', el).forEach((x) => { x.disabled = !W.pic || !!W.busy || (x.dataset.more !== undefined && left > 0); });
+    const r = $('[data-rest]', el); if (r) r.hidden = !left; $('.left', el).textContent = !W.pic ? 'أضف الصورة من جديد عشان نكمل.' : left ? `باقي ${left === 1 ? 'سؤال واحد' : left === 2 ? 'سؤالين' : left < 11 ? `${left} أسئلة` : `${left} سؤال`} قبل ما يكتب.` : 'جاوبت على كل شي. الحين يكتب على أجوبتك.';
+    $('.cnt', el).textContent = `جاوبت ${W.qs.length - left} من ${W.qs.length}`;
+  }
+  function picAsk(shut) {
+    const el = $('#askout'); if (!el || !$('#mk')) return; const n = W.qs.length; el.hidden = W.kind !== 'website' || (!n && !W.asking); if (el.hidden) { el.innerHTML = ''; return; }
+    if (!n) { el.innerHTML = spin('يحلل صورتك ويجهّز الأسئلة'); return; }
+    el.innerHTML = `<details${shut ? '' : ' open'}><summary><h2 tabindex="-1">كيف تبي موقعك؟</h2><span class="cnt"></span></summary>${W.see.length ? `<div class="see"><h3>اللي شفته في صورتك ويقدر يتحرك</h3><ul>${W.see.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}<p class="desc">اختر جواب لكل سؤال أو اكتب جوابك. البرومت ينكتب على اللي تختاره.</p><ol>${W.qs.map((x, i) => `<li><fieldset><legend>${x.t ? `<small>${esc(x.t)}</small>` : ''}${esc(x.q)}</legend><div class="ans">${[...x.o, 'قرّر عني'].map((t, k) => { const v = k === x.o.length ? -1 : k; return `<label><input class="sr" type="radio" name="p${i}" value="${v}"${x.a === v ? ' checked' : ''}><span>${esc(t)}</span></label>`; }).join('')}</div><input class="own" type="text" maxlength="200" dir="auto" data-own="${i}" aria-label="جوابك على: ${esc(x.q)}" placeholder="أو اكتب جوابك"></fieldset></li>`).join('')}</ol>${W.asking ? spin('يجهّز أسئلة أدق من أجوبتك') : `<p class="left" role="status"></p><div class="askacts"><button class="white" type="button" data-write>${W.done ? 'اكتب البرومت من جديد على أجوبتي' : 'اكتب البرومت على أجوبتي'}</button>${n < 15 ? '<button class="ghost" type="button" data-more>اسألني أكثر</button>' : ''}<button class="ghost" type="button" data-rest>قرّر عني في الباقي</button></div>`}</details>`;
+    if (W.asking) { $('.cnt', el).textContent = ''; return; }
+    $$('[data-own]', el).forEach((t) => { const x = W.qs[+t.dataset.own]; t.value = x.own; t.oninput = () => { x.own = t.value; picReady(); picSave(); }; });
+    $$('[type=radio]', el).forEach((r) => { r.onchange = () => { W.qs[+r.name.slice(1)].a = +r.value; picReady(); picSave(); }; });
+    $('[data-write]', el).onclick = write; const m = $('[data-more]', el); if (m) m.onclick = () => askPic(3, true);
+    $('[data-rest]', el).onclick = () => { W.qs.forEach((x, i) => { if (!told(x)) { x.a = -1; const r = $(`[name=p${i}][value="-1"]`, el); if (r) r.checked = true; } }); picReady(); picSave(); $('[data-write]', el).focus(); };
+    picReady();
+  }
+  async function askPic(n, more) {
+    const p = W.pic; if (!p || W.busy) return; const ac = W.busy = new AbortController(), was = [W.qs, W.see], old = more ? W.qs.length : 0; let ok = false;
+    W.msg = ''; W.asking = true; if (!more) { W.qs = []; W.see = []; } face(); picAsk(); show(); if (!more && innerWidth < 1000) $('#askout').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    try {
+      const s = await P.ready(); if (!s) { W.msg = AWAY; return; }
+      const r = await s(P.picQuestions(W.note.trim(), more ? picQA() : '', n), { images: [p.blob], signal: ac.signal, cache: false, ...OPUS, onText: () => {} }); if (ac.signal.aborted) throw 0;
+      const got = P.readPicQuestions(r.text || '', n), fresh = got.qs.map((x) => ({ ...x, a: null, own: '' })); if (!fresh.length) throw { code: 'empty_completion' };
+      W.qs = more ? [...W.qs, ...fresh] : fresh; if (!more) W.see = got.see; ok = true; picSave();
+    } catch (e) { W.msg = ac.signal.aborted ? 'وقفت الأسئلة.' : P.why(e); }
+    finally { if (!ok) [W.qs, W.see] = was; W.busy = null; W.asking = false; face(); picAsk(); show(); const t = ok && $(more ? `#askout ol>li:nth-child(${old + 1})` : '#askout'); if (t && $('#mk')) { t.scrollIntoView({ block: more || innerWidth < 1000 ? 'start' : 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }); (more ? $('input', t) : $('h2', t)).focus({ preventScroll: true }); } }
+  }
+  function show() { const o = $('#out'); if (!$('#mk')) return; const first = W.kind === 'website' && !W.done && !(W.busy && !W.asking); o.hidden = first && (W.qs.length > 0 || W.asking); if (first) { o.innerHTML = '<p class="idle">أضف صورتك، والأسئلة تطلع هنا.</p>'; return; } if (W.asking) { o.hidden = true; return; } result($('#out'), { t: W.busy ? W.text : W.done, busy: W.busy, tools: W.kind === 'website', wait: 'يشوف صورتك', say: W.check ? 'يراجع البرومت على صورتك ويصلح الأخطاء' : '' }); }
   function result(o, { t, busy, tools, wait, say }) {
     if (!o) return; const live = $('[data-stop]', o);
     if (busy && live && t && $('.doc', o)) { $('.fh p', o).textContent = say || `يكتب، ${t.split(/\s+/).length} كلمة`; $('.doc', o).innerHTML = doc(t); return; }   // the Stop button stays the same element while the text grows
@@ -185,24 +217,24 @@
     } finally { L.busy = null; L.text = ''; likeFace(s.id); likeShow(s.id); }
   }
   async function write() {
-    const p = W.pic; if (!p || W.busy) return; const { kind, take } = W, ac = W.busy = new AbortController(); W.text = ''; W.msg = ''; face(); show();
-    if (innerWidth < 1000) $('#out').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+    const p = W.pic; if (!p || W.busy) return; const { kind, take } = W, qa = kind === 'website' ? picQA() : ''; if (kind === 'website' && (!W.qs.length || !W.qs.every(told))) return; const ac = W.busy = new AbortController(); W.text = ''; W.msg = ''; face(); picAsk(true); show();
+    if (innerWidth < 1000 || kind === 'website') $('#out').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
     try {
       const s = await P.ready(); if (!s) { W.msg = AWAY; return; }
       const near = kind === 'website' ? await P.closeUps(p, ((await s.limits().catch(() => null))?.images?.maxCount || 1) - 1) : [], images = [p.blob, ...near]; if (ac.signal.aborted) throw 0;
-      let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take, near.length), { images, signal: ac.signal, ...OPUS, onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
+      let t0 = 0; const r = await s(P.build(kind, W.note.trim(), take, near.length, qa), { images, signal: ac.signal, ...OPUS, onText: ({ text }) => { if (ac.signal.aborted) return; W.text = P.clean(text); const n = performance.now(); if (n - t0 > 160) { t0 = n; show(); } } });
       let out = P.clean(r.text || ''); if (!out) throw new Error('empty');
       if (kind === 'website' && !r.truncated) {   // second look, corrections only. Whatever happens here, the written prompt stays
         out = out.replace(/## BUILD RULES[\s\S]*$/, '').trim(); W.text = out; W.check = true; show();
-        try { const c = await s(P.review(out, W.note.trim(), near.length), { images, signal: ac.signal, ...OPUS }), f = P.correct(out, c.text || ''); out = f.t; W.msg = f.n ? `راجعه Claude على صورتك وصلّح ${f.n === 1 ? 'شي واحد' : f.n === 2 ? 'شيئين' : f.n < 11 ? `${f.n} أشياء` : `${f.n} شي`}.` : 'راجعه Claude على صورتك.'; } catch { W.msg = ac.signal.aborted ? 'وقفت المراجعة. البرومت قدامك كامل بدونها.' : 'البرومت كامل، بس المراجعة ما كملت.'; }
+        try { const c = await s(P.review(out, W.note.trim(), near.length, qa), { images, signal: ac.signal, ...OPUS }), f = P.correct(out, c.text || ''); out = f.t; W.msg = f.n ? `راجعه Claude على صورتك وصلّح ${f.n === 1 ? 'شي واحد' : f.n === 2 ? 'شيئين' : f.n < 11 ? `${f.n} أشياء` : `${f.n} شي`}.` : 'راجعه Claude على صورتك.'; } catch { W.msg = ac.signal.aborted ? 'وقفت المراجعة. البرومت قدامك كامل بدونها.' : 'البرومت كامل، بس المراجعة ما كملت.'; }
       }
       W.msg = `${wrote(r)} ${W.msg}`.trim();
-      W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; store.set('image', { kind, take, done: W.done });
+      W.done = kind === 'website' ? `${out}\n\n${RULES}\n` : `${out}\n`; if (r.truncated) W.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; picSave();
     } catch (e) {
       W.msg = ac.signal.aborted ? 'وقفت الكتابة.' : P.why(e);
       // after a break a long half stays readable
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { const half = P.clean(e?.text || ''); if (half.length > 400) { W.done = half + '\n'; W.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
-    } finally { W.busy = null; W.check = false; W.text = ''; face(); show(); }
+    } finally { W.busy = null; W.check = false; W.text = ''; face(); picAsk(!!W.done); show(); }
   }
 
   /* ---------- the visitor's idea: a plan first, then the prompt for it ---------- */
