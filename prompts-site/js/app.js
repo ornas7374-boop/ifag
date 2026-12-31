@@ -99,16 +99,15 @@
   }
 
   /* ---------- a prompt from the visitor's own picture ---------- */
-  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', take: 'idea', note: '', text: '', done: '', busy: null, msg: '' };
+  const P = window.FROM_IMAGE, W = { pic: null, kind: 'website', take: 'exact', note: '', text: '', done: '', busy: null, msg: '' };
   { const o = store.get('image', null); if (o && typeof o.done === 'string' && P.KINDS[o.kind]) { W.done = o.done; W.kind = o.kind; } }
   const RULES = (S[0].prompt.match(/## BUILD RULES[\s\S]*$/) || [''])[0].trim();
   function fromImage() {
     document.title = `برومت من صورتك | ${NAME}`;
     main.innerHTML = `<div class="in"><nav class="crumb" aria-label="مكانك في الموقع"><a href="#all"><bdi>3D</bdi></a><i>/</i><b aria-current="page">برومت من صورتك</b></nav>
-    <div class="mk"><form id="mk"><h1>اطلع برومت من صورتك</h1><p class="desc"><bdi>Claude</bdi> يدرس الصورة، وياخذ فكرتها وحركتها ومستواها، ويكتب لك برومت لشي جديد.</p>
+    <div class="mk"><form id="mk"><h1>اطلع برومت من صورتك</h1><p class="desc"><bdi>Claude</bdi> يكتب لك برومت على حسب صورتك نفسها: صورها وكلامها وألوانها وترتيبها، ويضيف لها عمق وحركة <bdi>3D</bdi>. لما تلصق البرومت في الأداة، أرفق نفس الصورة معه.</p>
       <label class="drop" id="drop"><input id="file" type="file" accept="image/*" class="sr"><span id="dropin"></span></label>
       <fieldset><legend>وش تبي البرومت يسوي؟</legend><div class="kinds">${Object.entries(P.KINDS).map(([k, v]) => `<label><input class="sr" type="radio" name="kind" value="${k}"${k === W.kind ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
-      <fieldset><legend>وش ياخذ من الصورة؟</legend><div class="kinds two">${Object.entries(P.TAKES).map(([k, v]) => `<label><input class="sr" type="radio" name="take" value="${k}"${k === W.take ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <label class="note" for="note">تبي تغيّر أو تضيف شي؟ <i>اختياري</i></label><textarea id="note" rows="2" maxlength="600" dir="auto" placeholder="مثال: خله لمتجر قهوة اسمه دلة"></textarea>
       <button class="white" id="goimg" type="submit"></button><p class="msg" id="msg" role="status"></p></form>
       <section class="out" id="out" aria-label="البرومت المقترح"></section></div></div>`;
@@ -116,7 +115,6 @@
     f.onchange = () => { if (f.files[0]) take(f.files[0]); f.value = ''; };
     ['dragenter', 'dragover'].forEach((n) => d.addEventListener(n, () => d.classList.add('over'))); ['dragleave', 'drop'].forEach((n) => d.addEventListener(n, () => d.classList.remove('over')));
     $$('[name=kind]').forEach((x) => { x.onchange = () => { W.kind = x.value; }; });
-    $$('[name=take]').forEach((x) => { x.onchange = () => { W.take = x.value; }; });
     $('#mk').onsubmit = (e) => { e.preventDefault(); W.busy ? W.busy.abort() : write(); };
     face(); show(); P.ready().then((s) => { if (!s && !W.msg) { W.msg = AWAY; face(); } });
   }
