@@ -1,5 +1,21 @@
 [
  {
+  "id": "shubbak",
+  "title": "Shubbak Paris: A Perfume From Dusk to Night",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Arabic scroll film with six perfumes and an order form",
+  "added": "Jan 1, 2027",
+  "live": "https://claude.ai/artifact/W48LxQS3HQUPBsXqWBVxR4",
+  "rec": "shubbak",
+  "desc": "A perfume bottle at a window over Paris. Its spray covers the screen, three scent layers slide over each other, six bottles stand on lit shelves, and the one you choose flies out to the balcony at night.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
   "id": "qumash",
   "title": "Qumash: Pictures That Move Like Cloth",
   "cat": "Studio",
