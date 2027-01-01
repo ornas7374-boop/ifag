@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ضباب اللافندر</title>
+<meta name="description" content="عطور فرنسية تبدأ من حقل هادئ وقت الغروب. ادخل الزجاجة، مرّ على باريس والمعمل، واختر عطرك من ست قوارير.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#020b15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23162c44'/%3E%3Cpath d='M12.500 4h7v7h-7zM8 13h16v15H8z' fill='%23b9d4ea'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/el-messiri-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#order" data-go="order">اطلب الآن</a>
+<header class="head"><div class="in">
+  <a class="name" href="#top" data-go="start">ضباب اللافندر</a>
+  <nav class="links" aria-label="الأقسام"><a href="#paris" data-go="paris">باريس</a><a href="#lab" data-go="lab">المعمل</a><a href="#scents" data-go="scents">العطور</a></nav>
+  <a class="button small" href="#order" data-go="order">اطلب الآن</a>
+  <button class="menuB" type="button" id="menuB" aria-haspopup="dialog">القائمة</button>
+</div></header>
+<dialog class="menu" id="menu" aria-label="القائمة"><button type="button" id="menuX">إغلاق</button><a href="#paris" data-go="paris">باريس</a><a href="#lab" data-go="lab">المعمل</a><a href="#scents" data-go="scents">العطور</a><a class="button" href="#order" data-go="order">اطلب الآن</a></dialog>
+<main id="top">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas><img class="poster" src="media/still.webp" width="1600" height="1000" alt="قارورة عطر على بلاطة حجر وسط حقل لافندر وقت الغروب" hidden>
+    <div class="veil v1"></div><div class="veil v2"></div>
+    <section class="s s1" data-s="1"><h1>ضباب اللافندر</h1><div class="low"><p class="lead">عطور فرنسية تبدأ من حقل هادئ وقت الغروب.</p><div class="two"><a class="button" href="#scents" data-go="scents">اختر عطرك</a><a class="button second" href="#inside" data-go="inside">ادخل الزجاجة</a></div></div></section>
+    <section class="s side" data-s="2" id="inside" tabindex="-1"><h2>عالم كامل في الداخل</h2><p>كل عطر له عمقه. انزل بهدوء، ودع الفقاعات تأخذك إلى ما بعده.</p></section>
+    <section class="s side" data-s="3" id="paris" tabindex="-1"><h2>الروح من باريس</h2><p>سطوح هادئة وأنوار بعيدة، ومدينة تعرف كيف تترك أثرًا.</p></section>
+    <section class="s side" data-s="4" id="lab" tabindex="-1"><h2>قطرة بعد قطرة</h2><p>العطر لا يستعجل. كل قطرة تأخذ وقتها حتى تجد مكانها.</p></section>
+    <section class="s side" data-s="5"><h2>التفاصيل تستحق النظر</h2><ul class="facts"><li>زجاج سميك صافٍ</li><li>غطاء معدني مصقول</li><li>سائل بلون ذهبي خافت</li></ul></section>
+    <section class="s s6" data-s="6" id="scents" tabindex="-1" aria-label="العطور"><div class="taps" id="taps" role="group" aria-label="القوارير في الصف"></div>
+      <div class="panel pick"><div class="ttl"><h2>اختر عطرك</h2><p class="tiny">الأسماء والمكونات والأسعار (مثال)</p></div><div class="swap" id="swap" aria-live="polite"><div class="row"><h3 id="sn"></h3><p class="price" id="sp"></p></div><p><span class="lab">المكونات</span> <span id="sl"></span></p></div><div class="acts"><button class="button" type="button" id="take">اختر هذا العطر</button><button class="button second" type="button" id="prev">السابق</button><button class="button second" type="button" id="next">التالي</button></div></div>
+      <ul class="all" id="all"></ul></section>
+    <section class="s s7" data-s="7" id="order" tabindex="-1" aria-label="الطلب"><div class="panel"><h2>عطرك جاهز</h2><p>أغلقنا العلبة وربطنا الشريط، وبقي طلبك.</p>
+      <label for="fs">العطر المختار</label><select class="field" id="fs"></select>
+      <button class="button" type="button" id="buy">اطلب عطرك</button>
+      <div class="result" id="result" tabindex="-1" hidden><p>نص طلبك جاهز، انسخه وأرسله لنا.</p><pre id="text"></pre><button class="button second" type="button" id="copy">انسخ الطلب</button><span role="status" id="done"></span></div>
+      <p class="foot">ضباب اللافندر (اسم مؤقت)</p></div></section>
+  </div>
+</main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

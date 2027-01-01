@@ -1,0 +1,31 @@
+<style>
+  .root { flex-direction: column; width: 440px; }
+  .content { flex-direction: column; gap: 8px; padding-top: 26px; padding-left: 26px; padding-right: 26px; padding-bottom: 14px; }
+  .eyebrow { color: #c9a66b; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+  .title { color: #f4efe6; font-size: 34px; font-weight: 700; line-height: 1.1; }
+  .body { color: #cfc8bb; font-size: 18px; line-height: 1.4; }
+  .hints { flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 12px; border-color: #3a3833; border-width: 0; }
+  .hint { color: #a9a294; font-size: 15px; line-height: 1.35; }
+  .button { justify-content: flex-start; margin-left: 26px; margin-right: 26px; margin-bottom: 24px; }
+</style>
+<Panel class="root">
+  <div class="content">
+    <div class="eyebrow">STUDYVERSE</div>
+    <div class="title">Your desk is ready.</div>
+    <div class="body">A quiet room, a timer and your books, within reach.</div>
+    <div class="hints">
+      <div class="hint">Pinch near a book, mug or notebook to pick it up. Open your hand to let go.</div>
+      <div class="hint">Use both hands on the globe to turn and resize it.</div>
+      <div class="hint">Point at a button and pinch, or touch it with a fingertip.</div>
+      <div id="xr-note" class="hint">Headset: Meta Quest 2, 3, 3S or Pro in the Quest Browser.</div>
+    </div>
+  </div>
+  <Button id="xr-button" class="button">
+    <ButtonIcon><RectangleGoggles></RectangleGoggles></ButtonIcon>
+    <ButtonLabel>Enter VR</ButtonLabel>
+  </Button>
+  <Button id="exit-button" class="button" style="display: none">
+    <ButtonIcon><LogIn></LogIn></ButtonIcon>
+    <ButtonLabel>Back to browser</ButtonLabel>
+  </Button>
+</Panel>

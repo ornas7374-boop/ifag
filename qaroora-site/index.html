@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عطور فرنسية</title>
+<meta name="description" content="عطر فرنسي في قارورة من الكريستال، يظهر تحت حزمة ضوء واحدة، وتنفصل طبقاته الثلاث مع التمرير.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="preload" href="fonts/amiri-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#order">انتقل إلى الطلب</a>
+<header><a class="word" href="#top">عطور فرنسية</a><button class="count" id="count" type="button"><span id="num">١</span><i>/</i><span>٤</span></button></header>
+<div class="line" aria-hidden="true"><i id="bar"></i></div>
+<main id="top">
+  <div class="stage"><canvas id="gl" aria-hidden="true"></canvas>
+    <p class="hint" data-w="hint">مرّر للأسفل</p>
+    <section class="s s1" aria-label="الظهور"><div class="pic"></div><div class="txt"><h1 data-w="h1">عطرٌ فرنسي، يبدأ بهدوء</h1><p data-w="sub1">قارورة من الكريستال، وسائلٌ كهرماني ينتظر الضوء.</p></div></section>
+    <section class="s s2" aria-label="الطبقات"><div class="pic"></div><h2 data-w="t2">ثلاث طبقات في قارورة واحدة</h2>
+      <ul><li data-w="l1"><i></i><span>الافتتاحية — برغموت (مثال)</span></li><li data-w="l2"><i></i><span>القلب — ورد (مثال)</span></li><li data-w="l3"><i></i><span>القاعدة — عنبر (مثال)</span></li></ul>
+      <p class="note" data-w="note2">كل عطرٍ يُروى على ثلاث مراحل: ما تشمّه أولاً، وما يبقى في القلب، وما يدوم على الجلد.</p></section>
+    <section class="s s3" aria-label="الرذاذ"><div class="pic"></div><h2 data-w="line3">يكتمل العطر حين تجتمع طبقاته.</h2></section>
+    <section class="s s4" id="order" aria-label="الطلب" tabindex="-1"><div class="pic"></div><div class="grab" id="grab" aria-hidden="true"></div>
+      <form class="panel" data-w="panel"><h2>اختر حجمك</h2><p>اختر الحجم المناسب واطلب عطرك.</p>
+        <fieldset><legend class="sr">الحجم</legend><label><input type="radio" name="size" value="0"><span>٣٠ مل</span></label><label><input type="radio" name="size" value="1" checked><span>٥٠ مل</span></label><label><input type="radio" name="size" value="2"><span>١٠٠ مل</span></label></fieldset>
+        <p class="price" aria-live="polite"><b id="price">٤٩٠ ر.س</b> <small>(مثال)</small></p>
+        <a class="buy" id="buy" target="_blank" rel="noopener">اطلب عطرك</a>
+        <p class="foot">الأسعار والنوتات أمثلة مؤقتة.</p></form></section>
+  </div>
+</main>
+<p class="nogl" id="nogl" role="status" hidden>يُعرض العطر بصورة ثابتة على جهازك.</p>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

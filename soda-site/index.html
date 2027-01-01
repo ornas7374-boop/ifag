@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tendril — sparkling botanical soda</title>
+<meta name="claude:search" content="An interactive 3D shop page for a sparkling botanical soda in four flavours. A can floats in a live drink: grab it, throw it or shake it into a fizz burst, and stir the water and floating fruit. Liquid floods the screen to switch flavour, and a fridge cart builds a mixed 12-pack. Like a product landing page with a WebGL can.">
+<meta name="description" content="Sparkling botanical soda in four flavours. Grab the can, shake it, stir the water, and fill a mixed 12-pack.">
+<meta name="theme-color" content="#E4EEE8">
+<link rel="preload" href="fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body data-flavour="cucumber">
+<div class="bg" aria-hidden="true"></div>
+<div class="bigword" aria-hidden="true"><span class="bigword__in"></span></div>
+<canvas id="gl" aria-label="Interactive can floating in the drink. Drag to throw it, shake it to make it fizz."></canvas>
+
+<header class="top">
+  <a class="logo" href="#" aria-label="tendril home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9M12 13c-3-1-5-3.5-5-7 3 .3 5 2.5 5 5.5M12 11c2-1.6 3.6-3.8 3.6-6.5-2.6.6-3.8 2.6-3.6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>tendril</span>
+  </a>
+  <nav class="nav">
+    <div class="menu">
+      <button class="nav__link" id="flavoursBtn" aria-expanded="false" aria-controls="flavourMenu">Flavours</button>
+      <ul class="menu__list" id="flavourMenu" hidden></ul>
+    </div>
+    <button class="nav__link" id="stockistsBtn">Stockists</button>
+    <button class="pill" id="soundBtn" aria-pressed="false"><span class="pill__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill__txt">Sound off</span></button>
+    <button class="bag" id="bagBtn" aria-label="Open your fridge">Bag <span class="bag__n" id="bagCount">0</span></button>
+  </nav>
+</header>
+
+<main class="ui">
+  <section class="intro">
+    <p class="eyebrow"><i class="dot"></i><span id="idx">N° 01 / 04</span> · Sparkling botanical soda</p>
+    <h1 class="title"><span id="title">Cucumber</span><em id="subtitle">&amp; elderflower</em></h1>
+    <dl class="spec" id="spec">
+      <div class="spec__row spec__row--wide"><dt>Botanicals</dt><dd id="botanicals"></dd></div>
+      <div class="spec__row"><dt>Sugar</dt><dd id="sugar"></dd><dt>Per can</dt><dd>330 ml</dd></div>
+      <div class="spec__row"><dt>Batch</dt><dd id="batch"></dd><dt>Fizz</dt><dd id="fizz"></dd></div>
+    </dl>
+  </section>
+
+  <aside class="meter">
+    <p class="kcal"><small>Per can</small><b id="kcal">7</b><em>kcal</em></p>
+    <div class="gauge" aria-hidden="true">
+      <svg viewBox="0 0 200 118">
+        <path class="gauge__track" d="M20 100 A80 80 0 0 1 180 100"/>
+        <path class="gauge__fill" id="gaugeFill" d="M20 100 A80 80 0 0 1 180 100"/>
+        <g id="ticks"></g>
+        <text x="58" y="116">FLAT</text><text x="142" y="116" text-anchor="end">WILD</text>
+        <g id="needle"><line x1="100" y1="100" x2="100" y2="34"/><circle cx="100" cy="100" r="6"/></g>
+      </svg>
+    </div>
+    <p class="co2"><span>CO<sub>2</sub> · <b id="fizzWord">Crisp</b></span><b id="vol">3.2 vol</b></p>
+    <p class="hint" id="hint">Shake the can in the air, then let it go.</p>
+  </aside>
+
+  <section class="buy">
+    <p class="desc" id="desc"></p>
+    <div class="buy__row">
+      <button class="btn" id="addBtn">Add a 12-pack <span>€24</span></button>
+      <span class="buy__note">12 × 330 ml</span>
+    </div>
+  </section>
+
+  <nav class="switcher" aria-label="Choose a flavour">
+    <button class="switcher__arrow" id="prevBtn" aria-label="Previous flavour">←</button>
+    <div class="switcher__cans" id="switcher"></div>
+    <button class="switcher__arrow" id="nextBtn" aria-label="Next flavour">→</button>
+  </nav>
+</main>
+
+<canvas id="flood" aria-hidden="true"></canvas>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Your fridge" aria-hidden="true">
+  <div class="drawer__in">
+    <header class="drawer__head">
+      <h2>Your fridge</h2><span class="drawer__count" id="canCount">0 cans</span>
+      <button class="x" id="closeBtn" aria-label="Close">×</button>
+    </header>
+    <div class="drawer__body" id="drawerBody">
+      <div class="fridge" id="fridge" aria-label="Cans in your fridge">
+        <div class="fridge__light"></div>
+        <div class="fridge__shelf" id="shelf1"></div>
+        <div class="fridge__shelf" id="shelf2"></div>
+        <p class="fridge__empty" id="fridgeEmpty">Empty. Add a 12-pack or build a mix below.</p>
+        <span class="fridge__more" id="fridgeMore" hidden></span>
+      </div>
+      <ul class="lines" id="lines"></ul>
+      <section class="mix">
+        <header class="mix__head"><h3>Mix a 12-pack</h3><span id="mixCount">0 / 12 · €26</span></header>
+        <div class="crate" id="crate"></div>
+        <div class="mix__pick" id="mixPick"></div>
+        <div class="mix__foot">
+          <button class="link" id="fillRandom">Fill the rest at random</button>
+          <button class="btn btn--sm" id="addMix" disabled>Add mix to fridge</button>
+        </div>
+      </section>
+      <dl class="sum" id="sum">
+        <div><dt>Subtotal</dt><dd id="subtotal">€0.00</dd></div>
+        <div><dt>Can deposit <small id="depN"></small></dt><dd id="deposit">€0.00</dd></div>
+        <div><dt>Delivery <small>free over €40</small></dt><dd id="delivery">—</dd></div>
+        <div class="sum__total"><dt>Total</dt><dd id="total">€0.00</dd></div>
+      </dl>
+      <button class="btn btn--block" id="checkout" disabled>Checkout</button>
+    </div>
+    <div class="cheers" id="cheers" hidden>
+      <div class="cheers__cans" id="cheersCans"></div>
+      <div class="cheers__bubbles" id="bubbles" aria-hidden="true"></div>
+      <h3>Cheers.</h3>
+      <p>Order <b id="orderNo"></b> is in.<br><span id="orderSum"></span></p>
+      <p class="demo">Demo store — no payment was taken</p>
+      <button class="btn" id="backBtn">Back to the drink</button>
+    </div>
+  </div>
+</aside>
+
+<div class="modal" id="stockists" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="modal__card">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="stTitle">Stockists</h2>
+    <ul>
+      <li><b>Riyadh</b><span>Olaya · The Pantry Co.</span></li>
+      <li><b>Jeddah</b><span>Al Rawdah · Greenroom Grocer</span></li>
+      <li><b>Dubai</b><span>Alserkal · Corner Fridge</span></li>
+      <li><b>London</b><span>Hackney · Soft Goods</span></li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">tendril needs JavaScript for the floating can.</p></noscript>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

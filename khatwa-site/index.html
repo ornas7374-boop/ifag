@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KHATWA</title>
+<meta name="description" content="Six shoes in 3D. Turn them, pick a size, take a pair.">
+<meta name="theme-color" content="#070708">
+<link rel="preload" href="fonts/b700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-ink="light">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 120 44"><path d="M52 7C68 0 98-1 112 9c11 8 9 23-6 29-17 7-34-4-50-5C48 32 45 28 45 21c0-7 2-11 7-14Z"/><path d="M34 8C24 3 12 4 6 12-1 21 3 34 15 37c7 1.5 13-1 18-2.5 3.5-1 5-3 5-6V13.5c0-2.5-1.5-4.300-4-5.5Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-size" viewBox="0 0 24 24"><rect x="2.8" y="7.5" width="18.4" height="9" rx="1.6"/><path d="M7 7.5v4M11 7.5v3M15 7.5v4M19 7.5v3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3.5 15 3.5 9.2A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8.5h14l-.8 11.500H5.800Z"/><path d="M8.800 8.500V7a3.200 3.200 0 0 1 6.400 0v1.500"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></symbol>
+</svg>
+
+<main class="stage" id="stage">
+  <div class="bg" id="bg"></div>
+  <div class="flood" id="f1"></div>
+  <div class="flood" id="f2"></div>
+  <svg class="water" aria-hidden="true" viewBox="0 0 120 44"><use href="#mark"/></svg>
+  <div class="gl" id="gl"><canvas id="cv" role="img" aria-label="Shoe in 3D. Drag to turn it."></canvas><canvas id="ghost" aria-hidden="true"></canvas><img id="still" alt="" hidden></div>
+
+  <header>
+    <button class="brand" data-go="home"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>Khatwa</b><small>Made for walking</small></span></button>
+    <nav aria-label="Main">
+      <button data-go="home" aria-current="page">Home</button><button data-go="shop">Shop</button><button data-go="low">Low</button><button data-go="high">High</button>
+    </nav>
+    <div class="icons">
+      <button data-go="search" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <button data-go="size" aria-label="Find your size"><svg><use href="#i-size"/></svg></button>
+      <button id="save" aria-pressed="false" aria-label="Save this shoe"><svg><use href="#i-heart"/></svg></button>
+      <button data-go="bag" aria-label="Bag, empty" id="bagb"><svg><use href="#i-bag"/></svg><i id="count" hidden></i></button>
+    </div>
+  </header>
+
+  <div class="head">
+    <h1>Walk in like<br>you mean it.</h1>
+    <p class="swap" id="name"></p>
+  </div>
+  <fieldset class="sizes" id="sizes"><legend>Size (EU)</legend></fieldset>
+
+  <div class="foot">
+    <div class="price"><p class="swap" id="line"></p><p class="swap" id="price"></p></div>
+    <div class="buy">
+      <div class="step"><button id="prev" aria-label="Previous shoe"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span id="num"></span><button id="next" aria-label="Next shoe"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
+      <button class="go" id="buy">Buy now</button>
+    </div>
+  </div>
+  <div class="turn"><svg class="arc" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q300 40 600 4"/></svg><button id="knob" aria-label="Next shoe. Drag to turn this one."><svg><use href="#i-turn"/></svg></button></div>
+  <p class="sr" aria-live="polite" id="say"></p>
+</main>
+
+<dialog id="sheet" aria-labelledby="st"><div class="in"><div class="top"><h2 id="st"></h2><button id="x" aria-label="Close"><svg><use href="#i-x"/></svg></button></div><div id="body"></div></div></dialog>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sadim One, a pocket perfume sprayer</title>
+<meta name="claude:search" content="Product site for a refillable pocket perfume sprayer: a stone name breaks out of a slab, the sprayer comes apart into nine pieces, three worlds burn into each other, and you can reserve one.">
+<meta name="description" content="A refillable perfume sprayer in one aluminium shell. Three finishes, three scents, nine parts that all come apart.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050608">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="wait">
+<a class="skip" href="#faq">Skip to questions</a>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+<p id="count" aria-hidden="true">0</p>
+<header id="top"><a id="logo" href="#hero" aria-label="Sadim, back to the start"><svg viewBox="0 0 86 100"><path class="mk"/></svg></a>
+  <nav aria-label="Main"><a href="#parts">Anatomy</a><a href="#finishes">Finishes</a><a href="#scents">Scents</a><a href="#faq">Questions</a></nav>
+  <div class="tools"><button type="button" id="sound" aria-pressed="false" aria-label="Sound"><i></i><i></i><i></i><i></i></button><button type="button" class="btn" data-reserve>Reserve</button></div></header>
+<main>
+  <section id="hero"><h1 class="vh">Sadim One</h1>
+    <h2 class="h2 rv">Mist, kept<br>in stone.</h2>
+    <div class="side"><p class="rv">Sadim One is a pocket perfume sprayer in one solid aluminium shell. No cap and no pump, only a line of light that wakes when you lift it.</p><p class="acts"><button type="button" class="btn" data-reserve>Reserve yours</button><a class="lnk" href="#parts">See inside</a></p></div></section>
+  <section id="wake"><h2 class="h1 rv">It wakes<br>when you<br>lift it.</h2>
+    <button type="button" id="hold"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="29" class="go"/></svg><span>Hold to spray</span></button>
+    <div class="side"><p class="rv">There is no button to find. A sensor feels it leave the table, the seam lights up, and the pump is ready in 0.2 seconds.</p><dl><div><dt>Mist</dt><dd><b id="ml">0.00</b><small>ml</small></dd></div><div><dt>Left</dt><dd><b id="left">8.0</b><small>ml</small></dd></div></dl></div></section>
+  <section id="parts"><div class="pin"><h2 class="h2 rv">Nine parts.<br>Nothing glued.</h2><p class="side rv">Every piece unclips. When the battery gets old you change the battery, not the sprayer.</p><div id="tags"></div></div></section>
+  <section id="chip"><div class="pin"><div class="mid"><h2 class="h2 rv">It knows<br>when to stop.</h2><p class="rv">One chip counts every spray. Too close, too long or too many, and it closes the nozzle before the scent gets loud.</p></div></div></section>
+  <div id="finishes">
+    <section class="fin" data-w="0"><h2 class="big">Slate</h2><p class="rv">Bare aluminium, blasted until it shines like wet rock. Cold when you pick it up.</p></section>
+    <section class="fin" data-w="1"><h2 class="big">Petal</h2><p class="rv">Satin rose over a copper base. It turns with the light, the way the real ones do.</p></section>
+    <section class="fin ink" data-w="2"><h2 class="big">Fern</h2><p class="rv">Deep olive, matte, with a pale steel foot. The quiet one.</p></section>
+    <div id="sw" role="group" aria-label="Finish"><button type="button" data-w="0"><i></i>Slate</button><button type="button" data-w="1"><i></i>Petal</button><button type="button" data-w="2"><i></i>Fern</button></div>
+  </div>
+  <section id="see" class="ink"><h2 class="h2 rv">See<br>through it.</h2><p class="rv">Move across the sprayer. The lens shows what the shell hides.</p><ul class="chips" id="lens"><li>Mesh nozzle</li><li>Motion sensor</li><li>350 mAh cell</li></ul></section>
+  <section id="details" class="ink">
+    <figure class="c1"><div><img src="img/macro-seam.webp" alt="Amber perfume behind clear walls, above the lit seam" loading="lazy" width="900" height="900"></div><figcaption><b>0.4 mm</b> The gap all the way round the seam. Light gets out, perfume doesn’t.</figcaption></figure>
+    <figure class="c2"><div><img src="img/macro-foot.webp" alt="The polished foot of the sprayer from below" loading="lazy" width="900" height="900"></div><figcaption><b>USB-C</b> Sunk into the foot, so it still stands up straight.</figcaption></figure>
+    <figure class="c3"><div><img src="img/macro-board.webp" alt="The circuit board with its single chip" loading="lazy" width="900" height="900"></div><figcaption><b>One chip</b> It reads the pump, the cell and your hand.</figcaption></figure>
+    <figure class="c4"><div><img src="img/macro-top.webp" alt="The funnel at the top of the vial with the steel riser below it" loading="lazy" width="900" height="900"></div><figcaption><b>No edges</b> The top follows the same curve as the seam.</figcaption></figure>
+    <i class="x x1"></i><i class="x x2"></i><i class="x x3"></i><i class="x x4"></i></section>
+  <section id="weight" class="ink"><p class="gram"><b id="g">58</b> g</p><p class="sub">About the same as an egg.</p>
+    <div class="note" aria-hidden="true"><svg viewBox="0 0 120 34"><path class="bar"/><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="102" cy="17" r="14"/><ellipse cx="102" cy="17" rx="6" ry="14"/><path d="M88 17h28M90 9.500h24M90 24.500h24"/></g></svg><p>Battery inside.<br>Keep it out of the bin.</p></div>
+    <dl class="spec"><div><dt>Size</dt><dd>110 × 25 × 12 mm</dd></div><div><dt>Vial</dt><dd>8 ml, refillable</dd></div><div><dt>Sprays</dt><dd>about 120 per vial</dd></div><div><dt>Battery</dt><dd>350 mAh, replaceable</dd></div><div><dt>Charge</dt><dd>25 min, USB-C</dd></div><div><dt>Nozzle</dt><dd>steel mesh, 5 micron</dd></div><div><dt>In the box</dt><dd>sprayer, empty vial, funnel</dd></div></dl></section>
+  <section id="scents" class="ink"><div class="card"><h2 class="h2 rv">Three scents.<br>No sugar.</h2>
+    <div class="list" role="radiogroup" aria-label="Scent" id="scent"><button type="button" role="radio" aria-checked="true" data-s="0"><i style="--c:#2f6f78"></i><b>Wet Stone</b><span>Rain, iris, cold iron</span></button><button type="button" role="radio" aria-checked="false" data-s="1"><i style="--c:#7a1f1c"></i><b>Night Tea</b><span>Smoked leaf, a little bergamot</span></button><button type="button" role="radio" aria-checked="false" data-s="2"><i style="--c:#d1761c"></i><b>Dry Cedar</b><span>Wood, salt, warm paper</span></button></div>
+    <div class="row"><div class="size" role="radiogroup" aria-label="Vial size" id="size"><button type="button" role="radio" aria-checked="false">4</button><button type="button" role="radio" aria-checked="true">8</button><span>ml</span></div><p><b id="price">€24</b> for two vials</p></div></div></section>
+  <section id="yours"><div class="pin"><h2 class="big">Yours.</h2><p id="ch">Choose your stone.</p><div id="three"><button type="button" data-w="0"><b>Slate</b><small>€89</small></button><button type="button" data-w="1"><b>Petal</b><small>€89</small></button><button type="button" data-w="2"><b>Fern</b><small>€89</small></button></div><p class="buy"><button type="button" class="btn" id="buy" data-reserve>Reserve Petal, €89</button></p></div></section>
+  <section id="faq"><h2 class="h2 rv">Straight<br>answers.</h2><div class="qs">
+    <details><summary>Who is it for?</summary><p>Anyone who carries a scent. Fill it with your own perfume or with one of ours.</p></details>
+    <details><summary>Can I take it on a plane?</summary><p>Yes, in your cabin bag. It holds 8 ml, far below the 100 ml limit.</p></details>
+    <details><summary>How long does a charge last?</summary><p>About 600 sprays. For most people that is two months of mornings.</p></details>
+    <details><summary>Can I refill the vial?</summary><p>Yes. Pull it up, pour, push it back until the light blinks once.</p></details>
+    <details><summary>Can I change the battery myself?</summary><p>Yes. Unclip the foot, slide the old cell out and the new one in. No tools.</p></details>
+    <details><summary>What do I do with it at the end?</summary><p>Send it back to us. We take it apart and use the aluminium again.</p></details></div></section>
+  <section id="end"><h2 class="h3 rv">One line of light. One breath.</h2><button type="button" class="btn" data-reserve>Reserve yours</button></section>
+</main>
+<footer><p class="strip">Perfume burns. Keep it away from flames and from your eyes.</p><div class="bar"><svg viewBox="0 0 86 100" aria-hidden="true"><path class="mk"/></svg><nav aria-label="Footer"><a href="#parts">Anatomy</a><a href="#finishes">Finishes</a><a href="#details">Details</a><a href="#scents">Scents</a><a href="#faq">Questions</a></nav><p>Sadim, 2026</p></div></footer>
+<dialog id="res" aria-labelledby="rt"><form method="dialog" id="rf"><header><h2 id="rt">Reserve one</h2><button type="button" id="rx" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button></header>
+  <fieldset><legend>Finish</legend><div class="opt" id="rw"><label><input type="radio" name="w" value="0"><span><i class="s0"></i>Slate</span></label><label><input type="radio" name="w" value="1" checked><span><i class="s1"></i>Petal</span></label><label><input type="radio" name="w" value="2"><span><i class="s2"></i>Fern</span></label></div></fieldset>
+  <fieldset><legend>First scent</legend><div class="opt" id="rs"><label><input type="radio" name="s" value="0" checked><span>Wet Stone</span></label><label><input type="radio" name="s" value="1"><span>Night Tea</span></label><label><input type="radio" name="s" value="2"><span>Dry Cedar</span></label><label><input type="radio" name="s" value="3"><span>None, I have my own</span></label></div></fieldset>
+  <label class="fld">Your name<input id="rn" name="n" type="text" maxlength="40" autocomplete="name"></label>
+  <p class="tot"><span id="rl"></span><b id="rp"></b></p><button type="submit" class="btn wide">Copy my reservation</button><p id="rm" role="status"></p></form></dialog>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

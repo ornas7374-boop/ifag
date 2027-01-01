@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZAMHAR — technical puffer jackets</title>
+<meta name="description" content="Weather-resistant puffer jackets built in five layers. Turn the jacket, look inside the fabric and pick a size.">
+<link rel="preload" href="fonts/kode-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#collections">Skip to jackets</a>
+<div class="weave" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="logo" href="#top" aria-label="ZAMHAR, back to top"><svg viewBox="0 0 240 90" aria-hidden="true"><use href="#mark"/></svg></a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="#collections" data-s>Shop</a>
+    <div class="drop"><button type="button" aria-expanded="false" aria-controls="dropList"><span data-s>Collections</span><i aria-hidden="true">▾</i></button><ul id="dropList"></ul></div>
+    <a href="#technology" data-s>Technology</a>
+    <a href="#know" data-s>About</a>
+  </nav>
+  <div class="ends"><button class="cartBtn" type="button" aria-label="Open cart">Cart [<b id="count">0</b>]</button><button class="burger" type="button" aria-expanded="false" aria-controls="links">Menu</button></div>
+</header>
+
+<main id="top">
+  <div class="wear">
+    <div class="track"><div class="host" id="hostA"><canvas id="jacket" role="img" aria-label="Black glossy puffer jacket, turning in blue and orange light. Drag to turn it."></canvas></div></div>
+    <section class="hero">
+      <div class="thorns" aria-hidden="true"></div>
+      <h1 class="frame l"><span data-s>Engineered</span><span data-s>for motion.</span><span data-s>Built to endure.</span></h1>
+      <p class="frame r"><span data-s>Designed</span><span data-s>for the unknown.</span><span data-s>Ready for anything.</span></p>
+      <div class="buy"><p><span data-s>Weather-resistant. Thermal insulation.</span><span data-s>Oversized fit. Limited quantity.</span></p><button class="btn" type="button" data-open="shadow"><span data-s>Shop now</span><i aria-hidden="true">→</i></button></div>
+      <div class="badge bl"><span><svg viewBox="0 0 32 24"><ellipse cx="16" cy="12" rx="14" ry="10"/><ellipse cx="16" cy="12" rx="6" ry="10"/><path d="M2 12h28M4 7h24M4 17h24"/></svg><small>EST.2026</small></span><p>Built on experience.<br>Driven by innovation.<br>Focused on you.</p></div>
+      <div class="badge br"><span><svg viewBox="0 0 24 24"><path d="M12 1v6M12 17v6M1 12h6M17 12h6M12 7l5 5-5 5-5-5z"/></svg></span><p>Worldwide shipping.<br>Fast and secure<br>delivery.</p></div>
+    </section>
+    <section class="details" aria-labelledby="dTitle">
+      <div class="dl"><h2 id="dTitle"><span data-s>Details</span><span data-s>matter.</span></h2><p>A technical outer layer made for movement, changing weather and everything that happens beyond the expected.</p><button class="btn" id="spin" type="button"><span data-s>Explore the jacket</span><i aria-hidden="true">→</i></button></div>
+      <ol class="feats" id="feats"></ol>
+    </section>
+  </div>
+
+  <section class="collections" id="collections" aria-labelledby="cTitle">
+    <div class="head"><h2 id="cTitle"><span data-s>Collections.</span></h2><p>Technical jackets for changing weather, movement and everyday use.</p></div>
+    <ul class="cards" id="cards"></ul>
+    <button class="btn mid" id="viewAll" type="button"><span data-s>View all jackets</span><i aria-hidden="true">→</i></button>
+  </section>
+
+  <section class="tech" id="technology" aria-labelledby="tTitle">
+    <div class="pin">
+      <h2 id="tTitle"><span data-s>Technology</span><span data-s>engineered</span><span data-s>to endure</span></h2>
+      <div class="stack" aria-hidden="true"><img class="ghost" src="img/layer-3.webp" alt=""><img src="img/layer-3.webp" alt=""><img src="img/layer-2.webp" alt=""><img src="img/layer-1.webp" alt=""><img src="img/layer-0.webp" alt=""></div>
+      <svg class="wire" aria-hidden="true"><path/><rect width="9" height="9"/></svg>
+      <div class="call" id="call"><small></small><span class="ic"></span><div><h3></h3><p></p></div></div>
+      <p class="why">Every detail has a purpose.<br>From the protective outer shell<br>to the insulation inside,<br>the jacket is designed to perform<br>without compromising its form.</p>
+      <ol class="sr" id="layersText"></ol>
+    </div>
+  </section>
+
+  <section class="know" id="know" aria-labelledby="kTitle">
+    <div class="host" id="hostB"></div>
+    <div class="kl"><h2 id="kTitle"><span data-s>Need</span><span data-s>to know.</span></h2></div>
+    <ol class="faq" id="faq"></ol>
+  </section>
+</main>
+<footer><svg viewBox="0 0 240 90" aria-hidden="true"><use href="#mark"/></svg><p>Jackets for weather that has not made up its mind.</p><a href="#top" data-s>Back to top</a></footer>
+
+<dialog id="product" aria-labelledby="pName"><button class="x" type="button" data-close aria-label="Close">×</button><div class="pv"><img id="pImg" alt=""><div class="views" id="pViews" role="group" aria-label="View"></div></div><form id="pForm" method="dialog"><h2 id="pName"></h2><p id="pPrice"></p><p id="pText"></p><fieldset><legend>Size</legend><div id="pSizes"></div></fieldset><button class="btn" type="submit"><span>Add to cart</span><i aria-hidden="true">→</i></button></form></dialog>
+<dialog id="cart" aria-labelledby="cartT"><button class="x" type="button" data-close aria-label="Close">×</button><h2 id="cartT">Cart</h2><ul id="lines"></ul><p class="sum"><span>Total</span><b id="total"></b></p><button class="btn" id="copy" type="button"><span>Copy order</span><i aria-hidden="true">→</i></button><p id="note" role="status"></p></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mark"></g></defs></svg>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

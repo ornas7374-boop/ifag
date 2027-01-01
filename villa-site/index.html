@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marsa — villas on the water</title>
+<meta name="description" content="Walk through a modern villa by scrolling: over the pool, past the sofa, down the hall, through two bedrooms and out to an infinity pool at sunset. Then pick a villa and book a tour.">
+<meta name="claude:search" content="Marsa luxury villa real estate site, scroll walkthrough, pool, sunset, property listing, book a tour">
+<link rel="preload" href="fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="walk/000.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#villas">Skip the walk</a>
+<header class="bar">
+  <a class="logo" href="#top">Marsa</a>
+  <div><button type="button" class="btn dark" data-tour>Book a tour</button><button type="button" class="btn dark burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button></div>
+  <nav id="menu" aria-label="Main" hidden><a href="#top">The walk</a><a href="#villas">Villas</a><a href="#visit">Visit</a><button type="button" data-tour>Book a tour</button></nav>
+</header>
+<main id="top">
+  <section class="walk" aria-label="Walk through the house">
+    <div class="stage">
+      <canvas id="house" role="img" aria-label="A walk through a two-storey villa at dusk, from the pool to the sea"></canvas>
+      <div class="hero">
+        <p class="tag">Marsa Private Villas</p>
+        <h1>Stay Where the<br>Day Ends in Water</h1>
+        <p class="sub">Four finished villas on a quiet stretch of coast. Scroll to walk through one, from the front pool to the horizon.</p>
+        <p class="acts"><a class="btn dark" href="#villas">View villas</a><button type="button" class="btn light" data-tour>Book a tour</button></p>
+      </div>
+      <p class="room" aria-hidden="true"><span>Front pool</span></p>
+    </div>
+  </section>
+  <section class="say"><h2>For people who pack light and stay long.</h2></section>
+  <figure class="wide"><img src="img/garden.webp" width="1600" height="930" alt="A long single-storey villa with timber frames, a lawn and a pool in late sun" loading="lazy"></figure>
+  <section class="villas" id="villas" aria-labelledby="vt">
+    <p class="k">Properties</p>
+    <h2 id="vt">Our Villas</h2>
+    <ol></ol>
+  </section>
+  <section class="visit" id="visit" aria-labelledby="st">
+    <img src="img/horizon.webp" width="1600" height="1000" alt="" loading="lazy">
+    <div><h2 id="st">Come at five.<br>The light does the rest.</h2><p>Tours run every day in the last hour before sunset, one party at a time.</p><button type="button" class="btn light" data-tour>Choose a day</button></div>
+  </section>
+</main>
+<footer><a class="logo" href="#top">Marsa</a><p>Demo site. The house, the villas and every detail about them are made up.</p><a href="#top">Walk again</a></footer>
+<dialog class="tour" aria-labelledby="tt">
+  <button type="button" class="x" aria-label="Close"><i></i><i></i></button>
+  <img src="img/garden.webp" alt="" width="1600" height="930">
+  <form>
+    <h2 id="tt">Book a tour</h2>
+    <fieldset class="v"><legend>Villa</legend></fieldset>
+    <fieldset class="d"><legend>Day</legend></fieldset>
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Phone or email<input name="reach" required autocomplete="email"></label>
+    <button type="submit" class="btn dark">Copy my request</button>
+    <p class="note">Demo form: nothing is sent. Your request is copied so you can paste it in a message.</p>
+  </form>
+  <div class="done" hidden><h2 tabindex="-1">See you at sunset</h2><p></p><button type="button" class="btn dark">Done</button></div>
+</dialog>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

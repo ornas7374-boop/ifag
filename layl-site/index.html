@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ليل باريس</title>
+<meta name="description" content="عطور نيش فرنسية فاخرة للرجال والنساء. خمس قوارير من الكريستال المقطّع، يكشفها ضوء واحد في العتمة.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0908">
+<link rel="preload" href="fonts/amiri-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#order">انتقل إلى الطلب</a>
+<nav class="dots" aria-label="المشاهد"><button type="button"><i></i><span>البداية</span></button><button type="button"><i></i><span>القارورة</span></button><button type="button"><i></i><span>المدينة</span></button><button type="button"><i></i><span>الطلب</span></button></nav>
+<main id="top">
+  <div class="stage"><canvas id="gl" aria-hidden="true"></canvas><div class="shade" id="shade"></div>
+    <section class="s s1"><div class="pic"></div><div class="txt"><p class="tag" data-w="tag">ليل باريس</p><h1 data-w="h1">عطور نيش فرنسية</h1><p data-w="p1">عطور فاخرة للرجال والنساء، تُكشف في العتمة قارورة بعد قارورة.</p></div></section>
+    <section class="s s2"><div class="pic"></div><div class="txt"><h2 data-w="h2">كريستال مقطّع، وسائل عنبري</h2><p data-w="p2">كل قارورة قطعة لها شخصيتها. يمرّ الضوء بين زواياها فيصير العطر لونًا يُرى قبل أن يُشم.</p></div></section>
+    <section class="s s3"><div class="pic"></div><h2 data-w="h3">كأن كل عطر طالع من ليل باريس</h2></section>
+    <section class="s s4" id="order" tabindex="-1" aria-label="الطلب"><div class="pic"></div>
+      <div class="row" id="row" role="group" aria-label="اختر قارورة"></div>
+      <div class="card" data-w="card"><h2>اختر عطرك</h2><div class="swap" id="swap" aria-live="polite"><h3 id="name">عنبر الليل (مثال)</h3><p id="desc">عنبر دافئ وخشب ناعم وظلّ من الفانيلا.</p><p class="price" id="price">٤٢٠ ر.س (مثال)</p></div>
+        <a class="buy" id="buy" href="#store" target="_blank" rel="noopener">اطلب من المتجر</a><button class="more" id="more" type="button">شاهد العطور الأخرى</button></div></section>
+  </div>
+</main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

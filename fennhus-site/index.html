@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fennhus custom homes</title>
+<meta name="claude:search" content="A cinematic scroll website for a custom home builder. Scrolling turns a glowing blueprint into a finished white farmhouse on a wooded lot: foundation, framing, house wrap, siding, stone, garden and a lit front porch. Below the film are a clickable floor plan, the five building stages and a request form.">
+<meta name="description" content="Scroll to watch one Fennhus house go from a blueprint to a lit front porch, then walk its plan and ask for your own.">
+<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#plan">Skip the film</a>
+<header class="bar">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3.5 21 11M5.5 9.5V20.5h13V9.5M10 20.5v-6h4v6"/></svg><span>Fennhus<small>Custom homes</small></span></a>
+  <nav aria-label="Main"><a href="#plan">The plan</a><a href="#stages">The stages</a><button type="button" class="pill line" data-ask>Start your build</button></nav>
+</header>
+
+<main id="top">
+<section class="film" aria-label="One house, built from the blueprint up">
+  <div class="stage">
+    <canvas id="film" role="img" aria-label="A white farmhouse being built on a wooded lot"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <p class="count" aria-hidden="true"><b>00</b> / 06</p>
+    <p class="hint">Scroll to take over</p>
+    <div class="cap hero" data-a="-1" data-b="2.55">
+      <p class="k">Custom homes, built on your land</p>
+      <h1>Built from the <em>blueprint</em> up.</h1>
+      <p>Every home starts as lines on paper. Scroll to watch this one come to life.</p>
+      <button type="button" class="pill gold" id="watch"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5.8 9 5 1.5 9.2z"/></svg><span>Watch the build</span></button>
+    </div>
+    <div class="cap" data-a="3.3" data-b="5.95"><p class="k">Stage 01</p><h2>Foundation</h2><p>Poured, cured and squared before a single stud goes up.</p></div>
+    <div class="cap" data-a="6.35" data-b="8.75"><p class="k">Stage 02</p><h2>Framing</h2><p>Every wall, joist and truss exactly where the plan says it goes.</p></div>
+    <div class="cap" data-a="9.3" data-b="11.55"><p class="k">Stage 03</p><h2>Dried in</h2><p>Sheathed, wrapped and sealed before the weather gets a vote.</p></div>
+    <div class="cap" data-a="12.1" data-b="14.1"><p class="k">Stage 04</p><h2>Exterior</h2><p>Slate-grey shingles, board and batten, and stone laid by hand.</p></div>
+    <div class="cap" data-a="14.5" data-b="16.1"><p class="k">Stage 05</p><h2>Home</h2><p>3,060 sq ft. Three bedrooms. Exactly how you pictured it.</p></div>
+    <div class="cap end" data-a="16.55" data-b="99"><h2>Welcome home.</h2><a href="#plan">Step inside</a></div>
+    <div class="rule" aria-hidden="true"><i></i><ol><li>Plan</li><li>Found.</li><li>Frame</li><li>Dry-in</li><li>Ext.</li><li>Home</li></ol></div>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="intro"><h2>The drawing you just watched</h2><p>Pick a room to see its size.</p>
+    <div class="floors" role="group" aria-label="Floor"><button type="button" aria-pressed="true" data-f="0">Ground floor</button><button type="button" aria-pressed="false" data-f="1">Upper floor</button></div>
+    <p class="room" aria-live="polite"></p></div>
+  <div class="sheet"><svg id="sheet" viewBox="-1.4 -9.6 29 14.6" role="group" aria-label="Floor plan"></svg></div>
+</section>
+
+<section class="stages" id="stages">
+  <h2>Forty weeks, five walkthroughs</h2>
+  <p class="lead">You stand on site with the builder at the end of each stage. The next one starts when you sign it off.</p>
+  <ol></ol>
+</section>
+
+<section class="ask" id="ask">
+  <img src="img/porch.webp" alt="The finished front porch at dusk, lanterns lit" width="1440" height="900" loading="lazy">
+  <div><h2>Bring a sketch, or just an address.</h2><p>We answer with a first drawing and a price range.</p><button type="button" class="pill gold" data-ask>Start your build</button></div>
+</section>
+</main>
+
+<footer><p>Fennhus custom homes</p><p>The house, the prices and the schedule on this page are examples.</p><a href="#top">Watch it again</a></footer>
+
+<dialog aria-labelledby="dt">
+  <button type="button" class="x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+  <form>
+    <h2 id="dt">Start your build</h2>
+    <fieldset><legend>Do you have land?</legend><div class="opts"><label><input type="radio" name="land" value="I own a lot" checked><span>I own a lot</span></label><label><input type="radio" name="land" value="Still looking"><span>Still looking</span></label></div></fieldset>
+    <fieldset><legend>Bedrooms</legend><div class="opts"><label><input type="radio" name="beds" value="2"><span>2</span></label><label><input type="radio" name="beds" value="3" checked><span>3</span></label><label><input type="radio" name="beds" value="4"><span>4</span></label><label><input type="radio" name="beds" value="5"><span>5</span></label></div></fieldset>
+    <label class="f">Size <output>3,000 sq ft</output><input type="range" name="size" min="1600" max="6000" step="100" value="3000"></label>
+    <label class="f">Your name<input name="name" required autocomplete="name"></label>
+    <label class="f">Phone or email<input name="reach" required autocomplete="email"></label>
+    <button class="pill gold">Copy my request</button>
+  </form>
+  <div class="done" hidden><h2 tabindex="-1">Your request is ready</h2><pre></pre><p></p><button type="button" class="pill gold">Close</button></div>
+</dialog>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

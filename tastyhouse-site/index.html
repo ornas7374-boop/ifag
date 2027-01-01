@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tasty House: good food, good mood</title>
+<meta name="claude:search" content="Restaurant site built from a design picture. Gold lines draw the table, the picture opens like bricks with light behind, four dishes rise through smoke, stoneware rings pass, grains gather into the pasta plate, and the page locks together. Working menu, table booking and order app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Discover an exceptional dining experience with delicious food, warm ambience and great service.">
+<meta name="theme-color" content="#090806">
+<link rel="icon" href="img/icon.svg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/crimson-text-600.woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#site">Skip to the site</a>
+<div class="dusk" aria-hidden="true"></div>
+<canvas id="film" aria-hidden="true"></canvas>
+<div class="over">
+  <div id="title" class="title"><p class="food" data-at="3.35">Food</p><p class="second" data-at="3.75">Website design</p><p class="rule"><i data-at="4.05" data-draw></i><b data-at="4.1" data-i="dish" data-w="48"></b><i data-at="4.05" data-draw></i></p><p class="tag" data-at="4.25">Delicious Food, Exceptional Experience</p></div>
+  <div id="labels"></div>
+  <div id="years" class="years big" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" pathLength="1"/></svg><strong>25+</strong><span>Years of<br>experience</span></div>
+  <div id="tools"><button class="btn line" id="scatter">Scatter</button></div>
+  <i id="hint" aria-hidden="true"></i>
+</div>
+<div id="film-space" aria-hidden="true"></div>
+<main id="page">
+<section class="wrap" id="site"><div class="panel" id="panel"><div class="in">
+  <header class="nav" data-row="5"><a class="logo" href="#site" aria-label="Tasty House Restaurant, home"><b data-i="chef"></b><span>Tasty House<small>Restaurant</small></span></a>
+    <nav id="nav" aria-label="Main"><a href="#site" class="on">Home</a><a href="#about">About</a><a href="#menu">Menu</a><button data-open="book">Reservation</button><span class="drop"><button aria-expanded="false" aria-controls="pages" id="pagesb">Pages <b data-i="down" data-w="14"></b></button><span id="pages" hidden><a href="#app" data-p="0">Order app</a><a href="#app" data-p="1">Item details</a><a href="#app" data-p="2">My order</a></span></span><a href="#hours">Contact</a></nav>
+    <button class="btn line gold" data-open="book">Book a table</button><button class="ic burger" id="burger" aria-label="Open the menu" data-i="menu"></button></header>
+  <div class="hero">
+    <button class="ic arr prev" id="prev" aria-label="Previous dish" data-i="left" data-row="2"></button><button class="ic arr next" id="next" aria-label="Next dish" data-i="right" data-row="2"></button>
+    <div class="say"><p class="hi" data-row="4">Welcome To Tasty House</p><h1 data-row="4"><span><b>G</b>ood <b>F</b>ood</span> <span><b>G</b>ood mood</span></h1><p class="lead" data-row="3">Discover an exceptional dining experience with delicious food, warm ambience and great service.</p><p class="btns" data-row="2"><a class="btn fill" href="#menu">View menu</a><button class="btn line" data-open="book">Book a table</button></p></div>
+    <div class="stand"><img class="crumbs" src="img/crumbs.webp" width="1212" height="696" alt="" data-row="3"><img class="steam" src="img/steam.webp" width="1010" height="580" alt=""><div id="dish"><img class="on" src="img/pasta.webp" width="1520" height="900" alt="Red pasta with greens on a dark stoneware plate"><img src="img/steak.webp" width="2000" height="765" alt="Grilled steak with rosemary, potatoes and tomatoes" loading="lazy"><img src="img/salad.webp" width="1760" height="873" alt="Chicken with greens and tomato on a grey plate" loading="lazy"></div>
+      <div class="years" data-row="4"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49"/></svg><strong>25+</strong><span>Years of<br>experience</span></div></div>
+  </div>
+  <div class="facts" id="about"><ul data-row="1"><li><b data-i="leaf"></b><h2>Fresh ingredients</h2><p>We use only the best quality ingredients</p></li><li><b data-i="chef"></b><h2>Expert chefs</h2><p>Our chefs have years of experience</p></li><li><b data-i="clock"></b><h2>Fast service</h2><p>We serve fresh food<br>to you quickly</p></li></ul>
+    <dl id="hours" data-row="1"><dt>Open hours</dt><div><dt>Mon - Fri</dt><dd>10:00 AM - 11:00 PM</dd></div><div><dt>Sat - Sun</dt><dd>09:00 AM - 12:00 PM</dd></div></dl></div>
+  <section class="menu" id="menu" aria-labelledby="mh"><h2 id="mh" data-row="0">Our special <em>menu</em><b data-i="bow" data-w="18"></b></h2><div class="tabs" role="group" aria-label="Filter the menu" id="tabs" data-row="0"></div><ul id="cards"></ul></section>
+</div></div></section>
+<section class="app" id="app" aria-label="Order app"><div class="phones" id="phones">
+  <article class="phone"><div class="scr" id="p0"></div></article><article class="phone"><div class="scr" id="p1"></div></article><article class="phone"><div class="scr" id="p2"></div></article></div></section>
+</main>
+<dialog id="book" aria-labelledby="bh"><form method="dialog" id="bf"><button class="ic close" value="x" formnovalidate aria-label="Close" data-i="x"></button><h2 id="bh">Book a table</h2><label>Name<input name="name" required autocomplete="name"></label><div class="two"><label>Date<input name="date" type="date" required></label><label>Time<select name="time" id="time"></select></label></div><fieldset><legend>Guests</legend><button type="button" class="ic q" data-g="-1" aria-label="One guest less" data-i="minus"></button><output id="guests">2</output><button type="button" class="ic q" data-g="1" aria-label="One guest more" data-i="plus"></button></fieldset><p class="err" id="berr" role="alert"></p><button class="btn fill" type="submit" value="ok">Book a table</button></form><div id="bdone" hidden></div></dialog>
+<dialog id="side" aria-label="Menu"><button class="ic close" aria-label="Close" data-i="x"></button><nav aria-label="Phone"></nav></dialog>
+<p id="toast" role="status" popover="manual"></p>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

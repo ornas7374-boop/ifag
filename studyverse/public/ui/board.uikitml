@@ -1,0 +1,20 @@
+<style>
+  .root { flex-direction: column; width: 420px; }
+  .body { flex-direction: row; align-items: center; gap: 10px; padding-top: 12px; padding-left: 16px; padding-right: 16px; padding-bottom: 12px; }
+  .label { color: #bdb6a8; font-size: 13px; padding-right: 4px; }
+  .swatch { width: 34px; height: 34px; border-radius: 17px; border-width: 3px; border-color: #3a3833; cursor: pointer; }
+  .black { background-color: #1d1f24; }
+  .blue { background-color: #2457c5; }
+  .red { background-color: #c8322b; }
+  .spacer { flex-grow: 1; }
+</style>
+<Panel class="root">
+  <div class="body">
+    <div class="label">Ink</div>
+    <div id="ink-black" class="swatch black"></div>
+    <div id="ink-blue" class="swatch blue"></div>
+    <div id="ink-red" class="swatch red"></div>
+    <div class="spacer"></div>
+    <Button id="board-clear"><ButtonIcon><Eraser></Eraser></ButtonIcon><ButtonLabel>Clear</ButtonLabel></Button>
+  </div>
+</Panel>

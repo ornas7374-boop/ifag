@@ -1,0 +1,384 @@
+[
+ {
+  "id": "shubbak",
+  "title": "Shubbak Paris: A Perfume From Dusk to Night",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Arabic scroll film with six perfumes and an order form",
+  "added": "Jan 1, 2027",
+  "live": "https://claude.ai/artifact/W48LxQS3HQUPBsXqWBVxR4",
+  "rec": "shubbak",
+  "desc": "A perfume bottle at a window over Paris. Its spray covers the screen, three scent layers slide over each other, six bottles stand on lit shelves, and the one you choose flies out to the balcony at night.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
+  "id": "qumash",
+  "title": "Qumash: Pictures That Move Like Cloth",
+  "cat": "Studio",
+  "section": "Web app",
+  "builds": "Cloth gallery with your own pictures",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/G1uKRqzCa3ZUWhNVYaTrmi",
+  "rec": "qumash",
+  "desc": "Pictures printed on real cloth hang from clips over a wet floor. They swing, answer the pointer, take a gust of wind, and you can hang your own picture and save a film.",
+  "stack": [
+   "Three.js",
+   "JavaScript",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "dolab",
+  "title": "Dolab: A Shop That Is One Rail",
+  "cat": "Product",
+  "section": "Store",
+  "builds": "3D clothes rail with a working bag",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/JrZ8w1BK9ZPzKs4NwRdfoe",
+  "rec": "dolab",
+  "desc": "Twenty-four garments hang on one rail. Drag it, take a piece down, turn it, pick colour and size, and it flies into the bag.",
+  "stack": [
+   "Three.js",
+   "Blender",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "ramla",
+  "title": "Ramla: Drive Through a Small Desert",
+  "cat": "Studio",
+  "section": "Web app",
+  "builds": "Driveable 3D world with a trip planner",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/7eEkeZN5ctXZcQ99NMgmLV",
+  "rec": "ramla",
+  "desc": "A jeep, six camping stops and three times of day. Drive between them, pour the coffee, look up at the stars, and collect the stops into one trip.",
+  "stack": [
+   "Three.js",
+   "Web Audio",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "nightlot",
+  "title": "Nightlot: A Car Lot at Dusk",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film with a car finder and a drag race",
+  "added": "Dec 31, 2026",
+  "live": "https://claude.ai/artifact/5fEcmNkKoDaSC33R5obgaV",
+  "rec": "nightlot",
+  "desc": "The camera flies into a used car lot, walks round three cars and sits inside them. Then a vault picks your car, two of them race, and a calculator shows the monthly price.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "sadim",
+  "title": "Sadim One: A Sprayer Cut Out of Stone",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film with a reservation panel",
+  "added": "Dec 30, 2026",
+  "live": "https://claude.ai/artifact/LdS8sehtJRRM2WTActDNua",
+  "rec": "sadim",
+  "desc": "Fire cuts a name out of a stone slab and a pocket perfume sprayer rises from the rubble. It comes apart into nine pieces while the world burns from grey rock to blossom to moss.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Blender"
+  ]
+ },
+ {
+  "id": "spare",
+  "title": "Spare Time: Watch Repair",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Live 3D watch with a repair note",
+  "added": "Dec 30, 2026",
+  "live": "https://claude.ai/artifact/Y1w2oxAvnzRT4upGciutxf",
+  "rec": "spare",
+  "desc": "A clock hand draws a circle and a skeleton watch appears inside it. Point at a fault and the watch acts it out with its price, then scrolling takes it apart into seven named groups.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Blender"
+  ]
+ },
+ {
+  "id": "fennhus",
+  "title": "Fennhus: A House Built by Scrolling",
+  "cat": "Property",
+  "section": "Landing page",
+  "builds": "Scroll film with a floor plan",
+  "added": "Dec 27, 2026",
+  "live": "https://claude.ai/artifact/TmrWTPBuqwYcaGoMbFnRfp",
+  "rec": "fennhus",
+  "desc": "A glowing blueprint sinks into a wooded lot and a house rises out of it, frame, roof, stone and garden, until the camera stops at the lit front door.",
+  "stack": [
+   "Blender frames",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
+  "id": "axon",
+  "title": "Axon: A Particle Ring You Can Stir",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "One-screen studio page",
+  "added": "Dec 27, 2026",
+  "live": "https://claude.ai/artifact/Fk8htB775LGw6JXSEijG4c",
+  "rec": "axon",
+  "desc": "A quarter of a million glowing points hold the shape of a twisted ring. The cursor stirs them like smoke, and they flow back into place.",
+  "stack": [
+   "Three.js",
+   "GLSL"
+  ]
+ },
+ {
+  "id": "hamsa",
+  "title": "Hamsa Pro: Earbuds Scroll Film",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film with a buy panel",
+  "added": "Dec 25, 2026",
+  "live": "https://claude.ai/artifact/M8dYKZUsFJ56QhPpXGkVdK",
+  "rec": "hamsa",
+  "desc": "A charging case opens in a dark cave, the buds fly past wet rock, turn in a white room and land on a stage, where you choose a colour and order.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
+  "id": "barq",
+  "title": "Barq: Opal Ring Film and Shop",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Scroll film and ring shop",
+  "added": "Dec 25, 2026",
+  "live": "https://claude.ai/artifact/HzdmxmPKR81NME1gLwwDkv",
+  "rec": "opal",
+  "desc": "An opal ring in a moon crater. The camera dives into the stone, comes out on a hand, and ends in a rock cave where you choose your ring.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "rome-explorer",
+  "title": "Rome Explorer: Spatial Glass Carousel",
+  "cat": "Studio",
+  "section": "Web app",
+  "builds": "One-screen landmark browser",
+  "added": "Dec 25, 2026",
+  "live": "https://claude.ai/artifact/KkMCeuSuYLkbvEajC7HbYB",
+  "rec": "rome",
+  "desc": "Seven landmarks of Rome float as tall glass cards in a room at dusk. Turn the fan, open a photo to full screen, and save your favourites.",
+  "stack": [
+   "CSS 3D",
+   "JavaScript"
+  ]
+ },
+ {
+  "id": "talla",
+  "title": "TALLA: Four Property Explorers",
+  "cat": "Property",
+  "section": "Web app",
+  "builds": "Four explorers and a tour",
+  "added": "Dec 24, 2026",
+  "live": "https://claude.ai/artifact/B7TmVdD5xi85wMUpT8aLMt",
+  "rec": "talla",
+  "desc": "Pick a floor and the tower splits open, fly over a desert district, turn a building through 360 degrees, or melt the snow off a river park and lift the roof from a villa.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "kaab",
+  "title": "KAAB: Basketball Sock Film",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/4hfJSmv5opvaPZKVqDQUWG",
+  "rec": "kaab",
+  "desc": "A sock dissolves into grains, gathers under a spotlight, and gets a player’s initials stitched on. Ends in a colour picker and a team order.",
+  "stack": [
+   "Three.js",
+   "Blender",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "aflak",
+  "title": "AFLAK: Glass Triangle Studio",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/DJ92zXwg3PMA9kDtzhqqx5",
+  "rec": "aflak",
+  "desc": "A glass prism bends zebra light on a tiled wall. Scroll turns the wall into a drum of screens, a white room, and a dark hall wrapped in type.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "zamhar",
+  "title": "ZAMHAR: 3D Puffer Store",
+  "cat": "Product",
+  "section": "Store",
+  "builds": "Shop page with cart",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/EdBLmvSwJFSoVHHzb6BhqY",
+  "rec": "puffer",
+  "desc": "A cloth-simulated puffer jacket turns to the pointer and stays with you down the page, next to a floating stack of its fabric layers.",
+  "stack": [
+   "Three.js",
+   "Python",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "marsa",
+  "title": "Marsa: Villa Walkthrough",
+  "cat": "Property",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/4qDNGxMgSfQ3bxY6XWhxBc",
+  "rec": "villa",
+  "desc": "One unbroken camera walk from the front pool, through every room, out to the sea at sunset. Then the villas and a tour form.",
+  "stack": [
+   "Blender",
+   "Canvas",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "sadaf",
+  "title": "SADAF: Deep-Sea Studio",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/TGpLh5VRKS8cLDTMmnHc8n",
+  "rec": "sadaf",
+  "desc": "A dive past strands of light, a forest of points and a spine of bone where fourteen projects hang as sheets of glass.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "naar",
+  "title": "NAAR: Energy Cans in the Dark",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/C8qN7GwMaGbUg8fQ7KSNox",
+  "rec": "naar",
+  "desc": "One lit can in a dark row. Scroll pushes in, turns it round, reads the back label by light, then bursts into coloured smoke.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "tactile",
+  "title": "TACTILE: Chrome Star and Chain",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/MSGzSdzwdkTV4rFZDWRFw4",
+  "rec": "tactile",
+  "desc": "Glossy keys close into a sphere around a chrome star, and one steel chain carries the camera sideways through the whole page.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
+  "id": "firn",
+  "title": "FIRN: Snow House and Frost Fox",
+  "cat": "Studio",
+  "section": "Landing page",
+  "builds": "Five-scene film",
+  "added": "Dec 23, 2026",
+  "live": "https://claude.ai/artifact/XnPvBPocJ5s1mSnxe5dGnR",
+  "rec": "firn",
+  "desc": "A snow house draws itself, opens, and gives way to carved ice, glowing rings and a fox made of particles.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "tendril",
+  "title": "Tendril: Botanical Soda Splash",
+  "cat": "Product",
+  "section": "Product page",
+  "builds": "One-screen store",
+  "added": "Dec 20, 2026",
+  "live": "https://claude.ai/artifact/9jCy12g394Fd3APgHDeKsU",
+  "rec": "soda",
+  "desc": "Grab the can, throw it, shake it until it bursts. Every flavour floods the screen in its own colour.",
+  "stack": [
+   "Three.js",
+   "Canvas",
+   "Web Audio"
+  ]
+ },
+ {
+  "id": "saanjh-mahal",
+  "title": "Saanjh Mahal: Palace Fly-through",
+  "cat": "Property",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 20, 2026",
+  "live": "https://claude.ai/artifact/VQMrwJ82VxKgLQMu2uThib",
+  "rec": "palace",
+  "desc": "Scroll flies from an aerial view at dusk, through the gate and the water court, to a terrace at sunrise.",
+  "stack": [
+   "Three.js",
+   "GLSL",
+   "GSAP"
+  ]
+ },
+ {
+  "id": "43-coffee",
+  "title": "43 Coffee: Bean to Cup Scroll",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Full landing page",
+  "added": "Dec 19, 2026",
+  "live": "https://claude.ai/artifact/TbM9bAjQ9naq76jrLpcbEC",
+  "rec": "coffee",
+  "desc": "Beans fill the grinder, the grinder splits open, the kettle pours, and the menu rises out of the coffee.",
+  "stack": [
+   "GSAP",
+   "Canvas",
+   "Lenis"
+  ]
+ }
+]

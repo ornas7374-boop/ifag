@@ -1,0 +1,40 @@
+<style>
+  .root { flex-direction: column; width: 300px; }
+  .body { flex-direction: column; gap: 10px; padding-top: 20px; padding-left: 20px; padding-right: 20px; padding-bottom: 20px; }
+  .eyebrow { color: #c9a66b; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+  .title { color: #f4efe6; font-size: 26px; font-weight: 700; }
+  .list { flex-direction: column; gap: 4px; padding-top: 4px; }
+  .place { flex-direction: row; align-items: center; gap: 12px; padding-top: 9px; padding-bottom: 9px; padding-left: 12px; padding-right: 12px; border-radius: 10px; background-color: #23221f; cursor: pointer; }
+  .dot { width: 10px; height: 10px; border-radius: 5px; background-color: #4a463f; }
+  .text { flex-direction: column; gap: 2px; }
+  .name { color: #f4efe6; font-size: 16px; font-weight: 700; }
+  .note { color: #a39d91; font-size: 13px; }
+</style>
+<Panel class="root">
+  <div class="body">
+    <div class="eyebrow">PLACE</div>
+    <div class="title">Where to study</div>
+    <div class="list">
+    <div id="place-0" class="place">
+      <div id="place-0-dot" class="dot"></div>
+      <div class="text"><div id="place-0-name" class="name">Study room</div><div class="note">Alpine valley window</div></div>
+    </div>
+    <div id="place-1" class="place">
+      <div id="place-1-dot" class="dot"></div>
+      <div class="text"><div id="place-1-name" class="name">Ocean balcony</div><div class="note">Sea view, morning sun</div></div>
+    </div>
+    <div id="place-2" class="place">
+      <div id="place-2-dot" class="dot"></div>
+      <div class="text"><div id="place-2-name" class="name">Forest deck</div><div class="note">Treetops at dusk</div></div>
+    </div>
+    <div id="place-3" class="place">
+      <div id="place-3-dot" class="dot"></div>
+      <div class="text"><div id="place-3-name" class="name">Alpine summit</div><div class="note">Peaks above the clouds</div></div>
+    </div>
+    <div id="place-4" class="place">
+      <div id="place-4-dot" class="dot"></div>
+      <div class="text"><div id="place-4-name" class="name">Orbit</div><div class="note">Above the Earth</div></div>
+    </div>
+    </div>
+  </div>
+</Panel>

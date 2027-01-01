@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دولاب، اسحب العلّاقة واختر</title>
+<meta name="claude:search" content="متجر ملابس ثلاثي الأبعاد: علّاقة تسحبها يمين ويسار، تضغط القطعة وتطلع قدامك وتلفها، تختار اللون والمقاس وتجهز طلبك.">
+<meta name="description" content="متجر ملابس على علّاقة: اسحب، طلّع القطعة، لفها، واختر لونك ومقاسك.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/rakkas-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="loading">
+<div id="room" aria-hidden="true"><div id="word"><span></span></div></div>
+<canvas id="c" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#" id="home">دولاب</a>
+  <nav id="cats" aria-label="الأقسام"><button data-c="all" aria-pressed="true">الكل</button><button data-c="winter" aria-pressed="false">شتوي</button><button data-c="formal" aria-pressed="false">رسمي</button><button data-c="daily" aria-pressed="false">يومي</button></nav>
+  <button id="bagb" class="bagb">السلة<b id="count" hidden></b></button>
+</header>
+<main>
+  <section id="rack" aria-label="العلّاقة">
+    <div class="now"><h1 id="nname"></h1><p id="nmeta"></p></div>
+    <button id="openb" class="cta">طلّع القطعة</button>
+    <div class="scrub"><button id="next" class="ar" aria-label="القطعة اللي على اليسار"><svg viewBox="0 0 24 24"><path d="M14.5 5 8 12l6.500 7"/></svg></button><div class="ticks"><div id="ticks" aria-hidden="true"></div><input id="range" type="range" min="0" max="23" value="0" step="1" aria-label="مكانك على العلّاقة" dir="ltr"></div><button id="prev" class="ar" aria-label="القطعة اللي على اليمين"><svg viewBox="0 0 24 24"><path d="M9.500 5 16 12l-6.500 7"/></svg></button></div>
+    <p id="hint" class="hint">اسحب العلّاقة يمين ويسار</p>
+  </section>
+  <section id="item" aria-labelledby="iname" hidden>
+    <button id="back" class="back">رجّعها للعلّاقة</button>
+    <h2 id="iname" tabindex="-1"></h2>
+    <p id="iline"></p>
+    <p class="price"><b id="iprice"></b> ريال <small>سعر مثال</small></p>
+    <fieldset id="cols"><legend>اللون: <span id="cname"></span></legend><div></div></fieldset>
+    <fieldset id="sizes"><legend>المقاس <small id="ifit"></small></legend><div></div></fieldset>
+    <details id="fit"><summary>ما أعرف مقاسي</summary><div class="two"><label>طولك سم<input id="h" type="number" inputmode="numeric" min="140" max="210" placeholder="175"></label><label>وزنك كجم<input id="w" type="number" inputmode="numeric" min="35" max="180" placeholder="75"></label></div><p id="sug" role="status"></p></details>
+    <button id="add" class="cta">حطها في السلة</button>
+    <p class="spin">اسحب القطعة عشان تلفها</p>
+  </section>
+</main>
+<div id="load"><p>نعلّق الملابس</p><i><b></b></i></div>
+<section id="flat" hidden><p>متصفحك ما يعرض الـ 3D، وهذي القطع كلها.</p><div></div></section>
+<dialog id="bag" aria-labelledby="bt"><div class="top"><h2 id="bt">سلتك</h2><button class="x" aria-label="سكّر السلة"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="lines"></div><form id="order"><label>اسمك<input id="who" autocomplete="name" required></label><label>المدينة<input id="city" autocomplete="address-level2" required></label><p class="sum"><span>المجموع</span><b id="sum"></b></p><button class="cta">انسخ الطلب</button><p class="fine">الأسعار أمثلة. الطلب ينتسخ لك وما ينرسل لأحد.</p></form></dialog>
+<p id="toast" role="status"></p>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

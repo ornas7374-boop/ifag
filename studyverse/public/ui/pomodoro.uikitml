@@ -1,0 +1,29 @@
+<style>
+  .root { flex-direction: column; width: 320px; }
+  .body { flex-direction: column; gap: 14px; padding-top: 20px; padding-left: 22px; padding-right: 22px; padding-bottom: 22px; }
+  .row { flex-direction: row; gap: 6px; }
+  .chip { padding-top: 6px; padding-bottom: 6px; padding-left: 10px; padding-right: 10px; border-radius: 999px; background-color: #2a2926; color: #bdb6a8; font-size: 13px; cursor: pointer; }
+  .phase { color: #c9a66b; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+  .time { color: #f4efe6; font-size: 78px; font-weight: 700; line-height: 1; }
+  .track { width: 100%; height: 6px; border-radius: 3px; background-color: #2f2d29; }
+  .fill { width: 0%; height: 6px; border-radius: 3px; background-color: #c9a66b; }
+  .actions { flex-direction: row; gap: 8px; }
+  .meta { color: #8f897d; font-size: 13px; }
+</style>
+<Panel class="root">
+  <div class="body">
+    <div class="row">
+      <div id="chip-focus" class="chip">Focus 25</div>
+      <div id="chip-short" class="chip">Break 5</div>
+      <div id="chip-long" class="chip">Long 15</div>
+    </div>
+    <div id="phase-text" class="phase">Focus</div>
+    <div id="time-text" class="time">25:00</div>
+    <div class="track"><div id="progress-fill" class="fill"></div></div>
+    <div class="actions">
+      <Button id="start-btn"><ButtonIcon><Play></Play></ButtonIcon><ButtonLabel id="start-label">Start</ButtonLabel></Button>
+      <Button id="reset-btn"><ButtonIcon><RotateCcw></RotateCcw></ButtonIcon><ButtonLabel>Reset</ButtonLabel></Button>
+    </div>
+    <div id="sessions-text" class="meta">0 focus sessions done</div>
+  </div>
+</Panel>

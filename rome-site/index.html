@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rome Explorer</title>
+<meta name="claude:search" content="Rome Explorer shows seven landmarks of Rome on glass cards floating in a lamp-lit living room. Turn the carousel, open a landmark full screen, save favourites, copy coordinates or open them in maps.">
+<meta name="description" content="Seven landmarks of Rome on glass cards, floating in a quiet room.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0c0a">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<h1 class="sr">Rome Explorer</h1>
+<div class="room" id="room"><img src="img/room.webp" alt=""></div>
+<header class="bar glass" id="bar"></header>
+<nav class="side glass" id="side" aria-label="Your things"></nav>
+<main class="stage" id="stage" role="group" aria-roledescription="carousel" aria-label="Landmarks of Rome"><div class="ring" id="ring"></div></main>
+<div class="pill glass" id="pill"></div>
+<div class="dots" id="dots"></div>
+<div class="pop glass" id="pop" role="dialog" aria-modal="false" hidden></div>
+<dialog class="big" id="big" aria-labelledby="bigT"></dialog>
+<p class="toast" id="toast" role="status"></p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

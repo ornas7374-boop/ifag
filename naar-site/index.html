@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAAR Energy — six flavours, one spark</title>
+<meta name="description" content="A 3D energy drink site: spin the flavours, dive into one can, read its back label as it lights up, then build a 12 pack.">
+<meta name="claude:search" content="NAAR energy drink 3D website: flavour carousel, spinning can, smoke burst, can line-up, Three.js scroll landing page">
+<link rel="preload" href="fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="hud">
+  <div class="bar" aria-hidden="true"><i></i></div>
+  <button class="snd" type="button" aria-pressed="false"><b>Sound</b> <span>Off</span></button>
+  <a class="logo" href="#0" aria-label="NAAR Energy, back to the start"><span>Naar</span><span>Energy</span></a>
+  <div class="right"><button class="menu" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button><button class="buy" type="button" data-pack>Order</button></div>
+</header>
+<nav id="menu" class="sheet" aria-label="Sections" hidden><a href="#0">Flavours</a><a href="#1">The can</a><a href="#2">What’s inside</a><a href="#6">No nonsense</a><a href="#7">Line-up</a><a href="#8">Build a pack</a></nav>
+<i class="tick a"></i><i class="tick b"></i><i class="tick c"></i><i class="tick d"></i>
+<main>
+  <section class="pick" aria-label="Choose a flavour">
+    <button class="arr prev" type="button" aria-label="Previous flavour"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button><button class="arr next" type="button" aria-label="Next flavour"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></button>
+    <h1 class="fname"></h1>
+    <input class="dial" type="range" min="0" max="5" step="1" aria-label="Flavour">
+    <p class="cue">Scroll to discover</p>
+  </section>
+  <section class="info" aria-live="polite"></section>
+  <ol class="inside" aria-label="What’s inside"></ol>
+  <h2 class="sr">Zero nonsense</h2>
+  <section class="end"><h2><span>Pick your</span><span>spark.</span></h2><p>Mix six flavours into one tray of twelve.</p><button class="cta" type="button" data-pack>Build a 12 pack</button></section>
+</main>
+<dialog class="pack" aria-labelledby="pt"><form method="dialog"><button class="x" value="close" aria-label="Close">×</button><h2 id="pt">Your 12 pack</h2><ul></ul><p class="sum" role="status"></p><div class="row"><button class="cta" type="button" id="copy">Copy my pack</button><button class="mixb" type="button" id="mix">Mix it for me</button></div><p class="note">Demo site: nothing is sold or sent.</p></form></dialog>
+<i class="dot" aria-hidden="true"></i>
+<div class="load" role="status" aria-label="Loading"><i></i></div>
+<div class="track"></div>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

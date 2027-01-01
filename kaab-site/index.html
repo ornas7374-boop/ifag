@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KAAB — hardwood grade socks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Basketball socks with four knit zones, a live 3D pair, and your players' initials stitched at the ankle.">
+<meta name="theme-color" content="#0b090b">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#gear">Skip to the gear</a>
+<div id="track">
+<main id="stage">
+  <section class="s5" id="s5" aria-label="Players">
+    <svg id="chalk" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <figure class="q q1" id="q1"><blockquote>“Still <em>dry</em>, and I played the whole game.”</blockquote><figcaption>Sample quote. Yours goes here.</figcaption></figure>
+    <div class="ph ph1" id="ph1"><img src="img/p2.webp" alt="Sneaker and a basketball on the hardwood"></div>
+    <figure class="q q2" id="q2"><blockquote>“It holds my foot, so I stop <em>thinking</em> about it.”</blockquote><figcaption>Sample quote. Yours goes here.</figcaption></figure>
+    <div class="ph ph2" id="ph2"><img src="img/p1.webp" alt="Two feet in white crew socks and sneakers, seen from above"></div>
+    <canvas id="flood" aria-hidden="true"></canvas>
+    <h2 class="slab court-w" id="courtw">COURT READY.</h2>
+  </section>
+
+  <section class="s4" id="s4" aria-label="Branding">
+    <div class="zoom" id="zoomA"><img src="img/court.webp" alt="Player's leg in a white sock and sneaker above a bright court"></div>
+    <h2 class="slab stitched" id="stitched">STITCHED.</h2>
+    <div class="zoom" id="zoomB"><img src="img/court-fg.webp" alt=""></div>
+    <div class="name slab" id="name" aria-hidden="true"></div>
+    <form class="panel" id="initials">
+      <i></i><i></i><i></i><i></i>
+      <h3 class="px">Player initials</h3>
+      <p>Every name on the roster, stitched down to two letters at the ankle. Never printed on.</p>
+      <label class="field"><span class="sr">Player name</span><input id="pname" maxlength="16" autocomplete="off" placeholder="Try a player's name"><button class="go" aria-label="Stitch this name"></button></label>
+    </form>
+  </section>
+  <canvas id="stripes" aria-hidden="true"></canvas>
+
+  <section class="s2" id="s2" aria-label="On the court"><div class="pool"></div><div class="beam"></div><h2 class="sr">With you every possession.</h2></section>
+
+  <section class="s3" id="s3" aria-label="The tech">
+    <canvas id="step"></canvas>
+    <div class="line" id="line1"><h2 class="slab three" id="t1"></h2><p class="px">Knit for players.<br>Full game. Every game.</p></div>
+    <div id="cards"></div>
+    <div class="line" id="line2"><h2 class="slab three" id="t2"></h2></div>
+  </section>
+
+  <section class="s1" id="s1" aria-label="KAAB">
+    <canvas id="heroA"></canvas>
+    <canvas id="dust"></canvas>
+    <h1 class="slab" id="h1"><span id="h1t">HARDWOOD GRADE SOCKS</span></h1>
+    <canvas id="heroB"></canvas>
+    <div class="intro" id="intro">
+      <p class="slab sub">MADE FOR THE LAST QUARTER</p>
+      <p class="body"><b>KAAB</b> knits four zones into one basketball sock: grip, landing, ankle and toe. Each one does a job your shoe can't.</p>
+      <p class="ctas"><a class="btn" href="#quote"><span>Get a quote</span><b class="go"></b></a><a class="ghost" href="#tech" data-f="55">Explore the tech</a></p>
+    </div>
+    <p class="px aside">Built for the fourth quarter.</p>
+    <p class="px cue">Scroll to explore <i></i></p>
+    <div class="finder" id="finder"><i></i><i></i><i></i><i></i><span class="px">The pair</span></div>
+  </section>
+</main>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<section class="gear" id="gear" aria-labelledby="gh">
+  <div class="gear-l">
+    <h2 id="gh" class="slab">PICK A COLOUR.<br>SIZE THE SQUAD.</h2>
+    <p>One crew sock, five team colours, initials at the ankle. Turn it around and look at it from every side.</p>
+    <fieldset><legend class="px">Team colour</legend><div id="swatches"></div></fieldset>
+    <fieldset><legend class="px">Pairs</legend><div class="qty"><button type="button" id="less" aria-label="Fewer pairs">−</button><output id="pairs">24</output><button type="button" id="more" aria-label="More pairs">+</button><span id="price"></span></div></fieldset>
+    <a class="btn dark" href="#quote"><span>Get a quote</span><b class="go"></b></a>
+  </div>
+  <div class="turn" id="turn" role="img" aria-label="The sock in 3D. Drag to turn it."><span class="px">Drag to turn</span></div>
+</section>
+
+<section class="quote" id="quote" aria-labelledby="qh">
+  <img src="img/p3.webp" alt="" class="hoop">
+  <h2 id="qh" class="slab">BEAT THE<br>BUZZER.</h2>
+  <form id="brief" novalidate>
+    <p>Tell us about the squad. This builds a brief you can paste into a message.</p>
+    <label>Your name<input name="who" autocomplete="name" required></label>
+    <label>Team<input name="team" autocomplete="organization" required></label>
+    <label>Players on the roster<input name="roster" inputmode="numeric" placeholder="12"></label>
+    <p class="sum" id="sum"></p>
+    <button class="btn"><span>Copy the brief</span><b class="go"></b></button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+  <footer><a href="#top" data-f="0" class="brand" aria-label="KAAB, back to top"><svg viewBox="0 0 24 24"><use href="#mark"/></svg>KAAB</a><span>Placeholder brand and prices. © 2026</span><a href="#top" data-f="0">Back to tip-off</a></footer>
+</section>
+
+<header class="top" id="hud">
+  <a href="#top" data-f="0" class="mark" aria-label="KAAB, back to top"><svg viewBox="0 0 24 24"><symbol id="mark" viewBox="0 0 24 24"><path d="M1 4h5.6L12 9.6 17.4 4H23l-8 8.6H9zM1 11.4h5.6L12 17l5.4-5.6H23L15 20H9z"/></symbol><use href="#mark"/></svg></a>
+  <a class="btn" id="topq" href="#quote"><span>Get a quote</span><b class="go"></b></a>
+</header>
+<button id="sound" aria-pressed="false" aria-label="Sound"><i></i><i></i><i></i><i></i></button>
+<div class="clock" id="clock"><i></i><i></i><i></i><i></i><b class="px" id="cn">24</b><div><span class="px" id="cl">Tip-off</span><span class="px" id="cc">01 / 07</span></div><button id="next" aria-label="Next section"></button><div class="ticks"><u id="ticks"></u></div></div>
+<div id="load"><svg viewBox="0 0 24 24"><use href="#mark"/></svg><p class="px"><b id="lp">24</b></p></div>
+<noscript><style>#load{display:none}</style></noscript>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

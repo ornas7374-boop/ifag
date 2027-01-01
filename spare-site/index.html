@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spare Time, watch repairs</title>
+<meta name="claude:search" content="Watch repair shop with a live 3D mechanical movement: pick a fault to light the part behind it, scroll to take the watch apart, then write a repair note.">
+<meta name="description" content="Tell us what is wrong with your watch. We light the part, take it apart, and put all 128 pieces back.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050507">
+<link rel="preload" href="fonts/spare-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/spare-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body class="wait">
+<a class="skip" href="#book">Skip to the repair note</a>
+<div id="stage" aria-hidden="true"><canvas id="gl"></canvas><canvas id="ink"></canvas></div>
+<header>
+  <a class="logo" href="#top" id="logo">Spare Time</a>
+  <nav aria-label="Sections"><a href="#top" data-to="0" class="on">What’s wrong</a><a href="#inside" data-to="1">Inside</a><a href="#book" data-to="2">Bring it in</a></nav>
+</header>
+<main id="top">
+  <section id="film" aria-label="What is wrong with it">
+    <div class="pin">
+      <h1 id="name"><span>SPARE</span> <span>TIME</span></h1>
+      <div class="ask">
+        <p class="ln tag"><span>We mend watches. A few are still waiting for an owner.</span></p>
+        <h2><span class="ln"><span>What’s the</span></span> <span class="ln"><span>trouble?</span></span></h2>
+        <ul id="faults"></ul>
+        <p class="ln now"><span>It is <b id="clock">00:00:00</b>. So is ours.</span></p>
+      </div>
+      <div id="labels"></div>
+    </div>
+  </section>
+  <section id="book" aria-labelledby="bt">
+    <form id="note" autocomplete="off">
+      <h2 id="bt">Leave it with us.</h2>
+      <p class="mad">Hello, I’m <label><span class="vh">Your name</span><input id="who" name="who" type="text" maxlength="40" placeholder="your name" autocomplete="name"></label>. About my watch: <label><span class="vh">What is wrong</span><select id="what" name="what"></select></label>. I’ll drop it off on <label><span class="vh">Drop-off day</span><select id="day" name="day"></select></label>.</p>
+      <p class="sum" id="sum" aria-live="polite"></p>
+      <div class="go"><button type="submit" id="copy">Copy my note</button><p id="said" role="status"></p></div>
+    </form>
+    <footer><p>Open Tuesday to Saturday, ten till six.</p><p>Quotes are free. If we can’t mend it, you don’t pay.</p><a href="#top" data-to="0">Back to the top</a></footer>
+  </section>
+</main>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

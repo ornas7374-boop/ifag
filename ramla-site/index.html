@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>رملة، كشتتك بالجيب</title>
+<meta name="claude:search" content="A small 3D desert world you drive through in a jeep, in Arabic. A glowing ring draws itself on dark sand and the world grows inside it. Six stops: a goat hair tent, a coffee fire, a palm spring, camels, a tall sandboarding dune and a stargazing deck. Each stop opens a card with details and can be added to a trip request. Three times of day, barrels to knock over. An interactive 3D website for desert camping trips.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#120b1a">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="loading">
+<canvas id="world" tabindex="0" aria-label="عالم صحراوي ثلاثي الأبعاد. سق الجيب بالأسهم، أو اختر محطة من الشريط تحت."></canvas>
+<div class="vig" aria-hidden="true"></div>
+<header>
+  <a class="logo" href="#" id="home" aria-label="رملة، ارجع للبداية">رملة</a>
+  <div class="tools">
+    <fieldset class="time"><legend class="sr">وقت الكشتة</legend>
+      <label><input type="radio" name="time" value="asr"><span>عصر</span></label><label><input type="radio" name="time" value="maghrib" checked><span>مغرب</span></label><label><input type="radio" name="time" value="layl"><span>ليل</span></label></fieldset>
+    <button class="ic" id="snd" type="button" aria-pressed="false" aria-label="الصوت"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button>
+    <button class="trip" id="trip" type="button">كشتتي <b id="count">٠</b></button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <h1>الكشتة تبدأ<br>من وراء المقود</h1>
+    <p>سق الجيب بين ست محطات في البر، وقف عند اللي يعجبك، وضيفه لكشتتك.</p>
+    <button class="go" id="go" type="button" disabled><span id="goT">يتجهّز الجيب…</span></button>
+  </section>
+  <p class="hint" id="hint" hidden></p>
+  <button class="stop" id="stop" type="button" hidden></button>
+  <article class="card" id="card" hidden aria-live="polite"></article>
+  <div class="pins" id="pins" hidden><span></span><button type="button">رصّها من جديد</button></div>
+  <nav class="dock" id="dock" aria-label="المحطات"></nav>
+  <div class="stick" id="stick" hidden aria-hidden="true"><i></i></div>
+</main>
+<dialog id="plan" aria-labelledby="planh"><form method="dialog" class="x"><button aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form><h2 id="planh">كشتتي</h2><div id="list"></div>
+  <form id="ask"><div class="two"><label>اليوم<input type="date" id="day" required></label><div class="num"><span id="nl">عدد الأشخاص</span><div role="group" aria-labelledby="nl"><button type="button" data-n="1" aria-label="زيادة">+</button><output id="ppl">٤</output><button type="button" data-n="-1" aria-label="نقص">−</button></div></div></div><label>الاسم<input id="who" autocomplete="name" required></label><p class="sum"><span>المجموع التقريبي</span><b id="sum"></b></p><button class="go" type="submit">انسخ طلب الكشتة</button><p class="note" id="note" role="status">الأسعار أمثلة. الطلب ينتسخ لك وما ينرسل لأحد.</p></form></dialog>
+<noscript><p class="nogl">هذي الصفحة تحتاج JavaScript.</p></noscript>
+<script src="vendor/gsap.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
