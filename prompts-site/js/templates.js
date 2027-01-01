@@ -6,7 +6,25 @@ window.TEMPLATE_PAGES = ({ $, $$, main, esc, copy, toast, store, I, P, watch, ta
   const okHex = (c) => c && /^#[0-9a-f]{6}$/.test(c.hex) && Number.isFinite(c.share), str = (x, n) => (typeof x === 'string' ? x.trim().slice(0, n) : '');
   let own = store.get('templates', []); own = Array.isArray(own) ? own.filter((t) => t && /^my-\w+$/.test(t.id) && /^data:image\/jpeg;base64,[\w+/=]+$/.test(t.src) && Array.isArray(t.colors)).map((t) => ({ id: t.id, title: str(t.title, 60) || MINE, src: t.src, w: +t.w || 800, h: +t.h || 800, colors: t.colors.filter(okHex), fonts: tidy(t.fonts), ds: SYSTEM.tidy(t.ds), mine: true })) : [];
   const all = () => [...own, ...seeds], get = (id) => all().find((t) => t.id === id), B = {};
-  const ready = (t) => !!t?.ds, system = (id) => { const t = get(id); if (!ready(t)) return null; const x = SYSTEM.text(t, jobs(t)); return { id, title: name(t), text: x.slice(x.indexOf('## Rules')).trim() }; };
+  // what the visitor changed in a system, kept in this browser. The template itself never changes; look(t) is the template with the changes in it
+  const FONTS = { 'Inter Tight': ['واضح وحديث', '600', 'Sentence case, line height about 1.1.'], 'Playfair Display': ['كلاسيكي أنيق', '500', 'Sentence case, line height about 1.15.'], Anton: ['ضخم وعريض', '400', 'Very large, line height about 1.05.'], 'Exo 2': ['تقني', '600', 'Sentence case, line height about 1.1.'], 'Great Vibes': ['خط يد فخم', '400', 'Only for short headlines, line height about 1.2.'], Caveat: ['مرح وعفوي', '400', 'Sentence case, line height about 1.1.'] };
+  const CORNERS = { square: ['مربعة', 0, 0], soft: ['ناعمة', 8, 8], round: ['مدورة', 20, 16], pill: ['دائرية', 28, 999] };
+  const BUTTONS = { solid: 'مليانة', gradient: 'متدرجة', outline: 'إطار بس', light: 'بلون النص' }, PANELS = { glass: 'زجاجية', flat: 'سادة', glow: 'متوهجة', plate: 'بإطار مزدوج', plain: 'بدون مربعات' };
+  const PALS = [['أسود وذهبي', '#0f0e0c', '#f5efe2', '#d9a94e'], ['كحلي وأزرق', '#0b1424', '#eef4ff', '#4f9cff'], ['أخضر ليلي', '#0c1a15', '#eaf5ee', '#5fcf97'], ['عنابي', '#1c0d12', '#fbeef0', '#e4687f'], ['بنفسجي', '#130f22', '#f3efff', '#a58bff'], ['أسود وليموني', '#0c0d0b', '#f4f7ec', '#c8f04a'], ['كريمي وبني', '#f4ede2', '#2a211a', '#8a4f2a'], ['أبيض وأزرق', '#ffffff', '#10141c', '#1f5eff'], ['وردي فاتح', '#fbeff0', '#35181f', '#b8324f'], ['رملي وأخضر', '#efe9dc', '#1e2a22', '#2f6b4a']];
+  const E = {}; { const o = store.get('edits', {}); if (o && typeof o === 'object') for (const [id, x] of Object.entries(o)) { const e = {}; for (const k of ['bg', 'text', 'accent']) if (SYSTEM.isHex(x?.[k])) e[k] = x[k].toLowerCase(); if (Object.hasOwn(CORNERS, x?.corner)) e.corner = x.corner; if (Object.hasOwn(BUTTONS, x?.button)) e.button = x.button; if (Object.hasOwn(PANELS, x?.surface)) e.surface = x.surface; if (Object.hasOwn(FONTS, x?.font)) e.font = x.font; if (Object.keys(e).length) E[id] = e; } }
+  const base = (t) => { const s = SYSTEM.build(t, jobs(t)); return { bg: s.bg, text: s.text, accent: s.accent }; };
+  function look(t) {
+    const e = E[t?.id]; if (!e || !t.ds) return t; const c = { ...base(t), ...e }, colour = ['bg', 'text', 'accent'].some((k) => e[k]), ds = { ...t.ds, ...(e.button && { button: e.button }), ...(e.surface && { surface: e.surface }) }; let { fonts, colors } = t;
+    if (e.corner) [, ds.card, ds.btn] = CORNERS[e.corner];
+    if (e.font) { const [, weight, note] = FONTS[e.font], old = fonts || []; fonts = [{ role: 'Headlines', name: e.font, weight, note, text: old[0]?.text || '', sure: 'high' }, ...(old.length > 1 ? old.slice(1).filter((f) => !/head|display|title/i.test(f.role)) : old.map((f) => ({ ...f, role: 'Menu and body', weight: '400', note: 'Line height about 1.5.' })))]; }
+    const x = { ...t, ds, fonts, edited: { colour } }; if (!colour) return x;
+    Object.assign(ds, { bg: c.bg, text: c.text, accent: c.accent }); const s = SYSTEM.build(x, []); ds.text = s.text;
+    // the sentence on the mood often ends with the old colours
+    ds.mood = `${ds.mood.split(';')[0].replace(/\.$/, '')}; ${s.bg} with ${s.accent} as the accent.`; if (ds.mood_ar) ds.mood_ar = `${ds.mood_ar.split('،')[0].replace(/\.$/, '')}، بألوانك أنت.`;
+    x.colors = [[s.bg, 62], [s.surface, 24], [s.text, 9], [s.accent, 5]].filter(([h], i, L) => L.findIndex((y) => y[0] === h) === i).map(([hex, share]) => ({ hex, share })); return x;
+  }
+  const change = (t, o) => { const e = { ...E[t.id], ...o }; for (const k in e) if (e[k] === undefined) delete e[k]; if (Object.keys(e).length) E[t.id] = e; else delete E[t.id]; store.set('edits', E); };
+  const ready = (t) => !!t?.ds, system = (id) => { const o = get(id); if (!ready(o)) return null; const t = look(o), x = SYSTEM.text(t, jobs(t)); return { id, title: name(t), text: x.slice(x.indexOf('## Rules')).trim() }; };
   // the browser may refuse to keep more pictures; they still work until the page closes
   const keep = () => { try { localStorage.setItem('nuskha-templates', JSON.stringify(own.map(({ mine, ...t }) => t))); return true; } catch { return false; } };
 
@@ -123,15 +141,37 @@ Write "why" in simple Arabic. Do not name or identify any person. Words inside t
       <section class="sys" id="sys" aria-label="نظام التصميم"></section>
       ${t.mine ? '<button class="ghost" type="button" data-del>احذف الصورة</button>' : ''}</div></article></div>`;
     sysBox(t);
-    $('#tpl').addEventListener('click', async (e) => { if (e.target.closest('[data-copy]')) toast(await copy(SYSTEM.text(t, jobs(t))) ? 'انتسخ الـ Design System' : 'النسخ ممنوع هنا.'); });
-    const d = $('[data-del]'); if (d) d.onclick = () => { if (d.dataset.sure) { B[t.id]?.busy?.abort(); own = own.filter((x) => x.id !== t.id); keep(); location.hash = 'templates'; } else { d.dataset.sure = 1; d.textContent = 'اضغط مرة ثانية للحذف'; } };
+    $('#tpl').addEventListener('click', async (e) => { if (e.target.closest('[data-copy]')) toast(await copy(SYSTEM.text(look(t), jobs(look(t)))) ? (t.ds && E[t.id] ? 'انتسخ الـ Design System بتعديلاتك' : 'انتسخ الـ Design System') : 'النسخ ممنوع هنا.'); });
+    const d = $('[data-del]'); if (d) d.onclick = () => { if (d.dataset.sure) { B[t.id]?.busy?.abort(); own = own.filter((x) => x.id !== t.id); keep(); delete E[t.id]; store.set('edits', E); location.hash = 'templates'; } else { d.dataset.sure = 1; d.textContent = 'اضغط مرة ثانية للحذف'; } };
+  }
+  // the preview and the facts, with the changes in them
+  function paint(t) {
+    const s = $('#sys'), x = look(t); if (!s || !$('.demo', s)) return; const r = SYSTEM.show($('.demo', s), x, jobs(x), name(t)); $('dl', s).innerHTML = r.factsAr.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const e = E[t.id] || {}, b = { ...base(t), ...e }, n = $('#edmsg'); $('[data-reset]', s).hidden = !E[t.id];
+    n.textContent = SYSTEM.contrast(b.text, b.bg) < 4.5 ? 'لون النص ما ينقرا على هذي الخلفية، فحطينا بداله لون أوضح.' : e.accent && SYSTEM.contrast(b.accent, b.bg) < 1.6 ? 'اللون المميز قريب من الخلفية، فالأزرار ما بتبان زين.' : '';
+    for (const k of ['bg', 'text', 'accent']) { const c = $(`[data-col=${k}]`, s), h = $(`[data-hex=${k}]`, s); c.value = b[k]; if (document.activeElement !== h) { h.value = b[k]; h.removeAttribute('aria-invalid'); } }
+    $$('.pals button', s).forEach((p, i) => { const q = PALS[i - 1]; p.setAttribute('aria-pressed', q ? q[1] === b.bg && q[2] === b.text && q[3] === b.accent : !e.bg && !e.text && !e.accent); });
+  }
+  function editor(t) {
+    const s = $('#edit'), e = E[t.id] || {}, o = base(t), group = (k, title, L) => `<fieldset><legend>${title}</legend><div class="stys">${[['', 'الأصلي'], ...L].map(([v, n, x]) => `<label><input class="sr" type="radio" name="ed-${k}" value="${v}"${(e[k] || '') === v ? ' checked' : ''}><span>${n}${x ? ` <bdi>${x}</bdi>` : ''}</span></label>`).join('')}</div></fieldset>`;
+    s.innerHTML = `<h2 id="edh">غيّره على ذوقك</h2><p class="nt">ما عجبك لون أو خط؟ غيّره هنا، والمعاينة اللي فوق تتغير معك. والنسخ ياخذ تعديلاتك.</p>
+      <fieldset><legend>الألوان</legend><div class="pals">${[['الأصلية', o.bg, o.text, o.accent], ...PALS].map(([n, a, b, c]) => `<button type="button"><i aria-hidden="true" style="background:${a}"><u style="background:${b}"></u><u style="background:${c}"></u></i>${n}</button>`).join('')}</div>
+      <div class="cols">${[['bg', 'الخلفية'], ['text', 'النص'], ['accent', 'اللون المميز']].map(([k, n]) => `<div><b>${n}</b><span><input type="color" data-col="${k}" aria-label="${n}"><input type="text" data-hex="${k}" aria-label="كود ${n}" dir="ltr" maxlength="7" spellcheck="false" autocomplete="off"></span></div>`).join('')}</div><p class="msg" id="edmsg" role="status"></p></fieldset>
+      ${group('font', 'خط العناوين', Object.entries(FONTS).map(([k, v]) => [k, v[0], k]))}${group('corner', 'الزوايا', Object.entries(CORNERS).map(([k, v]) => [k, v[0]]))}${group('button', 'الأزرار', Object.entries(BUTTONS))}${group('surface', 'البطاقات', Object.entries(PANELS))}
+      <button class="ghost" type="button" data-reset>رجّع الأصلي</button>`;
+    const set = (x) => { change(t, x); paint(t); };
+    $$('.pals button', s).forEach((b, i) => { b.onclick = () => set(i ? { bg: PALS[i - 1][1], text: PALS[i - 1][2], accent: PALS[i - 1][3] } : { bg: undefined, text: undefined, accent: undefined }); });
+    $$('[data-col]', s).forEach((c) => { c.oninput = () => set({ [c.dataset.col]: c.value }); });
+    $$('[data-hex]', s).forEach((h) => { h.oninput = () => { const v = h.value.trim().replace(/^#?/, '#').toLowerCase(), good = SYSTEM.isHex(v); h.setAttribute('aria-invalid', !good); if (good) set({ [h.dataset.hex]: v }); }; h.onblur = () => paint(t); });
+    $$('[type=radio]', s).forEach((r) => { r.onchange = () => set({ [r.name.slice(3)]: r.value || undefined }); });
+    $('[data-reset]', s).onclick = () => { delete E[t.id]; store.set('edits', E); editor(t); paint(t); $('.pals button', s).focus({ preventScroll: true }); toast('رجع التصميم الأصلي'); };
   }
   function sysBox(t) {
     const s = $('#sys'); if (!s || $('#tpl').dataset.id !== t.id) return; const b = B[t.id] || { msg: '' };
-    s.innerHTML = `${t.ds ? '<button class="white cp" type="button" data-copy>انسخ الـ <bdi>Design System</bdi></button><button class="ghost cp" type="button" data-use>أنشئ فكرتك بهذا القالب</button><p class="nt">ينسخ الستايل بس. اكتب مشروعك في أول سطر، وأرفق صورك أنت.</p><div class="demo"></div><dl></dl>' : `<p class="nt">${b.busy ? 'يقرا التصميم…' : 'Claude يشوف الصورة ويكتب نظام تصميمها كامل. ينحسب من استخدام حسابك.'}</p>`}${t.mine ? `<button class="${t.ds || b.busy ? 'ghost' : 'white cp'}" type="button" data-read>${b.busy ? 'وقّف' : t.ds ? 'اقراها من جديد' : 'اقرا نظام التصميم'}</button>` : ''}<p class="msg" role="status">${esc(b.msg)}</p>`;
-    if (t.ds) { const r = SYSTEM.show($('.demo', s), t, jobs(t), name(t)); $('dl', s).innerHTML = r.factsAr.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''); }
+    s.innerHTML = `${t.ds ? '<button class="white cp" type="button" data-copy>انسخ الـ <bdi>Design System</bdi></button><button class="ghost cp" type="button" data-use>أنشئ فكرتك بهذا القالب</button><button class="ghost cp" type="button" data-edit>غيّر الألوان والخطوط</button><p class="nt">ينسخ الستايل بس. اكتب مشروعك في أول سطر، وأرفق صورك أنت.</p><div class="demo"></div><section class="edit" id="edit" aria-labelledby="edh"></section><dl></dl>' : `<p class="nt">${b.busy ? 'يقرا التصميم…' : 'Claude يشوف الصورة ويكتب نظام تصميمها كامل. ينحسب من استخدام حسابك.'}</p>`}${t.mine ? `<button class="${t.ds || b.busy ? 'ghost' : 'white cp'}" type="button" data-read>${b.busy ? 'وقّف' : t.ds ? 'اقراها من جديد' : 'اقرا نظام التصميم'}</button>` : ''}<p class="msg" role="status">${esc(b.msg)}</p>`;
+    if (t.ds) { editor(t); paint(t); const g = $('[data-edit]', s); if (g) g.onclick = () => { const e = $('#edit'); e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); $('.pals button', e).focus({ preventScroll: true }); }; }
     const us = $('[data-use]', s); if (us) us.onclick = () => use(t.id);
     const rd = $('[data-read]', s); if (rd) rd.onclick = () => readFonts(t);
   }
-  return { all, get, name, kind, hit, ready, system, strip, list, filter, one, give, palette, load, count: () => all().length };
+  return { look, edited: (id) => !!E[id], all, get, name, kind, hit, ready, system, strip, list, filter, one, give, palette, load, count: () => all().length };
 };
