@@ -273,7 +273,7 @@
       a.innerHTML = `<div class="fh"><div><h2>الخطة</h2><p>${one ? 'يكتب الحين' : 'اقراها أول، والبرومت مبني عليها'}</p></div>${one ? '<button class="ghost" type="button" data-halt>وقّف</button>' : '<button class="ghost" type="button" data-plan>انسخ الخطة</button>'}</div><div class="doc rtl">${doc(t)}</div>${s ? `<p class="near">أقرب موقع لحركتها في المكتبة: <a href="#${s.id}">${esc(ar(s).title)}</a></p>` : ''}`;
       const z = $('[data-halt]', a); if (z) z.onclick = () => D.busy?.abort(); const c = $('[data-plan]', a); if (c) c.onclick = async () => toast(await copy(D.plan) ? 'انتسخت الخطة' : 'النسخ ممنوع هنا. حدد نص الخطة وانسخه بنفسك.');
     }
-    b.hidden = !(D.step === 2 || (!D.busy && D.done)); if (!b.hidden) result(b, { t: D.step === 2 ? D.text : D.done, busy: D.busy, tools: true, wait: 'يكتب البرومت من الخطة' }); if (!b.hidden && !D.busy && /^## IMAGES/m.test(D.done)) $('.fh p', b).textContent += '، ومعه برومتات الصور. انسخه مرة وحدة وأعطه Claude، وهو يصمم الصور ويبني الموقع';
+    b.hidden = !(D.step === 2 || (!D.busy && D.done)); if (!b.hidden) result(b, { t: D.step === 2 ? D.text : D.done, busy: D.busy, tools: true, wait: 'يكتب البرومت من الخطة' });
   }
   async function ideaWrite() {
     const note = D.note.trim(); if (D.busy || note.length < 5) return; const ds = Q.system(D.ds), o = { note, ds, size: D.size, lang: D.lang, qa: answers() }, ac = D.busy = new AbortController(), was = { plan: D.plan, site: D.site, done: D.done };
@@ -285,7 +285,7 @@
       const a = await ask(f, P.plan(o, S), tidy), raw = P.clean(a.text || ''), p = tidy(raw); if (!p) throw { code: 'empty_completion' };
       D.site = by((raw.match(/^\s*SITE:?\s*[<`"]?([\w-]+)/i) || [])[1])?.id || ''; D.plan = p; D.done = ''; D.text = ''; D.step = 2; keep(); ideaShow();
       const r = await ask(f, P.film(o, p, by(D.site) || S[0]), P.clean), out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
-      D.done = `${P.pictured(out)}\n\n${ds ? `## DESIGN SYSTEM (use these exact values for every page, button, card and text)\n${ds.text.replace(/^## /gm, '### ')}\n\n` : ''}${RULES}\n`; D.msg = wrote(r); if (r.truncated) D.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; keep();
+      D.done = `${out}\n\n${ds ? `## DESIGN SYSTEM (use these exact values for every page, button, card and text)\n${ds.text.replace(/^## /gm, '### ')}\n\n` : ''}${RULES}\n`; D.msg = wrote(r); if (r.truncated) D.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; keep();
     } catch (e) {
       D.msg = ac.signal.aborted ? 'وقفت الكتابة.' : e?.code === 'refused' ? 'Claude رفض هذه الفكرة. اكتبها بكلام ثاني وجرّب مرة ثانية.' : P.why(e);
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { const half = P.clean(e?.text || ''); if (D.step === 2 && half.length > 400) { D.done = half + '\n'; D.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
