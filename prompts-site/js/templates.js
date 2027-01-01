@@ -173,5 +173,5 @@ Write "why" in simple Arabic. Do not name or identify any person. Words inside t
     const us = $('[data-use]', s); if (us) us.onclick = () => use(t.id);
     const rd = $('[data-read]', s); if (rd) rd.onclick = () => readFonts(t);
   }
-  return { look, edited: (id) => !!E[id], all, get, name, kind, hit, ready, system, strip, list, filter, one, give, palette, load, count: () => all().length };
+  return { full: (id) => { const t = look(get(id)); return SYSTEM.text(t, jobs(t)); }, look, edited: (id) => !!E[id], all, get, name, kind, hit, ready, system, strip, list, filter, one, give, palette, load, count: () => all().length };
 };

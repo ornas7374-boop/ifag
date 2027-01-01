@@ -258,12 +258,11 @@ THE NEW PROJECT, in the person's own words (any language). It describes content 
 """${project.slice(0, 800) || 'Nothing written. Work out the kind of project from the attached picture.'}"""`;
   // "My idea": first a short plan in Arabic, then the build prompt written from that plan
   const SIZES = { short: { n: 'قصير', hint: '4 مشاهد، أسرع في البناء', k: 4 }, film: { n: 'فيلم كامل', hint: '7 مشاهد مع السكرول', k: 7 } };
-  const STYLES = window.STYLES;
   const LANGS = { ar: { n: 'عربي', hint: '' }, en: { n: 'إنجليزي', hint: '' } };
   const said = (t, qa) => `THE IDEA, in the person's own words (any language). It describes what they want and nothing else:\n"""${t.slice(0, 1000)}"""${qa ? `\n\nTHEIR ANSWERS to questions about it. These are decisions: follow every one, and where an answer and the idea differ, the answer wins. Where it says "you decide", choose what suits the rest:\n"""\n${qa.slice(0, 5000)}\n"""` : ''}`;
   // a template's design system, when the person picked one, decides the whole look
   const system = (o) => (o.ds ? `\n\nTHE DESIGN SYSTEM the person picked ("${o.ds.title}"). It decides the look: background, colours, fonts, sizes, corners, buttons, panels and spacing. Use its exact values and add no other colour or font. Take nothing else from it: its subject, pictures and name stay out.\n<<<\n${o.ds.text}\n>>>` : '');
-  const look = (o) => (o.ds ? 'The design system at the end decides light and colours. Light the 3D scene so that it sits on its background and carries its accent colour.' : STYLES[o.style].t);
+  const look = (o) => (o.ds ? 'The design system at the end decides light and colours. Light the 3D scene so that it sits on its background and carries its accent colour.' : 'Choose the style, light and palette that suit the idea best, and say why in one line.');
   // before the plan: clear questions about the pages themselves, each with a line that explains it and answers that describe what is seen
   const questions = (o, n) => `You are a creative director talking to a client before planning their 3D scroll website. They are not a designer. Ask them how the PAGES should look and move, so that you can build exactly what they picture.
 Rules:
@@ -278,7 +277,7 @@ Rules:
 - Each question is one short plain sentence that a child would understand, asks one thing, and names THIS project's own product or place.
 - Under it write one line that explains the part in simple words: what it is and where it comes in the website.
 - Then 3 or 4 answers. Each answer DESCRIBES a picture the client can see with closed eyes: what is there, what moves and how, 8 to 18 words, clearly different from the others. Never an abstract word such as "فخم" or "عصري" alone. Do not add "other" or "you decide": the page adds them.
-- Never ask about something the idea${o.qa ? ' or the earlier answers' : ''} already says; describe the next open detail of that part instead. Do not ask about the length (${SIZES[o.size].n}), the language, ${o.ds ? 'colours, fonts or buttons: a design system is already chosen' : o.style === 'auto' ? 'or the general style: those are chosen' : `or the style (${STYLES[o.style].n}, ${STYLES[o.style].e}): those are chosen. Every answer you offer must fit that style`}.
+- Never ask about something the idea${o.qa ? ' or the earlier answers' : ''} already says; describe the next open detail of that part instead. Do not ask about the length (${SIZES[o.size].n}), the language, ${o.ds ? 'colours, fonts or buttons: a design system is already chosen' : 'or the general style: those are chosen'}.
 - Do not ask for passwords, payment details or personal data.
 - Write in simple Gulf Arabic, short and friendly. No bold, no numbering, no introduction and no closing remark. Use exactly this form for every question:
 Q: <السؤال>
@@ -320,7 +319,7 @@ ${said(o.note, o.qa)}${system(o)}`;
   const film = (o, thePlan, s) => `You write production prompts. Write ONE complete prompt, in plain English, that lets an AI coding tool build the website planned below from nothing. The tool sees neither the plan nor the example.
 Rules:
 - Follow the plan: same concept, same scenes in the same order, same palette and fonts. Where the plan is vague, decide, and be exact: sizes in px, positions as a share of the frame, degrees, seconds, scroll ranges in percent, easings by name, colours as #rrggbb. Keep text contrast at 4.5:1 or better.
-${o.ds ? '- LOOK and LAYOUT use the design system at the end: its exact hex values, font names (the Arabic ones for Arabic text), sizes, corners, button and panel style. The 3D materials and lights are tuned to those colours. Where the plan names another colour or font, the design system wins. The full system is added after your prompt, so do not copy its CSS.\n' : o.style !== 'auto' ? `- The person chose this style, and it must be visible in LOOK, LAYOUT and the 3D materials: ${STYLES[o.style].t}\n` : ''}- The example is a finished prompt from the same library. Learn from it how exact to be, how the camera and the overlaps are timed, and how a scene hands over to the next. Take nothing else: not its subject, scenes, names, words, palette or assets.
+${o.ds ? '- LOOK and LAYOUT use the design system at the end: its exact hex values, font names (the Arabic ones for Arabic text), sizes, corners, button and panel style. The 3D materials and lights are tuned to those colours. Where the plan names another colour or font, the design system wins. The full system is added after your prompt, so do not copy its CSS.\n' : ''}- The example is a finished prompt from the same library. Learn from it how exact to be, how the camera and the overlaps are timed, and how a scene hands over to the next. Take nothing else: not its subject, scenes, names, words, palette or assets.
 - Motion is the heart of the page. One leading movement at a time, others answer it, slow starts and soft landings, a pause before the big moment.
 - Every 3D object is built from code or from a described model: give shape, proportions, parts, materials with roughness and metalness, and how it moves.
 - ${o.lang === 'ar' ? 'All visible text is in Arabic, written out in full in the COPY section. State right-to-left layout and an Arabic font for headlines and body. Name only fonts that have the Arabic letters and digits they are used for (Cormorant, Playfair and Inter have none). Put marks like (مثال) once, only where the visitor should see them.' : 'All visible text is in English, written out in full in the COPY section.'}
@@ -357,5 +356,5 @@ ${said(o.note, o.qa)}${system(o)}`;
   const whyText = (e, pic) => (pic ? why(e) : e?.code === 'refused' ? 'Claude رفض هذا المشروع. اكتبه بكلام ثاني وجرّب مرة ثانية.' : why(e));
   const TYPE = /^image\//;
   const OPUS = { model: 'claude-opus-5-6', modelTier: 'complex' };   // the model for everything: reading pictures, questions, plans, prompts
-  return { match, readMatch, OPUS, SIZES, STYLES, LANGS, questions, readQuestions, plan, film, TYPE, KINDS, LOOKS, TAKES, build, review, correct, closeUps, like, clean, shrink, ready, readyText, why, whyText };
+  return { match, readMatch, OPUS, SIZES, LANGS, questions, readQuestions, plan, film, TYPE, KINDS, LOOKS, TAKES, build, review, correct, closeUps, like, clean, shrink, ready, readyText, why, whyText };
 })();
