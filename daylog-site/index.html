@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Daylog</title>
+<meta name="description" content="Beige Trench Coat by Daylog. Walk around it, watch it come apart and see it sewn back together.">
+<meta name="theme-color" content="#0f0f10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f0f10'/%3E%3Cpath d='M10 7h6a9 9 0 0 1 0 18h-6z' fill='none' stroke='%23e0a95f' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<svg hidden><defs>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h11M4 17h16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.500-4.600-7.500-10.200A4.300 4.300 0 0 1 12 7.200a4.300 4.300 0 0 1 7.500 2.600C19.500 15.400 12 20 12 20z"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8.500h14l1 12H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500L12 3.500l4 4M6 11.500v8.500h12v-8.500"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.500 6.500h11v10h-11zM13.500 10h4l3.500 3.500v3h-7.500"/><circle cx="7" cy="18" r="1.800"/><circle cx="17" cy="18" r="1.800"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M8.500 5L4 9.500 8.500 14M4 9.500h10a5.500 5.500 0 0 1 0 11H8"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5.500 10.500h13v10h-13zM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></symbol>
+</defs></svg>
+<a class="skip btn" href="#buy" data-go="buy">Skip to the coat</a>
+<header class="head">
+  <div class="hl"><button class="ic" type="button" id="menuB" aria-haspopup="dialog" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button><a class="brand" href="#top" data-go="start" data-brand>Daylog</a></div>
+  <form class="find" id="find" role="search"><label class="vh" for="q">Search for products</label><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search for products..." aria-controls="hits"><ul id="hits" hidden></ul></form>
+  <div class="hr"><button class="ic only" type="button" id="findB" aria-expanded="false" aria-controls="find" aria-label="Search"><svg aria-hidden="true"><use href="#i-search"/></svg></button><button class="ic" type="button" id="savedB" aria-label="Saved items"><svg aria-hidden="true"><use href="#i-heart"/></svg></button><button class="ic" type="button" id="bagB" aria-haspopup="dialog" aria-label="Bag"><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="count" id="count">2</span></button></div>
+</header>
+<main id="top">
+<div id="track"><div class="stage">
+  <canvas id="gl" aria-hidden="true"></canvas><div class="shade" aria-hidden="true"></div>
+  <div class="ui">
+  <section class="s s1" data-s="1" aria-label="Beige Trench Coat"><p class="tag l">New Arrival</p><h1><span class="l">Beige</span> <span class="l">Trench Coat</span></h1><p class="desc l">Timeless and elegant trench coat with a flattering fit. Perfect for any season and occasion.</p><p class="price l">$129.99</p></section>
+  <p class="s lab" data-s="2">Wide lapels, clean edges.</p><p class="s lab" data-s="3">Tied at the waist.</p><p class="s lab" data-s="4">Made to be seen from every side.</p><p class="s low" data-s="5">Now look inside.</p><p class="s low dark" data-s="6">The side only you see.</p><p class="s low" data-s="7">Sewn back together.</p>
+  <section class="s buy" data-s="8" id="buy" tabindex="-1" aria-label="Buy the coat">
+    <div class="bt"><h2>Beige Trench Coat</h2><p class="price">$129.99</p></div>
+    <div class="opts"><fieldset class="sw"><legend class="vh">Colour</legend></fieldset><fieldset class="sz"><legend>Size</legend></fieldset></div>
+    <div class="acts"><button class="btn" type="button" id="add">ADD TO BAG</button><button class="btn line" type="button" id="now">BUY NOW</button></div>
+  </section>
+  <div class="s side" data-s="9"><button class="rnd" type="button" id="share" aria-label="Share"><svg aria-hidden="true"><use href="#i-share"/></svg></button><button class="rnd gold" type="button" data-heart="trench" aria-pressed="false" aria-label="Save Beige Trench Coat"><svg aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+  </div>
+</div></div>
+<div class="shop">
+<section class="wrap" id="women" aria-labelledby="h-w"><h2 id="h-w">Women</h2><ul class="pills" id="pills"></ul></section>
+<section class="wrap" id="cards" aria-labelledby="h-c"><div class="row"><h2 id="h-c">You May Also Like</h2><button class="rnd next" type="button" id="next" aria-label="More items"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div><p id="empty" role="status"></p><ul class="cards" id="list"></ul></section>
+<section class="wrap" id="spring" aria-labelledby="h-s"><div class="banner"><div><h2 id="h-s">Spring Collection 2024</h2><a class="btn" href="#cards" id="explore">EXPLORE NOW</a></div><img src="images/spring-coat.webp" width="864" height="1152" loading="lazy" alt="Woman with long brown hair in a beige trench coat"></div></section>
+<section class="wrap" aria-label="Service"><ul class="serv"><li><svg aria-hidden="true"><use href="#i-truck"/></svg><div><h3>Free Shipping</h3><p>On orders over $100</p></div></li><li><svg aria-hidden="true"><use href="#i-back"/></svg><div><h3>Easy Returns</h3><p>30-day return policy</p></div></li><li><svg aria-hidden="true"><use href="#i-lock"/></svg><div><h3>Secure Payment</h3><p>100% protected</p></div></li></ul></section>
+</div>
+</main>
+<footer class="wrap foot"><a class="brand" href="#top" data-go="start" data-brand>Daylog</a></footer>
+<dialog class="drawer" id="bag" aria-labelledby="bagH"><div class="dh"><h2 id="bagH">Bag</h2><button class="ic" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div><ul id="lines"></ul><div class="df"><p class="tot"><span>Total</span><strong id="total"></strong></p><button class="btn" type="button" id="copy">Copy order</button><p class="note" id="copied" role="status"></p></div></dialog>
+<dialog class="drawer left" id="menu" aria-label="Menu"><div class="dh"><span class="brand" data-brand>Daylog</span><button class="ic" type="button" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div><nav><a href="#buy" data-go="buy">Beige Trench Coat</a><a href="#women">Women</a><a href="#cards">You May Also Like</a><a href="#spring">Spring Collection 2024</a></nav></dialog>
+<p class="toast" id="toast" role="status"></p>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
