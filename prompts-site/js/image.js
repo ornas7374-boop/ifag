@@ -310,12 +310,20 @@ SITE: <id>
 ## الشكل
 <3 نقاط تبدأ بـ "- ": الألوان بأكواد #rrggbb، والخطوط بأسمائها، والإضاءة>
 ## وش تجهّز
-<3 إلى 5 نقاط تبدأ بـ "- ": الأشياء اللي لازم صاحب المشروع يوفرها>
+<2 إلى 4 نقاط تبدأ بـ "- ": الأشياء اللي لازم صاحب المشروع يوفرها، مثل الأسعار ووسيلة التواصل. لا تطلب صور، لأن برومت الموقع يصممها>
 
 FINISHED SITES (id: what moves):
 ${sites.map((s) => `${s.id}: ${s.desc}`).join('\n')}
 
 ${said(o.note, o.qa)}${system(o)}`;
+  // the pictures of the site are made by the same tool that builds it, from prompts inside the one prompt. This part is the same for every idea
+  const PICTURES = `## IMAGES
+Make every picture below yourself, before you build the page. Do not ask me for pictures and do not take any from the web.
+- If you have an image generation tool, give it the prompt word for word. If you have none, make the picture in code: render a detailed 3D scene offline (Blender, or three.js in a headless browser) with soft light, shadows and real materials, or paint a surface with layered noise. Use the "In code" line as the starting point.
+- Save each one in images/ under its file name, as webp, at the stated size. Open it and look at it. If it looks flat, blurred or fake, or it does not match its prompt, improve it and look again, at least twice.
+- All of them belong to one family: same light direction, same palette, same mood as the 3D scene.
+- Never show a made picture as a photo of a real person, customer or place. When I give you my own photo of a product, it replaces the made one.`;
+  const pictured = (t) => t.replace(/^##\s+IMAGES\b.*$/mi, () => PICTURES).replace(/^#{2,4}\s+`?([\w-]+\.webp)`?/gm, '### $1');
   const film = (o, thePlan, s) => `You write production prompts. Write ONE complete prompt, in plain English, that lets an AI coding tool build the website planned below from nothing. The tool sees neither the plan nor the example.
 Rules:
 - Follow the plan: same concept, same scenes in the same order, same palette and fonts. Where the plan is vague, decide, and be exact: sizes in px, positions as a share of the frame, degrees, seconds, scroll ranges in percent, easings by name, colours as #rrggbb. Keep text contrast at 4.5:1 or better.
@@ -330,11 +338,18 @@ ${LIVE}
 - The page never opens on an empty or black screen: the first moments play by themselves on load, and scrolling takes over from there.
 - If the visitor can switch between items, write the name, one line and price of every item.
 - Invent no reviews, awards or certificates. Mark invented prices and facts "(sample)". Say how the page works on a phone, with reduced motion, and without WebGL.
-- No praise, no introduction, no closing remark, no bold. Leave out general build rules, they are added afterwards. 1250 to 1950 words. Use exactly these sections and start directly with the title line:
+- IMAGES lists the 4 to 7 pictures this site needs and cannot get from its 3D models: for example the view or sky behind the scene, a printed label or pattern on an object, one picture for each item the visitor chooses, a detail picture for a section. No picture for decoration, and none for what is already a 3D object. Write each one exactly like this:
+### file-name.webp, 1600x1000
+Used in: the scene and place, and how it is cropped on a phone.
+Prompt: 45 to 80 words for an image tool that sees nothing else: subject, shape and material, surroundings, camera angle and distance, light and its direction, colours with #rrggbb from LOOK, where the empty space for text is, photographic or painted finish. End with: no text, no logos, no watermark, no people.
+In code: one or two sentences on how to make the same picture with a rendered scene or layered noise.
+  Each picture is named by its file name where LAYOUT or 3D OBJECTS uses it. Arabic words on a label are drawn by the page, never by an image tool. General rules for making them are added afterwards.
+- No praise, no introduction, no closing remark, no bold. Leave out general build rules, they are added afterwards. 1600 to 2400 words. Use exactly these sections and start directly with the title line:
 # TITLE IN CAPITALS (then one paragraph: what the page is and what the visitor feels)
 ## STACK
 ## LOOK
 ## 3D OBJECTS
+## IMAGES
 ## LIVING WORLD (one sentence with the story of the main event, then a table: What moves, When, How it is built, Numbers. End with one line for phones and one for reduced motion)
 ## LAYOUT (each scene at 1440x900, then at 390 px)
 ## MOTION TABLE (a pipe table: Scroll, Camera, What happens, Easing; 10 to 15 rows)
@@ -356,5 +371,5 @@ ${said(o.note, o.qa)}${system(o)}`;
   const whyText = (e, pic) => (pic ? why(e) : e?.code === 'refused' ? 'Claude رفض هذا المشروع. اكتبه بكلام ثاني وجرّب مرة ثانية.' : why(e));
   const TYPE = /^image\//;
   const OPUS = { model: 'claude-opus-5-6', modelTier: 'complex' };   // the model for everything: reading pictures, questions, plans, prompts
-  return { match, readMatch, OPUS, SIZES, LANGS, questions, readQuestions, plan, film, TYPE, KINDS, LOOKS, TAKES, build, review, correct, closeUps, like, clean, shrink, ready, readyText, why, whyText };
+  return { pictured, match, readMatch, OPUS, SIZES, LANGS, questions, readQuestions, plan, film, TYPE, KINDS, LOOKS, TAKES, build, review, correct, closeUps, like, clean, shrink, ready, readyText, why, whyText };
 })();
