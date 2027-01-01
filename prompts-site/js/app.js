@@ -206,40 +206,47 @@
   }
 
   /* ---------- the visitor's idea: a plan first, then the prompt for it ---------- */
-  const D = (() => { const o = store.get('idea', null) || {}, str = (x) => (typeof x === 'string' ? x : ''), of = (m, k, d) => (Object.hasOwn(m, k) ? k : d); return { note: str(o.note), ds: str(o.ds), size: of(P.SIZES, o.size, 'film'), mood: of(P.MOODS, o.mood, 'auto'), lang: of(P.LANGS, o.lang, 'ar'), plan: str(o.plan), site: by(o.site) ? o.site : '', done: str(o.done), qs: (Array.isArray(o.qs) ? o.qs : []).filter((x) => x && typeof x.q === 'string' && typeof x.d === 'string' && Array.isArray(x.o)).slice(0, 11).map((x) => ({ q: x.q, d: x.d, o: x.o.filter((y) => typeof y === 'string').slice(0, 4), a: Number.isInteger(x.a) && x.a < x.o.length ? x.a : -1, own: str(x.own) })), text: '', step: 0, busy: null, msg: '' }; })();
+  const D = (() => { const o = store.get('idea', null) || {}, str = (x) => (typeof x === 'string' ? x : ''), of = (m, k, d) => (Object.hasOwn(m, k) ? k : d); return { note: str(o.note), ds: str(o.ds), size: of(P.SIZES, o.size, 'film'), style: of(P.STYLES, o.style, 'auto'), lang: of(P.LANGS, o.lang, 'ar'), plan: str(o.plan), site: by(o.site) ? o.site : '', done: str(o.done), qs: (Array.isArray(o.qs) ? o.qs : []).filter((x) => x && typeof x.q === 'string' && typeof x.d === 'string' && Array.isArray(x.o)).slice(0, 11).map((x) => ({ q: x.q, d: x.d, o: x.o.filter((y) => typeof y === 'string').slice(0, 4), a: Number.isInteger(x.a) && x.a < x.o.length ? x.a : -1, own: str(x.own) })), text: '', step: 0, busy: null, msg: '' }; })();
   const pick = (name, legend, map, cls = '') => `<fieldset><legend>${legend}</legend><div class="kinds ${cls}">${Object.entries(map).map(([k, v]) => `<label><input class="sr" type="radio" name="${name}" value="${k}"${k === D[name] ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>`;
   function ideaPage() {
     document.title = `أنشئ فكرتك | ${NAME}`;
     main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>أنشئ فكرتك</h1><p class="desc lede">ما عجبك شي من مواقع <bdi>3D</bdi>؟ أو تبي موقع <bdi>3D</bdi> خاص فيك وعلى طريقتك؟ أنت في المكان الصحيح.</p><p class="desc">اكتب فكرتك بكلامك، و<bdi>Claude</bdi> يسألك كيف تبي شكل كل صفحة وحركتها، وبعدها يعطيك الخطة والبرومت جاهز للنسخ.</p>
       <label class="note" for="ideatext">فكرتك</label><textarea id="ideatext" rows="3" maxlength="1000" dir="auto" placeholder="مثال: محل عطور اسمه سديم، أبغى الزجاجة تطلع من الرمل، والزائر يختار العطر ويطلبه"></textarea>
-      <section class="dsbox" id="dsbox" aria-label="نظام التصميم"></section>
-      ${pick('size', 'طول الموقع', P.SIZES, 'two')}${pick('mood', 'الجو', P.MOODS, 'two')}${pick('lang', 'كلام الموقع', P.LANGS, 'two')}
+      <section class="dsbox" id="dsbox" aria-label="ستايل الموقع"></section>
+      ${pick('size', 'طول الموقع', P.SIZES, 'two')}${pick('lang', 'كلام الموقع', P.LANGS, 'two')}
       <button class="white go" type="submit"></button><button class="ghost direct" type="button">اكتب على طول بدون أسئلة</button><p class="msg" role="status"></p></form>
       <div class="outs"><section class="out" id="askout" aria-label="الأسئلة"></section><section class="out" id="planout" aria-label="الخطة"></section><section class="out" id="ideaout" aria-label="البرومت"></section></div></div></div>`;
     const n = $('#ideatext'); n.value = D.note; n.oninput = () => { D.note = n.value; ideaFace(); };
-    ['size', 'mood', 'lang'].forEach((k) => $$(`[name=${k}]`).forEach((x) => { x.onchange = () => { D[k] = x.value; }; }));
+    ['size', 'lang'].forEach((k) => $$(`[name=${k}]`).forEach((x) => { x.onchange = () => { D[k] = x.value; }; }));
     $('#ideaf').onsubmit = (e) => { e.preventDefault(); D.busy ? D.busy.abort() : ideaAsk(6); }; $('#ideaf .direct').onclick = () => { D.qs = []; ideaWrite(); };
     dsShow(); askShow(); ideaFace(); ideaShow(); P.readyText().then((s) => { if (!s && !D.msg) { D.msg = AWAY; ideaFace(); } });
   }
   // the look can come from a template: pick one, and its design system goes into the plan and the prompt
-  const setDs = (id) => { D.ds = id; ideaSave(); if ($('#dsbox')) dsShow(); toast(id ? `فكرتك بتطلع بستايل «${Q.name(Q.get(id))}»` : 'شلنا نظام التصميم'); };
+  const setDs = (id) => { D.ds = id; if (id && !P.STYLES[D.style].ids.includes(id)) D.style = Object.keys(P.STYLES).find((k) => P.STYLES[k].ids.includes(id)) || 'auto'; ideaSave(); if ($('#dsbox')) dsShow(); toast(id ? `فكرتك بتطلع بستايل «${Q.name(Q.get(id))}»` : 'شلنا القالب'); };
+  // styles are plain buttons; pressing one brings its example pictures, and a picture brings its design system
+  let allOf = '';
   function dsShow() {
-    const el = $('#dsbox'), t = Q.get(D.ds); if (!el) return; if (!Q.ready(t)) D.ds = '';
-    el.innerHTML = D.ds ? `<h2>نظام التصميم</h2><div class="dsone"><img src="${t.src}" alt="" width="${t.w}" height="${t.h}"><div><b dir="auto">${esc(Q.name(t))}</b>${Q.strip(t)}<p class="nt">الألوان والخطوط والأزرار تجي من هذا القالب. <a href="#template/${t.id}">شوف نظامه كامل</a></p></div></div><div class="dsact"><button class="ghost" type="button" data-pick>غيّر القالب</button><button class="ghost" type="button" data-drop>شيله</button></div>`
-      : `<h2>نظام التصميم</h2><button class="dspick" type="button" data-pick>${I.pic}<span><b>اختر من القوالب</b>ناخذ ألوانه وخطوطه وأزراره لموقعك. اختياري.</span></button>`;
-    $('[data-pick]', el).onclick = dsOpen; const x = $('[data-drop]', el); if (x) x.onclick = () => { setDs(''); $('[data-pick]', el).focus(); };
-    const m = $('[name=mood]')?.closest('fieldset'); if (m) m.hidden = !!D.ds;
+    const el = $('#dsbox'), t = Q.get(D.ds); if (!el) return; if (!Q.ready(t)) D.ds = ''; const Y = P.STYLES[D.style], ex = Y.ids.map(Q.get).filter(Q.ready), more = allOf === D.style || ex.length < 8, seen = more ? ex : ex.filter((x, i) => i < 6 || x.id === D.ds);
+    el.innerHTML = `<fieldset class="sty"><legend>ستايل الموقع</legend><p class="nt">اضغط ستايل وتطلع لك أمثلته.</p><div class="stys">${Object.entries(P.STYLES).map(([k, v]) => `<label><input class="sr" type="radio" name="style" value="${k}"${k === D.style ? ' checked' : ''}><span>${v.n}${v.e ? ` <bdi>${v.e}</bdi>` : ''}</span></label>`).join('')}</div></fieldset>
+      ${ex.length ? `<div class="exs"><h3>أمثلة ${Y.n}</h3><p class="nt">عجبك واحد؟ اضغط صورته وناخذ ألوانه وخطوطه وأزراره. ولو ما اخترت، نمشي على الستايل نفسه.</p><ul class="dsgrid">${seen.map((x) => `<li><button type="button" data-id="${x.id}" aria-pressed="${x.id === D.ds}"><img src="${x.src}" alt="" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"><b dir="auto">${esc(Q.name(x))}</b></button></li>`).join('')}</ul>${more ? '' : `<button class="ghost" type="button" data-rest>شوف الباقي (${ex.length - seen.length})</button>`}</div>` : ''}
+      ${D.ds ? `<div class="dsone"><img src="${t.src}" alt="" width="${t.w}" height="${t.h}"><div><b dir="auto">${esc(Q.name(t))}</b>${Q.strip(t)}<p class="nt">الألوان والخطوط والأزرار تجي من هذا القالب. <a href="#template/${t.id}">شوف نظامه كامل</a></p></div></div>` : ''}
+      <div class="dsact"><button class="ghost" type="button" data-pick>كل القوالب</button>${D.ds ? '<button class="ghost" type="button" data-drop>شيل القالب</button>' : ''}</div>`;
+    const again = (s) => $(s, el)?.focus({ preventScroll: true });
+    $$('[name=style]', el).forEach((x) => { x.onchange = () => { D.style = x.value; if (D.ds && !P.STYLES[D.style].ids.includes(D.ds)) D.ds = ''; ideaSave(); dsShow(); again('[name=style]:checked'); }; });
+    $$('.exs [data-id]', el).forEach((b) => { b.onclick = () => { const id = b.dataset.id; setDs(id === D.ds ? '' : id); again(`.exs [data-id="${id}"]`); }; });
+    const r = $('[data-rest]', el); if (r) r.onclick = () => { allOf = D.style; const n = seen.length; dsShow(); again(`.exs li:nth-child(${n + 1}) button`); };
+    $('[data-pick]', el).onclick = dsOpen; const x = $('[data-drop]', el); if (x) x.onclick = () => { setDs(''); again('[data-pick]'); };
   }
   function dsOpen() {
     const d = document.createElement('dialog'); d.className = 'dsdlg'; d.setAttribute('aria-labelledby', 'dsh');
-    d.innerHTML = `<div class="dshead"><h2 id="dsh">اختر نظام التصميم</h2><button class="ghost" type="button" data-x>إغلاق</button><input type="search" aria-label="ابحث في القوالب" placeholder="ابحث: قهوة، سيارات، ذهبي"></div><ul class="dsgrid"></ul>`;
+    d.innerHTML = `<div class="dshead"><h2 id="dsh">كل القوالب</h2><button class="ghost" type="button" data-x>إغلاق</button><input type="search" aria-label="ابحث في القوالب" placeholder="ابحث: قهوة، سيارات، ذهبي"></div><ul class="dsgrid"></ul>`;
     const g = $('.dsgrid', d), q = $('input', d), draw = () => { const L = Q.all().filter((t) => !q.value.trim() || Q.hit(t, q.value)); g.innerHTML = L.length ? L.map((t) => `<li>${Q.ready(t) ? `<button type="button" data-id="${t.id}" aria-pressed="${t.id === D.ds}">` : `<a href="#template/${t.id}">`}<img src="${t.src}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">${Q.strip(t)}<b dir="auto">${esc(Q.name(t))}</b><span>${Q.ready(t) ? esc(Q.kind(t)) : 'اقرا نظام تصميمه أول'}</span>${Q.ready(t) ? '</button>' : '</a>'}</li>`).join('') : '<li class="none">ما فيه قالب بهذا الاسم. جرّب كلمة ثانية.</li>'; };
     draw(); q.oninput = draw; d.onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) setDs(b.dataset.id); if (b || e.target === d || e.target.closest('[data-x],a')) d.close(); };
     d.onclose = () => { document.documentElement.classList.remove('held'); d.remove(); $('#dsbox [data-pick]')?.focus({ preventScroll: true }); };
     document.body.append(d); document.documentElement.classList.add('held'); d.showModal(); $('[aria-pressed=true]', g)?.scrollIntoView({ block: 'center' });
   }
   function ideaFace() { const f = $('#ideaf'); if (!f) return; const b = $('.go', f); b.className = `${D.qs.length && !D.busy ? 'ghost' : 'white'} go`; b.textContent = D.busy ? 'وقّف' : D.qs.length ? 'اسألني من جديد' : 'اسألني عن فكرتي'; b.disabled = !D.busy && D.note.trim().length < 5; const d = $('.direct', f); d.hidden = !!D.busy || !!D.qs.length; d.disabled = b.disabled; $$('#askout .askacts button').forEach((x) => { x.disabled = b.disabled || !!D.busy; }); $('.msg', f).textContent = D.msg; }
-  const ideaSave = () => store.set('idea', { note: D.note.trim(), ds: D.ds, size: D.size, mood: D.mood, lang: D.lang, plan: D.plan, site: D.site, done: D.done, qs: D.qs });
+  const ideaSave = () => store.set('idea', { note: D.note.trim(), ds: D.ds, size: D.size, style: D.style, lang: D.lang, plan: D.plan, site: D.site, done: D.done, qs: D.qs });
   const answers = () => D.qs.map((x) => `- ${x.q}\n  ${[x.a >= 0 ? x.o[x.a] : '', x.own.trim()].filter(Boolean).join('، ') || 'you decide'}`).join('\n');
   // the questions: pick an answer, write your own, or leave it to Claude
   function askShow(shut) {
@@ -257,7 +264,7 @@
     let fresh = null;
     try {
       const f = await P.readyText(); if (!f) { D.msg = AWAY; return; }
-      const r = await f(P.questions({ note, ds: Q.system(D.ds), size: D.size, mood: D.mood, qa: more ? answers() : '' }, n), { signal: ac.signal, cache: false, ...OPUS, onText: () => {} }); if (ac.signal.aborted) throw 0;
+      const r = await f(P.questions({ note, ds: Q.system(D.ds), size: D.size, style: D.style, qa: more ? answers() : '' }, n), { signal: ac.signal, cache: false, ...OPUS, onText: () => {} }); if (ac.signal.aborted) throw 0;
       fresh = P.readQuestions(r.text || '', n).map((x) => ({ ...x, a: -1, own: '' })); if (!fresh.length) throw { code: 'empty_completion' };
       D.qs = more ? [...D.qs, ...fresh] : fresh; ideaSave();
     } catch (e) { fresh = null; D.msg = ac.signal.aborted ? 'وقفت الأسئلة.' : e?.code === 'refused' ? 'Claude رفض هذه الفكرة. اكتبها بكلام ثاني وجرّب مرة ثانية.' : P.why(e); }
@@ -276,7 +283,7 @@
     b.hidden = !(D.step === 2 || (!D.busy && D.done)); if (!b.hidden) result(b, { t: D.step === 2 ? D.text : D.done, busy: D.busy, tools: true, wait: 'يكتب البرومت من الخطة' });
   }
   async function ideaWrite() {
-    const note = D.note.trim(); if (D.busy || note.length < 5) return; const ds = Q.system(D.ds), o = { note, ds, size: D.size, mood: D.mood, lang: D.lang, qa: answers() }, ac = D.busy = new AbortController(), was = { plan: D.plan, site: D.site, done: D.done };
+    const note = D.note.trim(); if (D.busy || note.length < 5) return; const ds = Q.system(D.ds), o = { note, ds, size: D.size, style: D.style, lang: D.lang, qa: answers() }, ac = D.busy = new AbortController(), was = { plan: D.plan, site: D.site, done: D.done };
     D.text = D.msg = D.plan = D.done = D.site = ''; D.step = 1; askShow(true); ideaFace(); ideaShow(); if (innerWidth < 1000 || D.qs.length) $(innerWidth < 1000 ? '#planout' : '#askout').scrollIntoView({ block: innerWidth < 1000 ? 'start' : 'center', behavior: calm.matches ? 'auto' : 'smooth' });
     const keep = ideaSave, tidy = (t) => P.clean(t).replace(/^\s*SITE:?[^\n]*(\n|$)/i, '').trim();
     const ask = async (f, text, fix) => { let t0 = 0; return f(text, { signal: ac.signal, cache: false, ...OPUS, onText: ({ text: x }) => { if (ac.signal.aborted) return; D.text = fix(x); const n = performance.now(); if (n - t0 > 160) { t0 = n; ideaShow(); } } }); };
