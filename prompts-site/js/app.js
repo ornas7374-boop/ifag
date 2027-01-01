@@ -210,7 +210,7 @@
   const pick = (name, legend, map, cls = '') => `<fieldset><legend>${legend}</legend><div class="kinds ${cls}">${Object.entries(map).map(([k, v]) => `<label><input class="sr" type="radio" name="${name}" value="${k}"${k === D[name] ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>`;
   function ideaPage() {
     document.title = `أنشئ فكرتك | ${NAME}`;
-    main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>أنشئ فكرتك</h1><p class="desc">عندك موقع في بالك؟ هنا تنشئه من الصفر. اكتب فكرتك بكلامك، و<bdi>Claude</bdi> يسألك عن كل صفحة كيف شكلها وكيف تتحرك، وبعدها يعطيك الخطة والبرومت جاهز للنسخ.</p>
+    main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>أنشئ فكرتك</h1><p class="desc lede">ما عجبك شي من مواقع <bdi>3D</bdi>؟ أو تبي موقع <bdi>3D</bdi> خاص فيك وعلى طريقتك؟ أنت في المكان الصحيح.</p><p class="desc">اكتب فكرتك بكلامك، و<bdi>Claude</bdi> يسألك كيف تبي شكل كل صفحة وحركتها، وبعدها يعطيك الخطة والبرومت جاهز للنسخ.</p>
       <label class="note" for="ideatext">فكرتك</label><textarea id="ideatext" rows="3" maxlength="1000" dir="auto" placeholder="مثال: محل عطور اسمه سديم، أبغى الزجاجة تطلع من الرمل، والزائر يختار العطر ويطلبه"></textarea>
       <section class="dsbox" id="dsbox" aria-label="نظام التصميم"></section>
       ${pick('size', 'طول الموقع', P.SIZES, 'two')}${pick('mood', 'الجو', P.MOODS, 'two')}${pick('lang', 'كلام الموقع', P.LANGS, 'two')}
