@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>باب النار</title>
+<meta name="description" content="باب النار، مطعم برقر على الشواية. ادخل من الباب، شوف برقرك طبقة طبقة، واختر طلبك.">
+<meta name="theme-color" content="#091608">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23091608'/%3E%3Cpath d='M16 5c1 5 7 7 7 14a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 1-3 0-6 1-10z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/cairo-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip button" href="#order" data-go="order">اطلب الحين</a>
+<header class="head"><div class="in">
+  <a class="brand" href="#top" data-go="start" data-name>باب النار</a>
+  <nav class="links" aria-label="الأقسام"><a href="#inside" data-go="inside">المكونات</a><a href="#grill" data-go="grill">الشوي</a><a href="#types" data-go="types">الأنواع</a></nav>
+  <button class="button pill off" type="button" data-order>اطلب الحين</button>
+  <button class="menuB" type="button" id="menuB" aria-haspopup="dialog" aria-label="القائمة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<dialog class="menu" id="menu" aria-label="القائمة"><button type="button" id="menuX" aria-label="إغلاق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><a href="#inside" data-go="inside">المكونات</a><a href="#grill" data-go="grill">الشوي</a><a href="#types" data-go="types">الأنواع</a><button class="button" type="button" data-order>اطلب الحين</button></dialog>
+<main id="top"><div id="track"><div class="stage">
+  <canvas id="gl" aria-hidden="true"></canvas><div class="shade"></div>
+  <section class="s s1" data-s="1"><h1>الباب مفتوح لك</h1><p>ادخل، النار شغالة والبرقر ينتظرك.</p><button class="button" type="button" data-order>اطلب الحين</button><p class="note small" data-note role="status"></p><p class="hint small muted"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6.500 13.500L12 19l5.500-5.500"/></svg>انزل وادخل</p></section>
+  <section class="s" data-s="2"><h2>هذا بطل المكان</h2><p>برقر واحد، وكل طبقة فيه لها سبب.</p></section>
+  <section class="s" data-s="3" id="inside" tabindex="-1"><div class="card"><h2>وش داخل برقرك؟</h2><ul class="list dim" id="layers"><li data-k="top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13c0-5 3.600-8 8-8s8 3 8 8zM4 16.500h16M9 9h.01M13 8h.01M15.500 11h.01"/></svg></span><span><b>الخبز</b> <span class="t">طري من داخل ومحمّص من الوجه.</span></span></li><li data-k="cheese"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 17.500V12L16 6.500c2.500.5 4.500 2.700 4.500 5.500v5.500zM3.500 12h17M9 15h.01M15.500 14.800h.01"/></svg></span><span><b>الجبن</b> <span class="t">يذوب على اللحم وهو حار.</span></span></li><li data-k="patty"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 10.500C3.500 8 7 6.500 12 6.500s8.500 1.500 8.500 4v3c0 2.500-3.500 4-8.500 4s-8.500-1.500-8.500-4zM3.500 10.500c0 2.500 3.500 4 8.500 4s8.500-1.500 8.500-4M9 9.500l2 2M13 9.500l2 2"/></svg></span><span><b>اللحم</b> <span class="t">شريحة سميكة بأطراف مقرمشة.</span></span></li><li data-k="lettuce"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 4.500c-8-.5-14 3-14 9.500 0 3 2 5.500 5 5.500 6.500 0 9.500-7 9-15zM4.500 20.500c3-5 6.500-8.500 11-11.500"/></svg></span><span><b>الخس</b> <span class="t">بارد ومقرمش يوازن النار.</span></span></li></ul></div></section>
+  <section class="s" data-s="4" id="grill" tabindex="-1"><div class="card"><h2>كذا نشوي اللحم</h2><ol class="list"><li><span class="ic" aria-hidden="true">١</span><span class="t" style="align-self:center">نحمّي الشواية لين تتوهج.</span></li><li><span class="ic" aria-hidden="true">٢</span><span class="t" style="align-self:center">ننزل الشريحة ونخليها تاخذ لونها.</span></li><li><span class="ic" aria-hidden="true">٣</span><span class="t" style="align-self:center">نقلبها مرة وحدة ونرفعها بعصارتها.</span></li></ol></div></section>
+  <section class="s" data-s="5"><div class="card"><img class="pic" src="images/story-kitchen.webp" width="1200" height="800" alt="شواية سوداء فيها جمر خافت، وجنبها خبز برقر على لوح خشب"><h2>قصة <span data-name>باب النار</span></h2><p id="story"></p></div></section>
+  <section class="s" data-s="6" id="types" tabindex="-1" aria-label="أنواع البرقر"><div class="card"><h2>اختر برقرك</h2><p class="small muted" style="margin-top:2px">الأسعار (مثال)</p><div aria-live="polite"><p class="h3 name" id="bname"></p><p id="line" style="margin-top:4px"></p><p class="price one" id="bprice"></p></div>
+    <div class="move"><button class="arrow" type="button" id="prev" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="button second" type="button" id="take">اختر هذا</button><button class="arrow" type="button" id="next" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button></div><ul class="all" id="all"></ul></div></section>
+  <section class="s s7" data-s="7" id="order" tabindex="-1"><h2>برقرك جاهز</h2><p>في الكيس: <b id="inbag"></b></p><div class="two"><button class="button" type="button" data-order id="buy">اطلب الحين</button><button class="button second" type="button" data-go="types">غيّر البرقر</button></div><p class="note small" data-note role="status"></p></section>
+  <section class="s s8" data-s="8" aria-labelledby="bt"><div class="card"><p class="h3" id="bt"></p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg><span id="place"></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.500V12l3 2"/></svg><span id="hours"></span></li></ul></div></section>
+</div></div></main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
