@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>شبّاك باريس</title>
+<meta name="description" content="عطور فرنسية تبدأ مع الغروب وتبقى معك إلى الليل. اكتشف طبقات العطر، واختر عطرك من ست قوارير.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191818">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191818'/%3E%3Cpath d='M12.500 5h7v6h-7zM8 13h16v14H8z' fill='%23b98263'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/el-messiri-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#order" data-go="order">الطلب</a>
+<header class="head"><div class="in">
+  <a class="name" href="#top" data-go="start">شبّاك باريس</a>
+  <nav class="links" aria-label="الأقسام"><a href="#layers" data-go="layers">طبقات العطر</a><a href="#scents" data-go="scents">العطور</a><a href="#order" data-go="order">الطلب</a></nav>
+  <a class="button small" href="#order" data-go="order">اطلب الآن</a>
+  <button class="menuB" type="button" id="menuB" aria-haspopup="dialog">القائمة</button>
+</div></header>
+<dialog class="menu" id="menu" aria-label="القائمة"><button type="button" id="menuX">إغلاق</button><a href="#layers" data-go="layers">طبقات العطر</a><a href="#scents" data-go="scents">العطور</a><a href="#order" data-go="order">الطلب</a><a class="button" href="#order" data-go="order">اطلب الآن</a></dialog>
+<main id="top">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas><img class="poster" src="media/still.webp" width="1600" height="1000" alt="قارورة عطر على طاولة رخام قدّام شبّاك مفتوح على باريس وقت الغروب" hidden>
+    <div class="veil v1"></div><div class="veil v2"></div><div class="veil v3"></div><div class="veil v6"></div><div class="veil v7"></div>
+    <section class="s s1" data-s="1"><h1>شبّاك باريس</h1><p class="lead">عطور فرنسية تبدأ مع الغروب وتبقى معك إلى الليل</p><div class="two"><a class="button" href="#scents" data-go="scents">اختر عطرك</a><a class="button second" href="#layers" data-go="layers">اكتشف الطبقات</a></div></section>
+    <section class="s s2" data-s="2"><h2>يبدأ من أول رشة</h2><p>رشة ناعمة في الهواء، ثم يتغيّر العطر على بشرتك ساعة بعد ساعة.</p></section>
+    <section class="s s3 layer" data-s="3" id="layers" tabindex="-1"><h2>الافتتاحية</h2><p class="sub">أول ما تشمّه</p><ul class="notes"><li>برغموت</li><li>ليمون</li><li>زهر البرتقال</li></ul><p>لمعة خفيفة ومنعشة تفتح لك الباب.</p><p class="tag">المكونات (مثال)</p></section>
+    <section class="s s4 layer" data-s="4"><h2>القلب</h2><p class="sub">حين يهدأ الضوء</p><ul class="notes"><li>ورد</li><li>ياسمين</li><li>فلفل وردي</li></ul><p>هنا يظهر طبع العطر، دافئًا وواضحًا.</p></section>
+    <section class="s s5 layer" data-s="5"><h2>القاعدة</h2><p class="sub">ما يبقى معك</p><ul class="notes"><li>عنبر</li><li>صندل</li><li>مسك</li></ul><p>أثر هادئ يرافقك إلى آخر الليل.</p></section>
+    <section class="s s6" data-s="6" id="scents" tabindex="-1" aria-label="العطور"><div class="taps" id="taps" role="group" aria-label="القوارير على الرف"></div>
+      <div class="pick"><div class="ttl"><h2>اختر عطرك</h2><p class="tiny">الأسماء والأسعار (مثال)</p></div><div class="swap" id="swap" aria-live="polite"><h3 id="sn"></h3><p id="sl"></p><p class="price" id="sp"></p></div><div class="acts"><a class="button" href="#order" data-go="order">اطلب هذا العطر</a><button class="button second" type="button" id="prev">السابق</button><button class="button second" type="button" id="next">التالي</button></div></div>
+      <ul class="all" id="all"></ul></section>
+    <section class="s s7" data-s="7" id="order" tabindex="-1" aria-label="الطلب"><form id="form" novalidate><h2>خذ باريس معك</h2><p>اترك اسمك ورقمك، وجهّز طلبك.</p>
+      <div class="f"><label for="fn">الاسم</label><input class="field" id="fn" name="name" autocomplete="name" maxlength="60" aria-describedby="en"><p class="err" id="en" hidden>اكتب اسمك</p></div>
+      <div class="f"><label for="fp">رقم الجوال</label><input class="field" id="fp" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr" aria-describedby="ep"><p class="err" id="ep" hidden>اكتب رقم جوال صحيح</p></div>
+      <div class="f"><label for="fs">العطر المختار</label><select class="field" id="fs" name="scent"></select></div>
+      <button class="button" type="submit">اطلب عطرك</button></form>
+      <div class="result" id="result" tabindex="-1" hidden><p>طلبك جاهز، انسخه وأرسله لنا.</p><pre id="text"></pre><button class="button second" type="button" id="copy">انسخ الطلب</button><span role="status" id="done"></span></div>
+      <p class="foot">شبّاك باريس (اسم مؤقت)</p></section>
+  </div>
+</main>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
