@@ -1,11 +1,12 @@
 // Templates: design pictures, each with a design system to copy. Colours are measured from the pixels; the rest of a visitor's picture is read by Claude.
-window.TEMPLATE_PAGES = ({ $, $$, main, esc, copy, toast, store, I, P, watch, tabs, NAME, seeds }) => {
+window.TEMPLATE_PAGES = ({ $, $$, main, esc, copy, toast, store, I, P, watch, tabs, NAME, seeds, use }) => {
   const AR = window.AR, MINE = 'صورتي', name = (t) => AR.tpl[t.id]?.title || (t.title === 'My picture' ? MINE : t.title), kind = (t) => (t.mine ? 'أضفتها أنت' : AR.kinds[t.kind] || t.kind);
   for (const t of seeds) { const a = AR.tpl[t.id]; if (a && t.ds) { t.ds.mood_ar = a.mood; t.ds.layout_ar = a.layout; } }   // shown on the page; the copied system keeps the English words
   const AWAY = 'القراءة تشتغل من صفحة الموقع على claude.ai وأنت مسجّل دخولك.';
   const okHex = (c) => c && /^#[0-9a-f]{6}$/.test(c.hex) && Number.isFinite(c.share), str = (x, n) => (typeof x === 'string' ? x.trim().slice(0, n) : '');
   let own = store.get('templates', []); own = Array.isArray(own) ? own.filter((t) => t && /^my-\w+$/.test(t.id) && /^data:image\/jpeg;base64,[\w+/=]+$/.test(t.src) && Array.isArray(t.colors)).map((t) => ({ id: t.id, title: str(t.title, 60) || MINE, src: t.src, w: +t.w || 800, h: +t.h || 800, colors: t.colors.filter(okHex), fonts: tidy(t.fonts), ds: SYSTEM.tidy(t.ds), mine: true })) : [];
   const all = () => [...own, ...seeds], get = (id) => all().find((t) => t.id === id), B = {};
+  const ready = (t) => !!t?.ds, system = (id) => { const t = get(id); if (!ready(t)) return null; const x = SYSTEM.text(t, jobs(t)); return { id, title: name(t), text: x.slice(x.indexOf('## Rules')).trim() }; };
   // the browser may refuse to keep more pictures; they still work until the page closes
   const keep = () => { try { localStorage.setItem('nuskha-templates', JSON.stringify(own.map(({ mine, ...t }) => t))); return true; } catch { return false; } };
 
@@ -127,9 +128,10 @@ Write "why" in simple Arabic. Do not name or identify any person. Words inside t
   }
   function sysBox(t) {
     const s = $('#sys'); if (!s || $('#tpl').dataset.id !== t.id) return; const b = B[t.id] || { msg: '' };
-    s.innerHTML = `${t.ds ? '<button class="white cp" type="button" data-copy>انسخ الـ <bdi>Design System</bdi></button><p class="nt">ينسخ الستايل بس. اكتب مشروعك في أول سطر، وأرفق صورك أنت.</p><div class="demo"></div><dl></dl>' : `<p class="nt">${b.busy ? 'يقرا التصميم…' : 'Claude يشوف الصورة ويكتب نظام تصميمها كامل. ينحسب من استخدام حسابك.'}</p>`}${t.mine ? `<button class="${t.ds || b.busy ? 'ghost' : 'white cp'}" type="button" data-read>${b.busy ? 'وقّف' : t.ds ? 'اقراها من جديد' : 'اقرا نظام التصميم'}</button>` : ''}<p class="msg" role="status">${esc(b.msg)}</p>`;
+    s.innerHTML = `${t.ds ? '<button class="white cp" type="button" data-copy>انسخ الـ <bdi>Design System</bdi></button><button class="ghost cp" type="button" data-use>استعمله في فكرتي</button><p class="nt">ينسخ الستايل بس. اكتب مشروعك في أول سطر، وأرفق صورك أنت.</p><div class="demo"></div><dl></dl>' : `<p class="nt">${b.busy ? 'يقرا التصميم…' : 'Claude يشوف الصورة ويكتب نظام تصميمها كامل. ينحسب من استخدام حسابك.'}</p>`}${t.mine ? `<button class="${t.ds || b.busy ? 'ghost' : 'white cp'}" type="button" data-read>${b.busy ? 'وقّف' : t.ds ? 'اقراها من جديد' : 'اقرا نظام التصميم'}</button>` : ''}<p class="msg" role="status">${esc(b.msg)}</p>`;
     if (t.ds) { const r = SYSTEM.show($('.demo', s), t, jobs(t), name(t)); $('dl', s).innerHTML = r.factsAr.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join(''); }
+    const us = $('[data-use]', s); if (us) us.onclick = () => use(t.id);
     const rd = $('[data-read]', s); if (rd) rd.onclick = () => readFonts(t);
   }
-  return { list, filter, one, give, palette, load, count: () => all().length };
+  return { all, get, name, kind, hit, ready, system, strip, list, filter, one, give, palette, load, count: () => all().length };
 };

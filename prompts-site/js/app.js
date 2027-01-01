@@ -30,6 +30,8 @@
       const l = L[i];
       if (!l.trim()) { i++; continue; }
       if (l.startsWith('# ')) { out.push(`<h3>${line(l.slice(2))}</h3>`); i++; } else if (l.startsWith('## ')) { out.push(`<h4>${line(l.slice(3))}</h4>`); i++; }
+      else if (l.startsWith('### ')) { out.push(`<p><b>${line(l.slice(4))}</b></p>`); i++; }
+      else if (l.startsWith('```')) { const c = []; i++; while (i < L.length && !L[i].startsWith('```')) c.push(L[i++]); i++; out.push(`<pre tabindex="0" dir="ltr">${esc(c.join('\n'))}</pre>`); }
       else if (l.startsWith('|')) {
         const rows = []; while (i < L.length && L[i].startsWith('|')) rows.push(L[i++].split('|').slice(1, -1).map((c) => c.trim()));
         const cell = (g) => (r) => `<tr>${r.map((c) => `<${g}>${line(c)}</${g}>`).join('')}</tr>`;
@@ -212,28 +214,46 @@
   }
 
   /* ---------- the visitor's idea: a plan first, then the prompt for it ---------- */
-  const D = (() => { const o = store.get('idea', null) || {}, str = (x) => (typeof x === 'string' ? x : ''), of = (m, k, d) => (Object.hasOwn(m, k) ? k : d); return { note: str(o.note), size: of(P.SIZES, o.size, 'film'), mood: of(P.MOODS, o.mood, 'auto'), lang: of(P.LANGS, o.lang, 'ar'), plan: str(o.plan), site: by(o.site) ? o.site : '', done: str(o.done), qs: (Array.isArray(o.qs) ? o.qs : []).filter((x) => x && typeof x.q === 'string' && Array.isArray(x.o)).slice(0, 11).map((x) => ({ q: x.q, o: x.o.filter((y) => typeof y === 'string').slice(0, 4), a: Number.isInteger(x.a) && x.a < x.o.length ? x.a : -1, own: str(x.own) })), text: '', step: 0, busy: null, msg: '' }; })();
+  const D = (() => { const o = store.get('idea', null) || {}, str = (x) => (typeof x === 'string' ? x : ''), of = (m, k, d) => (Object.hasOwn(m, k) ? k : d); return { note: str(o.note), ds: str(o.ds), size: of(P.SIZES, o.size, 'film'), mood: of(P.MOODS, o.mood, 'auto'), lang: of(P.LANGS, o.lang, 'ar'), plan: str(o.plan), site: by(o.site) ? o.site : '', done: str(o.done), qs: (Array.isArray(o.qs) ? o.qs : []).filter((x) => x && typeof x.q === 'string' && typeof x.d === 'string' && Array.isArray(x.o)).slice(0, 11).map((x) => ({ q: x.q, d: x.d, o: x.o.filter((y) => typeof y === 'string').slice(0, 4), a: Number.isInteger(x.a) && x.a < x.o.length ? x.a : -1, own: str(x.own) })), text: '', step: 0, busy: null, msg: '' }; })();
   const pick = (name, legend, map, cls = '') => `<fieldset><legend>${legend}</legend><div class="kinds ${cls}">${Object.entries(map).map(([k, v]) => `<label><input class="sr" type="radio" name="${name}" value="${k}"${k === D[name] ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>`;
   function ideaPage() {
     document.title = `فكرتي | ${NAME}`;
-    main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>عندك فكرة موقع <bdi>3D</bdi>؟</h1><p class="desc">اكتبها بكلامك. <bdi>Claude</bdi> يسألك كم سؤال عشان يفهم وش تبي بالضبط، وبعدها يكتب الخطة والبرومت.</p>
+    main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>عندك فكرة موقع <bdi>3D</bdi>؟</h1><p class="desc">اكتبها بكلامك. <bdi>Claude</bdi> يسألك عن كل صفحة كيف شكلها وكيف تتحرك، وبعدها يكتب الخطة والبرومت.</p>
       <label class="note" for="idea">فكرتك</label><textarea id="idea" rows="3" maxlength="1000" dir="auto" placeholder="مثال: محل عطور اسمه سديم، أبغى الزجاجة تطلع من الرمل، والزائر يختار العطر ويطلبه"></textarea>
+      <section class="dsbox" id="dsbox" aria-label="نظام التصميم"></section>
       ${pick('size', 'طول الموقع', P.SIZES, 'two')}${pick('mood', 'الجو', P.MOODS, 'two')}${pick('lang', 'كلام الموقع', P.LANGS, 'two')}
       <button class="white go" type="submit"></button><button class="ghost direct" type="button">اكتب على طول بدون أسئلة</button><p class="msg" role="status"></p></form>
       <div class="outs"><section class="out" id="askout" aria-label="الأسئلة"></section><section class="out" id="planout" aria-label="الخطة"></section><section class="out" id="ideaout" aria-label="البرومت"></section></div></div></div>`;
     const n = $('#idea'); n.value = D.note; n.oninput = () => { D.note = n.value; ideaFace(); };
     ['size', 'mood', 'lang'].forEach((k) => $$(`[name=${k}]`).forEach((x) => { x.onchange = () => { D[k] = x.value; }; }));
-    $('#ideaf').onsubmit = (e) => { e.preventDefault(); D.busy ? D.busy.abort() : ideaAsk(5); }; $('#ideaf .direct').onclick = () => { D.qs = []; ideaWrite(); };
-    askShow(); ideaFace(); ideaShow(); P.readyText().then((s) => { if (!s && !D.msg) { D.msg = AWAY; ideaFace(); } });
+    $('#ideaf').onsubmit = (e) => { e.preventDefault(); D.busy ? D.busy.abort() : ideaAsk(6); }; $('#ideaf .direct').onclick = () => { D.qs = []; ideaWrite(); };
+    dsShow(); askShow(); ideaFace(); ideaShow(); P.readyText().then((s) => { if (!s && !D.msg) { D.msg = AWAY; ideaFace(); } });
+  }
+  // the look can come from a template: pick one, and its design system goes into the plan and the prompt
+  const setDs = (id) => { D.ds = id; ideaSave(); if ($('#dsbox')) dsShow(); toast(id ? `فكرتك بتطلع بستايل «${Q.name(Q.get(id))}»` : 'شلنا نظام التصميم'); };
+  function dsShow() {
+    const el = $('#dsbox'), t = Q.get(D.ds); if (!el) return; if (!Q.ready(t)) D.ds = '';
+    el.innerHTML = D.ds ? `<h2>نظام التصميم</h2><div class="dsone"><img src="${t.src}" alt="" width="${t.w}" height="${t.h}"><div><b dir="auto">${esc(Q.name(t))}</b>${Q.strip(t)}<p class="nt">الألوان والخطوط والأزرار تجي من هذا التمبلت. <a href="#template/${t.id}">شوف نظامه كامل</a></p></div></div><div class="dsact"><button class="ghost" type="button" data-pick>غيّر التمبلت</button><button class="ghost" type="button" data-drop>شيله</button></div>`
+      : `<h2>نظام التصميم</h2><button class="dspick" type="button" data-pick>${I.pic}<span><b>اختر من التمبلت</b>ناخذ ألوانه وخطوطه وأزراره لموقعك. اختياري.</span></button>`;
+    $('[data-pick]', el).onclick = dsOpen; const x = $('[data-drop]', el); if (x) x.onclick = () => { setDs(''); $('[data-pick]', el).focus(); };
+    const m = $('[name=mood]')?.closest('fieldset'); if (m) m.hidden = !!D.ds;
+  }
+  function dsOpen() {
+    const d = document.createElement('dialog'); d.className = 'dsdlg'; d.setAttribute('aria-labelledby', 'dsh');
+    d.innerHTML = `<div class="dshead"><h2 id="dsh">اختر نظام التصميم</h2><button class="ghost" type="button" data-x>إغلاق</button><input type="search" aria-label="ابحث في التمبلتات" placeholder="ابحث: قهوة، سيارات، ذهبي"></div><ul class="dsgrid"></ul>`;
+    const g = $('.dsgrid', d), q = $('input', d), draw = () => { const L = Q.all().filter((t) => !q.value.trim() || Q.hit(t, q.value)); g.innerHTML = L.length ? L.map((t) => `<li>${Q.ready(t) ? `<button type="button" data-id="${t.id}" aria-pressed="${t.id === D.ds}">` : `<a href="#template/${t.id}">`}<img src="${t.src}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">${Q.strip(t)}<b dir="auto">${esc(Q.name(t))}</b><span>${Q.ready(t) ? esc(Q.kind(t)) : 'اقرا نظام تصميمه أول'}</span>${Q.ready(t) ? '</button>' : '</a>'}</li>`).join('') : '<li class="none">ما فيه تمبلت بهذا الاسم. جرّب كلمة ثانية.</li>'; };
+    draw(); q.oninput = draw; d.onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) setDs(b.dataset.id); if (b || e.target === d || e.target.closest('[data-x],a')) d.close(); };
+    d.onclose = () => { document.documentElement.classList.remove('held'); d.remove(); $('#dsbox [data-pick]')?.focus({ preventScroll: true }); };
+    document.body.append(d); document.documentElement.classList.add('held'); d.showModal(); $('[aria-pressed=true]', g)?.scrollIntoView({ block: 'center' });
   }
   function ideaFace() { const f = $('#ideaf'); if (!f) return; const b = $('.go', f); b.className = `${D.qs.length && !D.busy ? 'ghost' : 'white'} go`; b.textContent = D.busy ? 'وقّف' : D.qs.length ? 'اسألني من جديد' : 'اسألني عن فكرتي'; b.disabled = !D.busy && D.note.trim().length < 5; const d = $('.direct', f); d.hidden = !!D.busy || !!D.qs.length; d.disabled = b.disabled; $$('#askout .askacts button').forEach((x) => { x.disabled = b.disabled || !!D.busy; }); $('.msg', f).textContent = D.msg; }
-  const ideaSave = () => store.set('idea', { note: D.note.trim(), size: D.size, mood: D.mood, lang: D.lang, plan: D.plan, site: D.site, done: D.done, qs: D.qs });
+  const ideaSave = () => store.set('idea', { note: D.note.trim(), ds: D.ds, size: D.size, mood: D.mood, lang: D.lang, plan: D.plan, site: D.site, done: D.done, qs: D.qs });
   const answers = () => D.qs.map((x) => `- ${x.q}\n  ${[x.a >= 0 ? x.o[x.a] : '', x.own.trim()].filter(Boolean).join('، ') || 'you decide'}`).join('\n');
   // the questions: pick an answer, write your own, or leave it to Claude
   function askShow(shut) {
     const el = $('#askout'); if (!el) return; const n = D.qs.length; el.hidden = !n && D.step !== -1;
     if (!n) { el.innerHTML = D.step === -1 ? '<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>يقرا فكرتك ويجهّز الأسئلة</p>' : ''; return; }
-    el.innerHTML = `<details${shut ?? !!D.plan ? '' : ' open'}><summary><h2 tabindex="-1">أسئلة عن فكرتك</h2><span class="cnt"></span></summary><p class="desc">اختر الأقرب لك، أو اكتب جوابك. واللي ما تعرفه خله على «قرّر عني».</p><ol>${D.qs.map((x, i) => `<li><fieldset><legend>${esc(x.q)}</legend><div class="ans">${[...x.o, 'قرّر عني'].map((t, k) => { const v = k === x.o.length ? -1 : k; return `<label><input class="sr" type="radio" name="q${i}" value="${v}"${x.a === v ? ' checked' : ''}><span>${esc(t)}</span></label>`; }).join('')}</div><input class="own" type="text" maxlength="200" dir="auto" data-own="${i}" aria-label="جوابك على: ${esc(x.q)}" placeholder="أو اكتب جوابك"></fieldset></li>`).join('')}</ol><div class="askacts"><button class="white" type="button" data-write>اكتب الخطة والبرومت</button>${n < 9 ? '<button class="ghost" type="button" data-more>اسألني أكثر</button>' : ''}</div>${D.step === -1 ? '<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>يجهّز أسئلة أدق من أجوبتك</p>' : ''}</details>`;
+    el.innerHTML = `<details${shut ?? !!D.plan ? '' : ' open'}><summary><h2 tabindex="-1">كيف تبي صفحات موقعك؟</h2><span class="cnt"></span></summary><p class="desc">اختر الوصف الأقرب للي في بالك، أو اوصفه بكلامك. واللي ما تعرفه خله على «قرّر عني».</p><ol>${D.qs.map((x, i) => `<li><fieldset><legend>${esc(x.q)}</legend>${x.d ? `<p class="nt">${esc(x.d)}</p>` : ''}<div class="ans">${[...x.o, 'قرّر عني'].map((t, k) => { const v = k === x.o.length ? -1 : k; return `<label><input class="sr" type="radio" name="q${i}" value="${v}"${x.a === v ? ' checked' : ''}><span>${esc(t)}</span></label>`; }).join('')}</div><textarea class="own" rows="2" maxlength="400" dir="auto" data-own="${i}" aria-label="وصفك: ${esc(x.q)}" placeholder="أو اوصفه بكلامك: وش يطلع، وكيف يتحرك"></textarea></fieldset></li>`).join('')}</ol><div class="askacts"><button class="white" type="button" data-write>اكتب الخطة والبرومت</button>${n < 9 ? '<button class="ghost" type="button" data-more>اسألني أكثر</button>' : ''}</div>${D.step === -1 ? '<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>يجهّز أسئلة أدق من أجوبتك</p>' : ''}</details>`;
     const count = () => { const k = D.qs.filter((x) => x.a >= 0 || x.own.trim()).length; $('.cnt', el).textContent = `جاوبت ${k} من ${n}`; }; count();
     $$('[data-own]', el).forEach((t) => { const x = D.qs[+t.dataset.own]; t.value = x.own; t.oninput = () => { x.own = t.value; count(); ideaSave(); }; });
     $$('[type=radio]', el).forEach((r) => { r.onchange = () => { D.qs[+r.name.slice(1)].a = +r.value; count(); ideaSave(); }; });
@@ -245,7 +265,7 @@
     let fresh = null;
     try {
       const f = await P.readyText(); if (!f) { D.msg = AWAY; return; }
-      const r = await f(P.questions({ note, size: D.size, mood: D.mood, qa: more ? answers() : '' }, n), { signal: ac.signal, cache: false, ...OPUS, onText: () => {} }); if (ac.signal.aborted) throw 0;
+      const r = await f(P.questions({ note, ds: Q.system(D.ds), size: D.size, mood: D.mood, qa: more ? answers() : '' }, n), { signal: ac.signal, cache: false, ...OPUS, onText: () => {} }); if (ac.signal.aborted) throw 0;
       fresh = P.readQuestions(r.text || '', n).map((x) => ({ ...x, a: -1, own: '' })); if (!fresh.length) throw { code: 'empty_completion' };
       D.qs = more ? [...D.qs, ...fresh] : fresh; ideaSave();
     } catch (e) { fresh = null; D.msg = ac.signal.aborted ? 'وقفت الأسئلة.' : e?.code === 'refused' ? 'Claude رفض هذه الفكرة. اكتبها بكلام ثاني وجرّب مرة ثانية.' : P.why(e); }
@@ -264,7 +284,7 @@
     b.hidden = !(D.step === 2 || (!D.busy && D.done)); if (!b.hidden) result(b, { t: D.step === 2 ? D.text : D.done, busy: D.busy, tools: true, wait: 'يكتب البرومت من الخطة' });
   }
   async function ideaWrite() {
-    const note = D.note.trim(); if (D.busy || note.length < 5) return; const o = { note, size: D.size, mood: D.mood, lang: D.lang, qa: answers() }, ac = D.busy = new AbortController(), was = { plan: D.plan, site: D.site, done: D.done };
+    const note = D.note.trim(); if (D.busy || note.length < 5) return; const ds = Q.system(D.ds), o = { note, ds, size: D.size, mood: D.mood, lang: D.lang, qa: answers() }, ac = D.busy = new AbortController(), was = { plan: D.plan, site: D.site, done: D.done };
     D.text = D.msg = D.plan = D.done = D.site = ''; D.step = 1; askShow(true); ideaFace(); ideaShow(); if (innerWidth < 1000 || D.qs.length) $(innerWidth < 1000 ? '#planout' : '#askout').scrollIntoView({ block: innerWidth < 1000 ? 'start' : 'center', behavior: calm.matches ? 'auto' : 'smooth' });
     const keep = ideaSave, tidy = (t) => P.clean(t).replace(/^\s*SITE:?[^\n]*(\n|$)/i, '').trim();
     const ask = async (f, text, fix) => { let t0 = 0; return f(text, { signal: ac.signal, cache: false, ...OPUS, onText: ({ text: x }) => { if (ac.signal.aborted) return; D.text = fix(x); const n = performance.now(); if (n - t0 > 160) { t0 = n; ideaShow(); } } }); };
@@ -273,7 +293,7 @@
       const a = await ask(f, P.plan(o, S), tidy), raw = P.clean(a.text || ''), p = tidy(raw); if (!p) throw { code: 'empty_completion' };
       D.site = by((raw.match(/^\s*SITE:?\s*[<`"]?([\w-]+)/i) || [])[1])?.id || ''; D.plan = p; D.done = ''; D.text = ''; D.step = 2; keep(); ideaShow();
       const r = await ask(f, P.film(o, p, by(D.site) || S[0]), P.clean), out = P.clean(r.text || '').replace(/## BUILD RULES[\s\S]*$/, '').trim(); if (!out) throw { code: 'empty_completion' };
-      D.done = `${out}\n\n${RULES}\n`; D.msg = wrote(r); if (r.truncated) D.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; keep();
+      D.done = `${out}\n\n${ds ? `## DESIGN SYSTEM (use these exact values for every page, button, card and text)\n${ds.text.replace(/^## /gm, '### ')}\n\n` : ''}${RULES}\n`; D.msg = wrote(r); if (r.truncated) D.msg = 'الجواب انقطع قبل ما يكمل. اضغط مرة ثانية عشان يطلع كامل.'; keep();
     } catch (e) {
       D.msg = ac.signal.aborted ? 'وقفت الكتابة.' : e?.code === 'refused' ? 'Claude رفض هذه الفكرة. اكتبها بكلام ثاني وجرّب مرة ثانية.' : P.why(e);
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { const half = P.clean(e?.text || ''); if (D.step === 2 && half.length > 400) { D.done = half + '\n'; D.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
@@ -285,7 +305,7 @@
   addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) give(f); });
 
   /* ---------- templates: design pictures with their colours and fonts ---------- */
-  const Q = window.TEMPLATE_PAGES({ $, $$, main, esc, copy, toast, store, I, P, watch, tabs, NAME, seeds: window.TEMPLATES });
+  const Q = window.TEMPLATE_PAGES({ $, $$, main, esc, copy, toast, store, I, P, watch, tabs, NAME, seeds: window.TEMPLATES, use: (id) => { setDs(id); location.hash = 'idea'; } });
   const tpl = (h) => h === 'templates' || h.startsWith('template/');
 
   /* ---------- moving between pages ---------- */
