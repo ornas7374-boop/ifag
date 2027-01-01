@@ -1,5 +1,5 @@
 (() => {
-  const S = window.SITES, T = window.TOOLS, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const S = window.SITES, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const main = $('#main'), AR = window.AR, NAME = 'ناصر website', by = (id) => S.find((s) => s.id === id);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,7 +59,7 @@
     if (v.currentTime > 0) v.classList.add('ok');
   }
   const ar = (s) => { const [title, section, builds, desc] = AR.sites[s.id] || [s.title, s.section, s.builds, s.desc]; return { title, section, builds, desc, brand: s.title.split(':')[0] }; };
-  const tabs = (on) => `<nav class="tabs" aria-label="الأقسام"><a href="#all"${on === '3d' ? ' aria-current="page"' : ''}><bdi>3D</bdi><span>${S.length}</span></a><a href="#templates"${on === 'tpl' ? ' aria-current="page"' : ''}>تمبلت<span>${Q.count()}</span></a><a href="#idea"${on === 'idea' ? ' aria-current="page"' : ''}>فكرتي</a></nav>`;
+  const tabs = (on) => `<nav class="tabs" aria-label="الأقسام"><a href="#all"${on === '3d' ? ' aria-current="page"' : ''}>مواقع <bdi>3D</bdi><span>${S.length}</span></a><a href="#templates"${on === 'tpl' ? ' aria-current="page"' : ''}>قوالب<span>${Q.count()}</span></a><a href="#idea"${on === 'idea' ? ' aria-current="page"' : ''}>أنشئ فكرتك</a></nav>`;
   const card = (s) => `<li><a class="card" href="#${s.id}" data-id="${s.id}"><span class="shot"><i><img src="media/${s.id}-1.webp" alt="" width="960" height="600" loading="lazy" decoding="async"><video data-src="media/${s.id}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></i><span class="open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></svg>يفتح الموقع…</span></span><span class="cap"><b>${esc(ar(s).title)}</b><span><bdi>${esc(ar(s).brand)}</bdi></span></span></a></li>`;
   function watch(root) {
     $$('.shot', root).forEach((e) => eye.observe(e));
@@ -69,7 +69,7 @@
 
   function gallery(view) {
     const sv = view === 'saved'; let list = sv ? saved.map(by) : S; if (query) list = list.filter(match);
-    main.innerHTML = `<div class="in">${tabs(sv ? '' : '3d')}<div class="top"><h1>${sv ? 'المواقع المحفوظة' : 'مواقع تتحرك، ومع كل موقع البرومت حقه'}</h1><div class="get"><a class="ghost" href="#image">${I.pic}اطلع برومت من صورتك</a>${moving ? '' : '<button class="ghost" type="button" data-move>شغّل المعاينات</button>'}</div></div><div id="list"></div></div>`;
+    main.innerHTML = `<div class="in">${tabs(sv ? '' : '3d')}<div class="top"><h1>${sv ? 'المواقع المحفوظة' : 'مواقع تتحرك، ومع كل موقع البرومت حقه'}</h1>${sv ? '' : '<p class="lead">ما عجبك موقع، أو محتار وش تختار؟ حط صورتك وحنا نختار لك الأنسب.</p>'}<div class="get"><a class="ghost" href="#image">${I.pic}حط صورتك وصمّم موقعك</a>${moving ? '' : '<button class="ghost" type="button" data-move>شغّل المعاينات</button>'}</div></div><div id="list"></div></div>`;
     fill(list, sv); document.title = NAME;
   }
   function fill(list, sv) {
@@ -79,15 +79,12 @@
 
   function detail(s) {
     const i = S.indexOf(s), rel = [...S.slice(i + 1), ...S.slice(0, i)].sort((a, b) => (b.cat === s.cat) - (a.cat === s.cat)).slice(0, 3), on = saved.includes(s.id), A = ar(s);
-    main.innerHTML = `<div class="in"><nav class="crumb" aria-label="مكانك في الموقع"><a href="#all"><bdi>3D</bdi></a><i>/</i><b aria-current="page">${esc(A.title)}</b></nav>
+    main.innerHTML = `<div class="in"><nav class="crumb" aria-label="مكانك في الموقع"><a href="#all">مواقع <bdi>3D</bdi></a><i>/</i><b aria-current="page">${esc(A.title)}</b></nav>
     <article class="one"><div class="media"><div><video src="media/${s.id}.mp4" poster="media/${s.id}-1.webp" muted loop playsinline aria-label="معاينة متحركة: ${esc(A.title)}"></video><button class="play" type="button"></button></div></div>
-    <div class="info"><div class="tags"><span>برومت كامل</span><span>فيديو</span><span>موقع شغّال</span></div><h1>${esc(A.title)}</h1><p class="sub"><bdi>${esc(A.brand)}</bdi></p><p class="desc">${esc(A.desc)}</p>
+    <div class="info"><div class="tags"><span>برومت كامل</span><span>فيديو</span><span>موقع شغّال</span></div><h1>${esc(A.title)}</h1><p class="sub"><bdi>${esc(A.brand)}</bdi></p>
       <div class="get"><button class="white" type="button" data-copy>انسخ البرومت</button><a class="ghost" href="${s.live}" target="_blank" rel="noopener">${I.out}افتح الموقع</a></div>
       <button class="ghost pic" type="button" data-like>${I.pen}سوّ لي مثله</button>
-      <div class="in5"><span>افتح في</span>${T.map((t) => `<a href="${t.u}" target="_blank" rel="noopener" data-tool="${t.n}" aria-label="انسخ البرومت وافتح ${t.n}" title="${t.n}"><svg viewBox="0 0 24 24" fill="${t.c}" aria-hidden="true"><path d="${t.d}"/></svg></a>`).join('')}</div>
-      <button class="ghost" type="button" data-save aria-pressed="${on}">${I.mark}<span>${on ? 'محفوظ' : 'حفظ'}</span></button>
-      <dl class="facts"><dt>النوع</dt><dd>${esc(A.section)}</dd><dt>وش يطلع لك</dt><dd>${esc(A.builds)}</dd><dt>الأدوات</dt><dd><bdi dir="ltr">${esc(s.stack.join(', '))}</bdi></dd><dt>تاريخ الإضافة</dt><dd>${AR.date(s.added)}</dd></dl></div></article>
-    <div class="stills" aria-label="صور الموقع" role="group">${[1, 2, 3, 4].map((k) => `<img src="media/${s.id}-${k}.webp" alt="${esc(A.title)}، صورة ${k} من 4" width="1120" height="700" loading="lazy">`).join('')}</div>
+      <button class="ghost" type="button" data-save aria-pressed="${on}">${I.mark}<span>${on ? 'محفوظ' : 'حفظ'}</span></button></div></article>
     <section class="like" id="like"></section>
     <section class="full"><div class="fh"><div><h2>البرومت كامل</h2><p>${s.words.toLocaleString('en')} كلمة، بالإنجليزي لأن أدوات الذكاء تفهمه أدق</p></div><button class="white" type="button" data-copy>انسخ البرومت</button></div><div class="doc" dir="ltr" lang="en">${doc(s.prompt)}</div></section>
     <section class="more"><h2>مواقع ثانية</h2><ul class="grid">${rel.map(card).join('')}</ul></section></div>`;
@@ -96,7 +93,6 @@
     const v = $('.media video'), b = $('.play'), show = () => { b.innerHTML = v.paused ? I.play : I.pause; b.setAttribute('aria-label', v.paused ? 'شغّل المعاينة' : 'وقّف المعاينة'); };
     v.onplay = v.onpause = show; show(); b.onclick = () => (v.paused ? v.play().catch(() => {}) : v.pause()); if (moving) v.play().catch(() => {});
     $$('.get [data-copy],.full [data-copy]').forEach((c) => { c.onclick = async () => { const ok = await copy(s.prompt); toast(ok ? 'انتسخ البرومت' : NOCOPY); if (ok) { c.style.minWidth = c.offsetWidth + 'px'; c.textContent = 'انتسخ'; setTimeout(() => { c.textContent = 'انسخ البرومت'; }, 1800); } }; });
-    $$('.info [data-tool]').forEach((a) => { a.onclick = () => { copy(s.prompt).then((ok) => toast(ok ? `انتسخ البرومت. الصقه في ${a.dataset.tool}.` : NOCOPY)); }; });
     $('[data-save]').onclick = (e) => { const k = saved.includes(s.id); saved = k ? saved.filter((x) => x !== s.id) : [s.id, ...saved]; store.set('saved', saved); count(); e.currentTarget.setAttribute('aria-pressed', !k); $('span', e.currentTarget).textContent = k ? 'حفظ' : 'محفوظ'; toast(k ? 'انشال من المحفوظ' : 'انحفظ في هذا المتصفح'); };
   }
 
@@ -105,18 +101,16 @@
   { const o = store.get('image', null); if (o && typeof o.done === 'string' && P.KINDS[o.kind]) { W.done = o.done; W.kind = o.kind; W.from = (Array.isArray(o.from) ? o.from : []).filter((x) => x && by(x.id)).slice(0, 2).map((x) => ({ id: x.id, why: typeof x.why === 'string' ? x.why : '' })); } }
   const RULES = (S[0].prompt.match(/## BUILD RULES[\s\S]*$/) || [''])[0].trim();
   function fromImage() {
-    document.title = `برومت من صورتك | ${NAME}`;
-    main.innerHTML = `<div class="in"><nav class="crumb" aria-label="مكانك في الموقع"><a href="#all"><bdi>3D</bdi></a><i>/</i><b aria-current="page">برومت من صورتك</b></nav>
-    <div class="mk"><form id="mk"><h1>اطلع برومت من صورتك</h1><p class="desc"><bdi>Claude</bdi> يشوف صورتك، ويكتب برومت موقع <bdi>3D</bdi> حقيقي: يختار من مواقع <bdi>3D</bdi> اللي هنا الأنسب لها، وياخذ منه الحركة وطريقة المجسم والكاميرا. لما تلصق البرومت في الأداة، أرفق نفس الصورة معه.</p>
+    document.title = `حط صورتك وصمّم موقعك | ${NAME}`;
+    main.innerHTML = `<div class="in"><nav class="crumb" aria-label="مكانك في الموقع"><a href="#all">مواقع <bdi>3D</bdi></a><i>/</i><b aria-current="page">حط صورتك</b></nav>
+    <div class="mk"><form id="mk"><h1>حط صورتك وصمّم موقعك</h1><p class="desc">هذي الخانة لك إذا ما عجبك شي من مواقع <bdi>3D</bdi>، أو محتار وما تعرف وش تختار. حط صورة منتجك أو مكانك، و<bdi>Claude</bdi> يختار لها أنسب حركة من المواقع اللي هنا، ويكتب لك برومت موقع <bdi>3D</bdi> كامل على صورتك.</p><p class="desc">لما تلصق البرومت في الأداة، أرفق نفس الصورة معه.</p>
       <label class="drop" id="drop"><input id="file" type="file" accept="image/*" class="sr"><span id="dropin"></span></label>
-      <fieldset><legend>وش تبي البرومت يسوي؟</legend><div class="kinds">${Object.entries(P.KINDS).map(([k, v]) => `<label><input class="sr" type="radio" name="kind" value="${k}"${k === W.kind ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>
       <label class="note" for="note">تبي تغيّر أو تضيف شي؟ <i>اختياري</i></label><textarea id="note" rows="2" maxlength="600" dir="auto" placeholder="مثال: خله لمتجر قهوة اسمه دلة"></textarea>
       <button class="white" id="goimg" type="submit"></button><p class="msg" id="msg" role="status"></p></form>
       <section class="out" id="out" aria-label="البرومت المقترح"></section></div></div>`;
     const f = $('#file'), d = $('#drop'), note = $('#note'); note.value = W.note; note.oninput = () => { W.note = note.value; };
     f.onchange = () => { if (f.files[0]) take(f.files[0]); f.value = ''; };
     ['dragenter', 'dragover'].forEach((n) => d.addEventListener(n, () => d.classList.add('over'))); ['dragleave', 'drop'].forEach((n) => d.addEventListener(n, () => d.classList.remove('over')));
-    $$('[name=kind]').forEach((x) => { x.onchange = () => { W.kind = x.value; }; });
     $('#mk').onsubmit = (e) => { e.preventDefault(); W.busy ? W.busy.abort() : write(); };
     face(); show(); P.ready().then((s) => { if (!s && !W.msg) { W.msg = AWAY; face(); } });
   }
@@ -141,10 +135,8 @@
     const stop = busy ? '<button class="ghost" type="button" data-stop>وقّف</button>' : '';
     const arm = () => { const b = $('[data-stop]', o); if (b) b.onclick = () => busy.abort(); };
     if (!t) { o.innerHTML = busy ? `<p class="wait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/></svg>${wait}${stop}</p>` : '<p class="idle">البرومت يطلع هنا.</p>'; arm(); return; }
-    const bar = tools && !busy ? `<div class="in5"><span>افتح في</span>${T.map((x) => `<a href="${x.u}" target="_blank" rel="noopener" data-tool="${x.n}" aria-label="انسخ البرومت وافتح ${x.n}" title="${x.n}"><svg viewBox="0 0 24 24" fill="${x.c}" aria-hidden="true"><path d="${x.d}"/></svg></a>`).join('')}</div>` : '';
-    o.innerHTML = `<div class="fh"><div><h2>البرومت المقترح</h2><p>${busy ? 'يكتب الحين' : `${t.split(/\s+/).length} كلمة`}</p></div>${busy ? stop : '<button class="white" type="button" data-copy>انسخ البرومت</button>'}</div>${bar}<div class="doc" dir="ltr" lang="en">${doc(t)}</div>`;
+    o.innerHTML = `<div class="fh"><div><h2>البرومت المقترح</h2><p>${busy ? 'يكتب الحين' : `${t.split(/\s+/).length} كلمة`}</p></div>${busy ? stop : '<button class="white" type="button" data-copy>انسخ البرومت</button>'}</div><div class="doc" dir="ltr" lang="en">${doc(t)}</div>`;
     arm(); const no = NOCOPY, c = $('[data-copy]', o); if (c) c.onclick = async () => toast(await copy(t) ? 'انتسخ البرومت' : no);
-    $$('[data-tool]', o).forEach((x) => { x.onclick = () => { copy(t).then((ok) => toast(ok ? `انتسخ البرومت. الصقه في ${x.dataset.tool}.` : no)); }; });
   }
 
   /* ---------- the same site for the visitor's own project ---------- */
@@ -217,14 +209,14 @@
   const D = (() => { const o = store.get('idea', null) || {}, str = (x) => (typeof x === 'string' ? x : ''), of = (m, k, d) => (Object.hasOwn(m, k) ? k : d); return { note: str(o.note), ds: str(o.ds), size: of(P.SIZES, o.size, 'film'), mood: of(P.MOODS, o.mood, 'auto'), lang: of(P.LANGS, o.lang, 'ar'), plan: str(o.plan), site: by(o.site) ? o.site : '', done: str(o.done), qs: (Array.isArray(o.qs) ? o.qs : []).filter((x) => x && typeof x.q === 'string' && typeof x.d === 'string' && Array.isArray(x.o)).slice(0, 11).map((x) => ({ q: x.q, d: x.d, o: x.o.filter((y) => typeof y === 'string').slice(0, 4), a: Number.isInteger(x.a) && x.a < x.o.length ? x.a : -1, own: str(x.own) })), text: '', step: 0, busy: null, msg: '' }; })();
   const pick = (name, legend, map, cls = '') => `<fieldset><legend>${legend}</legend><div class="kinds ${cls}">${Object.entries(map).map(([k, v]) => `<label><input class="sr" type="radio" name="${name}" value="${k}"${k === D[name] ? ' checked' : ''}><span><b>${v.n}</b>${v.hint}</span></label>`).join('')}</div></fieldset>`;
   function ideaPage() {
-    document.title = `فكرتي | ${NAME}`;
-    main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>عندك فكرة موقع <bdi>3D</bdi>؟</h1><p class="desc">اكتبها بكلامك. <bdi>Claude</bdi> يسألك عن كل صفحة كيف شكلها وكيف تتحرك، وبعدها يكتب الخطة والبرومت.</p>
-      <label class="note" for="idea">فكرتك</label><textarea id="idea" rows="3" maxlength="1000" dir="auto" placeholder="مثال: محل عطور اسمه سديم، أبغى الزجاجة تطلع من الرمل، والزائر يختار العطر ويطلبه"></textarea>
+    document.title = `أنشئ فكرتك | ${NAME}`;
+    main.innerHTML = `<div class="in">${tabs('idea')}<div class="mk idea"><form id="ideaf"><h1>أنشئ فكرتك</h1><p class="desc">عندك موقع في بالك؟ هنا تنشئه من الصفر. اكتب فكرتك بكلامك، و<bdi>Claude</bdi> يسألك عن كل صفحة كيف شكلها وكيف تتحرك، وبعدها يعطيك الخطة والبرومت جاهز للنسخ.</p>
+      <label class="note" for="ideatext">فكرتك</label><textarea id="ideatext" rows="3" maxlength="1000" dir="auto" placeholder="مثال: محل عطور اسمه سديم، أبغى الزجاجة تطلع من الرمل، والزائر يختار العطر ويطلبه"></textarea>
       <section class="dsbox" id="dsbox" aria-label="نظام التصميم"></section>
       ${pick('size', 'طول الموقع', P.SIZES, 'two')}${pick('mood', 'الجو', P.MOODS, 'two')}${pick('lang', 'كلام الموقع', P.LANGS, 'two')}
       <button class="white go" type="submit"></button><button class="ghost direct" type="button">اكتب على طول بدون أسئلة</button><p class="msg" role="status"></p></form>
       <div class="outs"><section class="out" id="askout" aria-label="الأسئلة"></section><section class="out" id="planout" aria-label="الخطة"></section><section class="out" id="ideaout" aria-label="البرومت"></section></div></div></div>`;
-    const n = $('#idea'); n.value = D.note; n.oninput = () => { D.note = n.value; ideaFace(); };
+    const n = $('#ideatext'); n.value = D.note; n.oninput = () => { D.note = n.value; ideaFace(); };
     ['size', 'mood', 'lang'].forEach((k) => $$(`[name=${k}]`).forEach((x) => { x.onchange = () => { D[k] = x.value; }; }));
     $('#ideaf').onsubmit = (e) => { e.preventDefault(); D.busy ? D.busy.abort() : ideaAsk(6); }; $('#ideaf .direct').onclick = () => { D.qs = []; ideaWrite(); };
     dsShow(); askShow(); ideaFace(); ideaShow(); P.readyText().then((s) => { if (!s && !D.msg) { D.msg = AWAY; ideaFace(); } });
@@ -233,15 +225,15 @@
   const setDs = (id) => { D.ds = id; ideaSave(); if ($('#dsbox')) dsShow(); toast(id ? `فكرتك بتطلع بستايل «${Q.name(Q.get(id))}»` : 'شلنا نظام التصميم'); };
   function dsShow() {
     const el = $('#dsbox'), t = Q.get(D.ds); if (!el) return; if (!Q.ready(t)) D.ds = '';
-    el.innerHTML = D.ds ? `<h2>نظام التصميم</h2><div class="dsone"><img src="${t.src}" alt="" width="${t.w}" height="${t.h}"><div><b dir="auto">${esc(Q.name(t))}</b>${Q.strip(t)}<p class="nt">الألوان والخطوط والأزرار تجي من هذا التمبلت. <a href="#template/${t.id}">شوف نظامه كامل</a></p></div></div><div class="dsact"><button class="ghost" type="button" data-pick>غيّر التمبلت</button><button class="ghost" type="button" data-drop>شيله</button></div>`
-      : `<h2>نظام التصميم</h2><button class="dspick" type="button" data-pick>${I.pic}<span><b>اختر من التمبلت</b>ناخذ ألوانه وخطوطه وأزراره لموقعك. اختياري.</span></button>`;
+    el.innerHTML = D.ds ? `<h2>نظام التصميم</h2><div class="dsone"><img src="${t.src}" alt="" width="${t.w}" height="${t.h}"><div><b dir="auto">${esc(Q.name(t))}</b>${Q.strip(t)}<p class="nt">الألوان والخطوط والأزرار تجي من هذا القالب. <a href="#template/${t.id}">شوف نظامه كامل</a></p></div></div><div class="dsact"><button class="ghost" type="button" data-pick>غيّر القالب</button><button class="ghost" type="button" data-drop>شيله</button></div>`
+      : `<h2>نظام التصميم</h2><button class="dspick" type="button" data-pick>${I.pic}<span><b>اختر من القوالب</b>ناخذ ألوانه وخطوطه وأزراره لموقعك. اختياري.</span></button>`;
     $('[data-pick]', el).onclick = dsOpen; const x = $('[data-drop]', el); if (x) x.onclick = () => { setDs(''); $('[data-pick]', el).focus(); };
     const m = $('[name=mood]')?.closest('fieldset'); if (m) m.hidden = !!D.ds;
   }
   function dsOpen() {
     const d = document.createElement('dialog'); d.className = 'dsdlg'; d.setAttribute('aria-labelledby', 'dsh');
-    d.innerHTML = `<div class="dshead"><h2 id="dsh">اختر نظام التصميم</h2><button class="ghost" type="button" data-x>إغلاق</button><input type="search" aria-label="ابحث في التمبلتات" placeholder="ابحث: قهوة، سيارات، ذهبي"></div><ul class="dsgrid"></ul>`;
-    const g = $('.dsgrid', d), q = $('input', d), draw = () => { const L = Q.all().filter((t) => !q.value.trim() || Q.hit(t, q.value)); g.innerHTML = L.length ? L.map((t) => `<li>${Q.ready(t) ? `<button type="button" data-id="${t.id}" aria-pressed="${t.id === D.ds}">` : `<a href="#template/${t.id}">`}<img src="${t.src}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">${Q.strip(t)}<b dir="auto">${esc(Q.name(t))}</b><span>${Q.ready(t) ? esc(Q.kind(t)) : 'اقرا نظام تصميمه أول'}</span>${Q.ready(t) ? '</button>' : '</a>'}</li>`).join('') : '<li class="none">ما فيه تمبلت بهذا الاسم. جرّب كلمة ثانية.</li>'; };
+    d.innerHTML = `<div class="dshead"><h2 id="dsh">اختر نظام التصميم</h2><button class="ghost" type="button" data-x>إغلاق</button><input type="search" aria-label="ابحث في القوالب" placeholder="ابحث: قهوة، سيارات، ذهبي"></div><ul class="dsgrid"></ul>`;
+    const g = $('.dsgrid', d), q = $('input', d), draw = () => { const L = Q.all().filter((t) => !q.value.trim() || Q.hit(t, q.value)); g.innerHTML = L.length ? L.map((t) => `<li>${Q.ready(t) ? `<button type="button" data-id="${t.id}" aria-pressed="${t.id === D.ds}">` : `<a href="#template/${t.id}">`}<img src="${t.src}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">${Q.strip(t)}<b dir="auto">${esc(Q.name(t))}</b><span>${Q.ready(t) ? esc(Q.kind(t)) : 'اقرا نظام تصميمه أول'}</span>${Q.ready(t) ? '</button>' : '</a>'}</li>`).join('') : '<li class="none">ما فيه قالب بهذا الاسم. جرّب كلمة ثانية.</li>'; };
     draw(); q.oninput = draw; d.onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) setDs(b.dataset.id); if (b || e.target === d || e.target.closest('[data-x],a')) d.close(); };
     d.onclose = () => { document.documentElement.classList.remove('held'); d.remove(); $('#dsbox [data-pick]')?.focus({ preventScroll: true }); };
     document.body.append(d); document.documentElement.classList.add('held'); d.showModal(); $('[aria-pressed=true]', g)?.scrollIntoView({ block: 'center' });
@@ -299,7 +291,7 @@
       if (!ac.signal.aborted && !['refused', 'not_granted'].includes(e?.code)) { const half = P.clean(e?.text || ''); if (D.step === 2 && half.length > 400) { D.done = half + '\n'; D.msg += ' اللي انكتب باقي قدامك، بس مو كامل.'; } }
     } finally { if (!D.plan) Object.assign(D, was); D.busy = null; D.text = ''; D.step = 0; if (!D.plan) askShow(false); ideaFace(); ideaShow(); }
   }
-  const give = (f) => (here() === 'idea' ? toast('هنا نكتب من كلامك. الصور مكانها «برومت من صورتك» في القائمة.') : tpl(here()) ? Q.give(f) : by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
+  const give = (f) => (here() === 'idea' ? toast('هنا نكتب من كلامك. الصور مكانها «حط صورتك وصمّم موقعك» في القائمة.') : tpl(here()) ? Q.give(f) : by(here()) ? likeTake(here(), f) : take(f));   // on a site page the picture goes to that site's box
   addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])].find((x) => /^image\//.test(x.type)); if (f) { e.preventDefault(); give(f); } });
   addEventListener('dragover', (e) => e.preventDefault());
   addEventListener('drop', (e) => { e.preventDefault(); const f = e.dataTransfer?.files?.[0]; if (f) give(f); });
@@ -332,7 +324,7 @@
   const setMenu = (o) => { menu.hidden = !o; mb.setAttribute('aria-expanded', o); }, setSearch = (o) => { sf.hidden = !o; sb.setAttribute('aria-expanded', o); };
   function shut() { setMenu(false); if (!query) setSearch(false); }
   main.addEventListener('click', (e) => { const b = e.target.closest('[data-move]'); if (!b) return; b.remove(); moving = true; store.set('moving', true); $$('.shot').forEach(run); });
-  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all"><bdi>3D</bdi><span>${S.length}</span></a><a href="#templates">تمبلت<span>${Q.count()}</span></a><a href="#idea">فكرتي</a><hr><a href="#image">برومت من صورتك</a><button type="button" id="mv" aria-pressed="${moving}">حركة المعاينات<span>${moving ? 'شغّالة' : 'موقّفة'}</span></button></div>`; };
+  const drawMenu = () => { menu.innerHTML = `<div class="in"><a href="#all">مواقع <bdi>3D</bdi><span>${S.length}</span></a><a href="#templates">قوالب<span>${Q.count()}</span></a><a href="#idea">أنشئ فكرتك</a><hr><a href="#image">حط صورتك وصمّم موقعك</a><button type="button" id="mv" aria-pressed="${moving}">حركة المعاينات<span>${moving ? 'شغّالة' : 'موقّفة'}</span></button></div>`; };
   mb.onclick = () => { const o = menu.hidden; if (o) { drawMenu(); if (!query) setSearch(false); } setMenu(o); };
   menu.onclick = (e) => {
     if (e.target.closest('#mv')) { $('[data-move]')?.remove(); moving = !moving; store.set('moving', moving); drawMenu(); $('#mv').focus(); $$('.shot').forEach(run); const v = $('.media video'); if (v) moving ? v.play().catch(() => {}) : v.pause(); }

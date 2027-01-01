@@ -2,8 +2,6 @@
 window.FROM_IMAGE = (() => {
   const KINDS = {
     website: { n: 'موقع 3D', hint: 'مجسم حقيقي وكاميرا تتحرك' },
-    image: { n: 'صورة ثابتة', hint: 'لـ Gemini أو Midjourney' },
-    clip: { n: 'مقطع متحرك', hint: 'لـ Flow أو Veo أو Kling' },
   };
   // what the picture is used for: its idea and craft (the default), or the thing in it
   const TAKES = {
