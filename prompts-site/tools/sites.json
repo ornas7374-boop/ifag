@@ -1,5 +1,37 @@
 [
  {
+  "id": "hara",
+  "title": "Hara: One Cup Through the Whole Page",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Coffee house site with a menu that changes the cup",
+  "added": "Jan 2, 2027",
+  "live": "https://claude.ai/artifact/7fbRJetnhoF1wUcFn985p6",
+  "rec": "hara",
+  "desc": "One 3D coffee cup travels through the whole page. It tips to show its latte art, crosses a day in four colours, turns to glass over a sentence and lands on its saucer.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
+  "id": "daylog",
+  "title": "Daylog: The Trench Coat That Unpicks Itself",
+  "cat": "Product",
+  "section": "Landing page",
+  "builds": "Clothes shop with a 3D coat film and a working bag",
+  "added": "Jan 1, 2027",
+  "live": "https://claude.ai/artifact/DBi7PrV2YrCwqSETwLiZYE",
+  "rec": "daylog",
+  "desc": "A trench coat hangs in a dark studio. The camera circles it, its seams release and the pieces float apart, then gold thread sews it together, ready to buy.",
+  "stack": [
+   "Three.js",
+   "GSAP",
+   "Lenis"
+  ]
+ },
+ {
   "id": "shubbak",
   "title": "Shubbak Paris: A Perfume From Dusk to Night",
   "cat": "Product",
